@@ -1,0 +1,33 @@
+# Dependencies
+
+## Open the viewer
+
+Open `visualization.html` directly in a modern browser. The spatial views require WebGL and a little-endian device. Three.js 0.160.1 is embedded with its MIT notice for rendering, camera transforms and picking. No server, network connection or Python installation is needed for viewing. External references open online. Files opens plain text from the local disk. It does not import changes into the model.
+
+## Rebuild from this directory
+
+Use Python 3.12 and an environment outside the repository. The commands below use a temporary virtual environment on Linux. Distributions that separate the venv module require the corresponding python3-venv package.
+
+```sh
+python3 -m venv /tmp/human-body-env
+. /tmp/human-body-env/bin/activate
+python -m pip install rdflib==7.6.0 Markdown==3.11.5
+python -B -m human_body.populate
+python -B -m human_body.queries 3 B149
+```
+
+- RDFLib 7.6.0 creates the schema in ontology.py, builds and parses Turtle in populate.py, and runs SPARQL in queries.py. It installs pyparsing for parsing queries.
+- Python-Markdown 3.11.5 converts trusted methodology text into HTML in populate.py.
+- The Python standard library handles CSV, Base64, binary layout, numerical checks, paths, command arguments, regular expressions and JSON. The package uses Python namespace packages, so it needs no initializer. The -B option prevents bytecode files.
+- Keep the existing HTML. Its scripts and styles form the template. The build overwrites the embedded snapshot and the Turtle file. Run it after editing trusted inputs. Queries without arguments runs all eight. Questions 3, 4, 5 and 8 accept another bone ID as the second argument.
+- Git tracks the document revisions. It is independent of the model build.
+
+## Source preparation and testing
+
+The CSV already contains the processed reference data. These tools were used outside the project and are unnecessary for rebuilding the graph.
+
+- Node.js 24 and meshoptimizer decoded the [OrganUI conversion](https://github.com/organui/skeleton-3d/tree/main/public/models) of BodyParts3D 3.0. The input file was skeleton.glb with SHA-256 `3b7e32b50a4960e64e21af9ff3de04ee5100135897aece41846c0dfad720cb36`.
+- NumPy and SciPy derived local frames, quaternions and nearest vertex pairs. See methodology.md for the conventions.
+- Playwright and Chrome checked offline browser interactions and responsive layouts.
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan. The adapted geometry and derived spatial data in the CSV, Turtle and viewer retain the [same licence](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en).
