@@ -1,5 +1,6 @@
 @prefix hb: <https://github.com/Dorteel/human_body#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -2158,6 +2159,16 @@ hb:J247_248_1 a hb:Joint ;
     hb:connectsBone hb:B247,
         hb:B248 .
 
+hb:R_Abdomen a hb:Abdomen,
+        hb:AnatomicalRegion ;
+    rdfs:label "Abdomen"@en ;
+    hb:directPartOf hb:R_Trunk .
+
+hb:anatomicalDescription a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:Bone ;
+    rdfs:range rdf:langString .
+
 hb:connectsBone a owl:ObjectProperty ;
     rdfs:domain hb:Joint ;
     rdfs:range hb:Bone .
@@ -2166,6 +2177,15 @@ hb:csvKey a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Mesh ;
     rdfs:range xsd:string .
+
+hb:directPartOf a owl:ObjectProperty ;
+    rdfs:domain hb:AnatomicalRegion ;
+    rdfs:range hb:AnatomicalRegion .
+
+hb:functionalDescription a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:Bone ;
+    rdfs:range rdf:langString .
 
 hb:hasBone a owl:ObjectProperty ;
     rdfs:domain hb:Skeleton ;
@@ -2204,6 +2224,10 @@ hb:localZMm a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:ConnectionPoint ;
     rdfs:range xsd:double .
+
+hb:memberOfRegion a owl:ObjectProperty ;
+    rdfs:domain hb:Bone ;
+    rdfs:range hb:AnatomicalRegion .
 
 hb:onBone a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -2472,6 +2496,14 @@ hb:zMm a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Pose ;
     rdfs:range xsd:double .
+
+hb:Abdomen a owl:Class ;
+    rdfs:comment "Anatomical grouping for the abdomen."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:AnteriorNeck a owl:Class ;
+    rdfs:comment "Anatomical grouping for the anterior neck."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
 
 hb:B000_mesh a hb:Mesh ;
     hb:csvKey "B000"^^xsd:string ;
@@ -2784,9 +2816,12 @@ hb:B021_pose a hb:Pose ;
 hb:B022 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Hyoid bone"@en ;
+    hb:anatomicalDescription "The hyoid bone lies below the lower jaw."@en ;
+    hb:functionalDescription "The hyoid bone anchors muscles that move the tongue."@en ;
     hb:hasMesh hb:B022_mesh ;
     hb:hasPose hb:B022_pose ;
     hb:latinName "Os hyoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_AnteriorNeck ;
     hb:region "Neck"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
@@ -5267,6 +5302,26 @@ hb:B240_pose a hb:Pose ;
     hb:xMm 1.425941e+02 ;
     hb:yMm -8.187121e+02 ;
     hb:zMm 7.645115e+01 .
+
+hb:Back a owl:Class ;
+    rdfs:comment "Anatomical grouping for the back."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:CranialRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the cranial region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:FacialRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the facial region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Head a owl:Class ;
+    rdfs:comment "Anatomical grouping for the head."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:HumanBody a owl:Class ;
+    rdfs:comment "Anatomical grouping for the human body."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
 
 hb:J000_001_1_A a hb:ConnectionPoint,
         hb:EstimatedPoint ;
@@ -9524,1837 +9579,3348 @@ hb:J235_240_1_B a hb:ConnectionPoint,
     hb:localZMm -2.06e+00 ;
     hb:onBone hb:B240 .
 
+hb:LeftAnkle a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left ankle."@en ;
+    rdfs:subClassOf hb:Ankle .
+
+hb:LeftArm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left arm."@en ;
+    rdfs:subClassOf hb:Arm .
+
+hb:LeftEarRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left ear region."@en ;
+    rdfs:subClassOf hb:EarRegion .
+
+hb:LeftElbow a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left elbow."@en ;
+    rdfs:subClassOf hb:Elbow .
+
+hb:LeftFifthToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left fifth toe."@en ;
+    rdfs:subClassOf hb:FifthToe .
+
+hb:LeftFingers a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left fingers."@en ;
+    rdfs:subClassOf hb:Fingers .
+
+hb:LeftFoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left foot."@en ;
+    rdfs:subClassOf hb:Foot .
+
+hb:LeftForearm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left forearm."@en ;
+    rdfs:subClassOf hb:Forearm .
+
+hb:LeftForefoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left forefoot."@en ;
+    rdfs:subClassOf hb:Forefoot .
+
+hb:LeftFourthToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left fourth toe."@en ;
+    rdfs:subClassOf hb:FourthToe .
+
+hb:LeftGreatToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left great toe."@en ;
+    rdfs:subClassOf hb:GreatToe .
+
+hb:LeftHand a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left hand."@en ;
+    rdfs:subClassOf hb:Hand .
+
+hb:LeftHindfoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left hindfoot."@en ;
+    rdfs:subClassOf hb:Hindfoot .
+
+hb:LeftHip a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left hip."@en ;
+    rdfs:subClassOf hb:Hip .
+
+hb:LeftIndexFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left index finger."@en ;
+    rdfs:subClassOf hb:IndexFinger .
+
+hb:LeftKnee a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left knee."@en ;
+    rdfs:subClassOf hb:Knee .
+
+hb:LeftLeg a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left leg."@en ;
+    rdfs:subClassOf hb:Leg .
+
+hb:LeftLittleFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left little finger."@en ;
+    rdfs:subClassOf hb:LittleFinger .
+
+hb:LeftLowerLimb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left lower limb."@en ;
+    rdfs:subClassOf hb:LowerLimb .
+
+hb:LeftMiddleFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left middle finger."@en ;
+    rdfs:subClassOf hb:MiddleFinger .
+
+hb:LeftMidfoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left midfoot."@en ;
+    rdfs:subClassOf hb:Midfoot .
+
+hb:LeftOrbitalRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left orbital region."@en ;
+    rdfs:subClassOf hb:OrbitalRegion .
+
+hb:LeftPalm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left palm."@en ;
+    rdfs:subClassOf hb:Palm .
+
+hb:LeftRingFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left ring finger."@en ;
+    rdfs:subClassOf hb:RingFinger .
+
+hb:LeftSecondToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left second toe."@en ;
+    rdfs:subClassOf hb:SecondToe .
+
+hb:LeftShoulder a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left shoulder."@en ;
+    rdfs:subClassOf hb:Shoulder .
+
+hb:LeftThigh a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left thigh."@en ;
+    rdfs:subClassOf hb:Thigh .
+
+hb:LeftThirdToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left third toe."@en ;
+    rdfs:subClassOf hb:ThirdToe .
+
+hb:LeftThumb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left thumb."@en ;
+    rdfs:subClassOf hb:Thumb .
+
+hb:LeftToes a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left toes."@en ;
+    rdfs:subClassOf hb:Toes .
+
+hb:LeftUpperLimb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left upper limb."@en ;
+    rdfs:subClassOf hb:UpperLimb .
+
+hb:LeftWrist a owl:Class ;
+    rdfs:comment "Anatomical grouping for the left wrist."@en ;
+    rdfs:subClassOf hb:Wrist .
+
+hb:Limbs a owl:Class ;
+    rdfs:comment "Anatomical grouping for the limbs."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:LumbarRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the lumbar region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:NasalRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the nasal region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Neck a owl:Class ;
+    rdfs:comment "Anatomical grouping for the neck."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:OralRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the oral region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Pelvis a owl:Class ;
+    rdfs:comment "Anatomical grouping for the pelvis."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:PosteriorNeck a owl:Class ;
+    rdfs:comment "Anatomical grouping for the posterior neck."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:R_AnteriorNeck a hb:AnatomicalRegion,
+        hb:AnteriorNeck ;
+    rdfs:label "Anterior neck"@en ;
+    hb:directPartOf hb:R_Neck .
+
+hb:R_LeftArm a hb:AnatomicalRegion,
+        hb:LeftArm ;
+    rdfs:label "Left arm"@en ;
+    hb:directPartOf hb:R_LeftUpperLimb .
+
+hb:R_LeftThigh a hb:AnatomicalRegion,
+        hb:LeftThigh ;
+    rdfs:label "Left thigh"@en ;
+    hb:directPartOf hb:R_LeftLowerLimb .
+
+hb:R_RightArm a hb:AnatomicalRegion,
+        hb:RightArm ;
+    rdfs:label "Right arm"@en ;
+    hb:directPartOf hb:R_RightUpperLimb .
+
+hb:R_RightThigh a hb:AnatomicalRegion,
+        hb:RightThigh ;
+    rdfs:label "Right thigh"@en ;
+    hb:directPartOf hb:R_RightLowerLimb .
+
+hb:R_SacralRegion a hb:AnatomicalRegion,
+        hb:SacralRegion ;
+    rdfs:label "Sacral region"@en ;
+    hb:directPartOf hb:R_Back .
+
+hb:RightAnkle a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right ankle."@en ;
+    rdfs:subClassOf hb:Ankle .
+
+hb:RightArm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right arm."@en ;
+    rdfs:subClassOf hb:Arm .
+
+hb:RightEarRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right ear region."@en ;
+    rdfs:subClassOf hb:EarRegion .
+
+hb:RightElbow a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right elbow."@en ;
+    rdfs:subClassOf hb:Elbow .
+
+hb:RightFifthToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right fifth toe."@en ;
+    rdfs:subClassOf hb:FifthToe .
+
+hb:RightFingers a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right fingers."@en ;
+    rdfs:subClassOf hb:Fingers .
+
+hb:RightFoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right foot."@en ;
+    rdfs:subClassOf hb:Foot .
+
+hb:RightForearm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right forearm."@en ;
+    rdfs:subClassOf hb:Forearm .
+
+hb:RightForefoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right forefoot."@en ;
+    rdfs:subClassOf hb:Forefoot .
+
+hb:RightFourthToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right fourth toe."@en ;
+    rdfs:subClassOf hb:FourthToe .
+
+hb:RightGreatToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right great toe."@en ;
+    rdfs:subClassOf hb:GreatToe .
+
+hb:RightHand a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right hand."@en ;
+    rdfs:subClassOf hb:Hand .
+
+hb:RightHindfoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right hindfoot."@en ;
+    rdfs:subClassOf hb:Hindfoot .
+
+hb:RightHip a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right hip."@en ;
+    rdfs:subClassOf hb:Hip .
+
+hb:RightIndexFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right index finger."@en ;
+    rdfs:subClassOf hb:IndexFinger .
+
+hb:RightKnee a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right knee."@en ;
+    rdfs:subClassOf hb:Knee .
+
+hb:RightLeg a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right leg."@en ;
+    rdfs:subClassOf hb:Leg .
+
+hb:RightLittleFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right little finger."@en ;
+    rdfs:subClassOf hb:LittleFinger .
+
+hb:RightLowerLimb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right lower limb."@en ;
+    rdfs:subClassOf hb:LowerLimb .
+
+hb:RightMiddleFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right middle finger."@en ;
+    rdfs:subClassOf hb:MiddleFinger .
+
+hb:RightMidfoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right midfoot."@en ;
+    rdfs:subClassOf hb:Midfoot .
+
+hb:RightOrbitalRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right orbital region."@en ;
+    rdfs:subClassOf hb:OrbitalRegion .
+
+hb:RightPalm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right palm."@en ;
+    rdfs:subClassOf hb:Palm .
+
+hb:RightRingFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right ring finger."@en ;
+    rdfs:subClassOf hb:RingFinger .
+
+hb:RightSecondToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right second toe."@en ;
+    rdfs:subClassOf hb:SecondToe .
+
+hb:RightShoulder a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right shoulder."@en ;
+    rdfs:subClassOf hb:Shoulder .
+
+hb:RightThigh a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right thigh."@en ;
+    rdfs:subClassOf hb:Thigh .
+
+hb:RightThirdToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right third toe."@en ;
+    rdfs:subClassOf hb:ThirdToe .
+
+hb:RightThumb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right thumb."@en ;
+    rdfs:subClassOf hb:Thumb .
+
+hb:RightToes a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right toes."@en ;
+    rdfs:subClassOf hb:Toes .
+
+hb:RightUpperLimb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right upper limb."@en ;
+    rdfs:subClassOf hb:UpperLimb .
+
+hb:RightWrist a owl:Class ;
+    rdfs:comment "Anatomical grouping for the right wrist."@en ;
+    rdfs:subClassOf hb:Wrist .
+
+hb:SacralRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the sacral region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:ThoracicRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the thoracic region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Thorax a owl:Class ;
+    rdfs:comment "Anatomical grouping for the thorax."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Trunk a owl:Class ;
+    rdfs:comment "Anatomical grouping for the trunk."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Ankle a owl:Class ;
+    rdfs:comment "Anatomical grouping for the ankle."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Arm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the arm."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
 hb:B242 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Coccyx"@en ;
+    hb:anatomicalDescription "The coccyx lies below the sacrum."@en ;
+    hb:functionalDescription "The coccyx anchors muscles of the pelvic floor."@en ;
     hb:latinName "Os coccygis"^^xsd:string ;
+    hb:memberOfRegion hb:R_Pelvis ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B243 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right malleus"@en ;
+    hb:anatomicalDescription "The right malleus lies next to the right eardrum."@en ;
+    hb:functionalDescription "The right malleus transmits vibrations from the eardrum to the incus."@en ;
     hb:latinName "Malleus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightEarRegion ;
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B245 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right stapes"@en ;
+    hb:anatomicalDescription "The right stapes lies at the oval window of the right inner ear."@en ;
+    hb:functionalDescription "The right stapes transmits vibrations into the inner ear."@en ;
     hb:latinName "Stapes"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightEarRegion ;
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B246 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left malleus"@en ;
+    hb:anatomicalDescription "The left malleus lies next to the left eardrum."@en ;
+    hb:functionalDescription "The left malleus transmits vibrations from the eardrum to the incus."@en ;
     hb:latinName "Malleus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftEarRegion ;
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B248 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left stapes"@en ;
+    hb:anatomicalDescription "The left stapes lies at the oval window of the left inner ear."@en ;
+    hb:functionalDescription "The left stapes transmits vibrations into the inner ear."@en ;
     hb:latinName "Stapes"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftEarRegion ;
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:EarRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the ear region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Elbow a owl:Class ;
+    rdfs:comment "Anatomical grouping for the elbow."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:FifthToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the fifth toe."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Fingers a owl:Class ;
+    rdfs:comment "Anatomical grouping for the fingers."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Foot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the foot."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Forearm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the forearm."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Forefoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the forefoot."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:FourthToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the fourth toe."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:GreatToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the great toe."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Hand a owl:Class ;
+    rdfs:comment "Anatomical grouping for the hand."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Hindfoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the hindfoot."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Hip a owl:Class ;
+    rdfs:comment "Anatomical grouping for the hip."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:IndexFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the index finger."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Knee a owl:Class ;
+    rdfs:comment "Anatomical grouping for the knee."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Leg a owl:Class ;
+    rdfs:comment "Anatomical grouping for the leg."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:LittleFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the little finger."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:LowerLimb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the lower limb."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:MiddleFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the middle finger."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Midfoot a owl:Class ;
+    rdfs:comment "Anatomical grouping for the midfoot."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:OrbitalRegion a owl:Class ;
+    rdfs:comment "Anatomical grouping for the orbital region."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Palm a owl:Class ;
+    rdfs:comment "Anatomical grouping for the palm."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:R_LeftForearm a hb:AnatomicalRegion,
+        hb:LeftForearm ;
+    rdfs:label "Left forearm"@en ;
+    hb:directPartOf hb:R_LeftUpperLimb .
+
+hb:R_LeftGreatToe a hb:AnatomicalRegion,
+        hb:LeftGreatToe ;
+    rdfs:label "Left great toe"@en ;
+    hb:directPartOf hb:R_LeftToes .
+
+hb:R_LeftHindfoot a hb:AnatomicalRegion,
+        hb:LeftHindfoot ;
+    rdfs:label "Left hindfoot"@en ;
+    hb:directPartOf hb:R_LeftFoot .
+
+hb:R_LeftHip a hb:AnatomicalRegion,
+        hb:LeftHip ;
+    rdfs:label "Left hip"@en ;
+    hb:directPartOf hb:R_LeftLowerLimb .
+
+hb:R_LeftLeg a hb:AnatomicalRegion,
+        hb:LeftLeg ;
+    rdfs:label "Left leg"@en ;
+    hb:directPartOf hb:R_LeftLowerLimb .
+
+hb:R_LeftThumb a hb:AnatomicalRegion,
+        hb:LeftThumb ;
+    rdfs:label "Left thumb"@en ;
+    hb:directPartOf hb:R_LeftFingers .
+
+hb:R_Neck a hb:AnatomicalRegion,
+        hb:Neck ;
+    rdfs:label "Neck"@en ;
+    hb:directPartOf hb:R_HumanBody .
+
+hb:R_RightForearm a hb:AnatomicalRegion,
+        hb:RightForearm ;
+    rdfs:label "Right forearm"@en ;
+    hb:directPartOf hb:R_RightUpperLimb .
+
+hb:R_RightGreatToe a hb:AnatomicalRegion,
+        hb:RightGreatToe ;
+    rdfs:label "Right great toe"@en ;
+    hb:directPartOf hb:R_RightToes .
+
+hb:R_RightHindfoot a hb:AnatomicalRegion,
+        hb:RightHindfoot ;
+    rdfs:label "Right hindfoot"@en ;
+    hb:directPartOf hb:R_RightFoot .
+
+hb:R_RightHip a hb:AnatomicalRegion,
+        hb:RightHip ;
+    rdfs:label "Right hip"@en ;
+    hb:directPartOf hb:R_RightLowerLimb .
+
+hb:R_RightLeg a hb:AnatomicalRegion,
+        hb:RightLeg ;
+    rdfs:label "Right leg"@en ;
+    hb:directPartOf hb:R_RightLowerLimb .
+
+hb:R_RightThumb a hb:AnatomicalRegion,
+        hb:RightThumb ;
+    rdfs:label "Right thumb"@en ;
+    hb:directPartOf hb:R_RightFingers .
+
+hb:RingFinger a owl:Class ;
+    rdfs:comment "Anatomical grouping for the ring finger."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:SecondToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the second toe."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Shoulder a owl:Class ;
+    rdfs:comment "Anatomical grouping for the shoulder."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
 
 hb:Skeleton a owl:Class ;
     rdfs:comment "One reference skeleton."@en .
 
+hb:Thigh a owl:Class ;
+    rdfs:comment "Anatomical grouping for the thigh."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:ThirdToe a owl:Class ;
+    rdfs:comment "Anatomical grouping for the third toe."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Thumb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the thumb."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Toes a owl:Class ;
+    rdfs:comment "Anatomical grouping for the toes."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:UpperLimb a owl:Class ;
+    rdfs:comment "Anatomical grouping for the upper limb."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:Wrist a owl:Class ;
+    rdfs:comment "Anatomical grouping for the wrist."@en ;
+    rdfs:subClassOf hb:AnatomicalRegion .
+
 hb:B074 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 1"@en ;
+    hb:anatomicalDescription "Rib 1 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 1 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B074_mesh ;
     hb:hasPose hb:B074_pose ;
     hb:latinName "Costa I"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B083 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 10"@en ;
+    hb:anatomicalDescription "Rib 10 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 10 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B083_mesh ;
     hb:hasPose hb:B083_pose ;
     hb:latinName "Costa X"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B084 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 11"@en ;
+    hb:anatomicalDescription "Rib 11 on the right lies at the lower edge of the rib cage."@en ;
+    hb:functionalDescription "Rib 11 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B084_mesh ;
     hb:hasPose hb:B084_pose ;
     hb:latinName "Costa XI"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B085 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 12"@en ;
+    hb:anatomicalDescription "Rib 12 on the right lies at the lower edge of the rib cage."@en ;
+    hb:functionalDescription "Rib 12 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B085_mesh ;
     hb:hasPose hb:B085_pose ;
     hb:latinName "Costa XII"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B086 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 1"@en ;
+    hb:anatomicalDescription "Rib 1 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 1 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B086_mesh ;
     hb:hasPose hb:B086_pose ;
     hb:latinName "Costa I"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B095 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 10"@en ;
+    hb:anatomicalDescription "Rib 10 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 10 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B095_mesh ;
     hb:hasPose hb:B095_pose ;
     hb:latinName "Costa X"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B096 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 11"@en ;
+    hb:anatomicalDescription "Rib 11 on the left lies at the lower edge of the rib cage."@en ;
+    hb:functionalDescription "Rib 11 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B096_mesh ;
     hb:hasPose hb:B096_pose ;
     hb:latinName "Costa XI"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B097 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 12"@en ;
+    hb:anatomicalDescription "Rib 12 on the left lies at the lower edge of the rib cage."@en ;
+    hb:functionalDescription "Rib 12 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B097_mesh ;
     hb:hasPose hb:B097_pose ;
     hb:latinName "Costa XII"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B122 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right pisiform"@en ;
+    hb:anatomicalDescription "The right pisiform lies on the palm side of the right wrist."@en ;
+    hb:functionalDescription "The right pisiform increases the leverage of a muscle that bends the wrist."@en ;
     hb:hasMesh hb:B122_mesh ;
     hb:hasPose hb:B122_pose ;
     hb:latinName "Os pisiforme"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B141 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right thumb distal phalanx"@en ;
+    hb:anatomicalDescription "The right thumb distal phalanx lies at the tip of the right thumb."@en ;
+    hb:functionalDescription "The right thumb distal phalanx supports the pad of the thumb."@en ;
     hb:hasMesh hb:B141_mesh ;
     hb:hasPose hb:B141_pose ;
     hb:latinName "Phalanx distalis digiti I manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightThumb ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B142 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right index finger distal phalanx"@en ;
+    hb:anatomicalDescription "The right index finger distal phalanx lies at the tip of the right index finger."@en ;
+    hb:functionalDescription "The right index finger distal phalanx supports the pad of the index finger."@en ;
     hb:hasMesh hb:B142_mesh ;
     hb:hasPose hb:B142_pose ;
     hb:latinName "Phalanx distalis digiti II manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightIndexFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B143 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right middle finger distal phalanx"@en ;
+    hb:anatomicalDescription "The right middle finger distal phalanx lies at the tip of the right middle finger."@en ;
+    hb:functionalDescription "The right middle finger distal phalanx supports the pad of the middle finger."@en ;
     hb:hasMesh hb:B143_mesh ;
     hb:hasPose hb:B143_pose ;
     hb:latinName "Phalanx distalis digiti III manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMiddleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B144 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right ring finger distal phalanx"@en ;
+    hb:anatomicalDescription "The right ring finger distal phalanx lies at the tip of the right ring finger."@en ;
+    hb:functionalDescription "The right ring finger distal phalanx supports the pad of the ring finger."@en ;
     hb:hasMesh hb:B144_mesh ;
     hb:hasPose hb:B144_pose ;
     hb:latinName "Phalanx distalis digiti IV manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightRingFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B145 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right little finger distal phalanx"@en ;
+    hb:anatomicalDescription "The right little finger distal phalanx lies at the tip of the right little finger."@en ;
+    hb:functionalDescription "The right little finger distal phalanx supports the pad of the little finger."@en ;
     hb:hasMesh hb:B145_mesh ;
     hb:hasPose hb:B145_pose ;
     hb:latinName "Phalanx distalis digiti V manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightLittleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B154 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left pisiform"@en ;
+    hb:anatomicalDescription "The left pisiform lies on the palm side of the left wrist."@en ;
+    hb:functionalDescription "The left pisiform increases the leverage of a muscle that bends the wrist."@en ;
     hb:hasMesh hb:B154_mesh ;
     hb:hasPose hb:B154_pose ;
     hb:latinName "Os pisiforme"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B173 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left thumb distal phalanx"@en ;
+    hb:anatomicalDescription "The left thumb distal phalanx lies at the tip of the left thumb."@en ;
+    hb:functionalDescription "The left thumb distal phalanx supports the pad of the thumb."@en ;
     hb:hasMesh hb:B173_mesh ;
     hb:hasPose hb:B173_pose ;
     hb:latinName "Phalanx distalis digiti I manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftThumb ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B174 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left index finger distal phalanx"@en ;
+    hb:anatomicalDescription "The left index finger distal phalanx lies at the tip of the left index finger."@en ;
+    hb:functionalDescription "The left index finger distal phalanx supports the pad of the index finger."@en ;
     hb:hasMesh hb:B174_mesh ;
     hb:hasPose hb:B174_pose ;
     hb:latinName "Phalanx distalis digiti II manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftIndexFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B175 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left middle finger distal phalanx"@en ;
+    hb:anatomicalDescription "The left middle finger distal phalanx lies at the tip of the left middle finger."@en ;
+    hb:functionalDescription "The left middle finger distal phalanx supports the pad of the middle finger."@en ;
     hb:hasMesh hb:B175_mesh ;
     hb:hasPose hb:B175_pose ;
     hb:latinName "Phalanx distalis digiti III manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMiddleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B176 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left ring finger distal phalanx"@en ;
+    hb:anatomicalDescription "The left ring finger distal phalanx lies at the tip of the left ring finger."@en ;
+    hb:functionalDescription "The left ring finger distal phalanx supports the pad of the ring finger."@en ;
     hb:hasMesh hb:B176_mesh ;
     hb:hasPose hb:B176_pose ;
     hb:latinName "Phalanx distalis digiti IV manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftRingFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B177 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left little finger distal phalanx"@en ;
+    hb:anatomicalDescription "The left little finger distal phalanx lies at the tip of the left little finger."@en ;
+    hb:functionalDescription "The left little finger distal phalanx supports the pad of the little finger."@en ;
     hb:hasMesh hb:B177_mesh ;
     hb:hasPose hb:B177_pose ;
     hb:latinName "Phalanx distalis digiti V manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftLittleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B181 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right patella"@en ;
+    hb:anatomicalDescription "The right patella lies in front of the right knee."@en ;
+    hb:functionalDescription "The right patella increases the leverage of the muscles that straighten the knee."@en ;
     hb:hasMesh hb:B181_mesh ;
     hb:hasPose hb:B181_pose ;
     hb:latinName "Patella"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightKnee ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B205 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right big toe distal phalanx"@en ;
+    hb:anatomicalDescription "The right big toe distal phalanx lies at the tip of the right great toe."@en ;
+    hb:functionalDescription "The right big toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B205_mesh ;
     hb:hasPose hb:B205_pose ;
     hb:latinName "Phalanx distalis digiti I pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightGreatToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B206 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second toe distal phalanx"@en ;
+    hb:anatomicalDescription "The right second toe distal phalanx lies at the tip of the right second toe."@en ;
+    hb:functionalDescription "The right second toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B206_mesh ;
     hb:hasPose hb:B206_pose ;
     hb:latinName "Phalanx distalis digiti II pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightSecondToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B207 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right third toe distal phalanx"@en ;
+    hb:anatomicalDescription "The right third toe distal phalanx lies at the tip of the right third toe."@en ;
+    hb:functionalDescription "The right third toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B207_mesh ;
     hb:hasPose hb:B207_pose ;
     hb:latinName "Phalanx distalis digiti III pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightThirdToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B208 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fourth toe distal phalanx"@en ;
+    hb:anatomicalDescription "The right fourth toe distal phalanx lies at the tip of the right fourth toe."@en ;
+    hb:functionalDescription "The right fourth toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B208_mesh ;
     hb:hasPose hb:B208_pose ;
     hb:latinName "Phalanx distalis digiti IV pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightFourthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B209 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right little toe distal phalanx"@en ;
+    hb:anatomicalDescription "The right little toe distal phalanx lies at the tip of the right fifth toe."@en ;
+    hb:functionalDescription "The right little toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B209_mesh ;
     hb:hasPose hb:B209_pose ;
     hb:latinName "Phalanx distalis digiti V pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B212 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left patella"@en ;
+    hb:anatomicalDescription "The left patella lies in front of the left knee."@en ;
+    hb:functionalDescription "The left patella increases the leverage of the muscles that straighten the knee."@en ;
     hb:hasMesh hb:B212_mesh ;
     hb:hasPose hb:B212_pose ;
     hb:latinName "Patella"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftKnee ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B236 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left big toe distal phalanx"@en ;
+    hb:anatomicalDescription "The left big toe distal phalanx lies at the tip of the left great toe."@en ;
+    hb:functionalDescription "The left big toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B236_mesh ;
     hb:hasPose hb:B236_pose ;
     hb:latinName "Phalanx distalis digiti I pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftGreatToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B237 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left second toe distal phalanx"@en ;
+    hb:anatomicalDescription "The left second toe distal phalanx lies at the tip of the left second toe."@en ;
+    hb:functionalDescription "The left second toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B237_mesh ;
     hb:hasPose hb:B237_pose ;
     hb:latinName "Phalanx distalis digiti II pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftSecondToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B238 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left third toe distal phalanx"@en ;
+    hb:anatomicalDescription "The left third toe distal phalanx lies at the tip of the left third toe."@en ;
+    hb:functionalDescription "The left third toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B238_mesh ;
     hb:hasPose hb:B238_pose ;
     hb:latinName "Phalanx distalis digiti III pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftThirdToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B239 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fourth toe distal phalanx"@en ;
+    hb:anatomicalDescription "The left fourth toe distal phalanx lies at the tip of the left fourth toe."@en ;
+    hb:functionalDescription "The left fourth toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B239_mesh ;
     hb:hasPose hb:B239_pose ;
     hb:latinName "Phalanx distalis digiti IV pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftFourthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B240 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left little toe distal phalanx"@en ;
+    hb:anatomicalDescription "The left little toe distal phalanx lies at the tip of the left fifth toe."@en ;
+    hb:functionalDescription "The left little toe distal phalanx supports the tip of the toe during push-off."@en ;
     hb:hasMesh hb:B240_mesh ;
     hb:hasPose hb:B240_pose ;
     hb:latinName "Phalanx distalis digiti V pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B244 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right incus"@en ;
+    hb:anatomicalDescription "The right incus lies between the malleus and stapes in the right middle ear."@en ;
+    hb:functionalDescription "The right incus transmits vibrations from the malleus to the stapes."@en ;
     hb:latinName "Incus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightEarRegion ;
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B247 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left incus"@en ;
+    hb:anatomicalDescription "The left incus lies between the malleus and stapes in the left middle ear."@en ;
+    hb:functionalDescription "The left incus transmits vibrations from the malleus to the stapes."@en ;
     hb:latinName "Incus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftEarRegion ;
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:R_Back a hb:AnatomicalRegion,
+        hb:Back ;
+    rdfs:label "Back"@en ;
+    hb:directPartOf hb:R_Trunk .
+
+hb:R_LeftAnkle a hb:AnatomicalRegion,
+        hb:LeftAnkle ;
+    rdfs:label "Left ankle"@en ;
+    hb:directPartOf hb:R_LeftLowerLimb .
+
+hb:R_LeftElbow a hb:AnatomicalRegion,
+        hb:LeftElbow ;
+    rdfs:label "Left elbow"@en ;
+    hb:directPartOf hb:R_LeftUpperLimb .
+
+hb:R_LeftFifthToe a hb:AnatomicalRegion,
+        hb:LeftFifthToe ;
+    rdfs:label "Left fifth toe"@en ;
+    hb:directPartOf hb:R_LeftToes .
+
+hb:R_LeftFourthToe a hb:AnatomicalRegion,
+        hb:LeftFourthToe ;
+    rdfs:label "Left fourth toe"@en ;
+    hb:directPartOf hb:R_LeftToes .
+
+hb:R_LeftIndexFinger a hb:AnatomicalRegion,
+        hb:LeftIndexFinger ;
+    rdfs:label "Left index finger"@en ;
+    hb:directPartOf hb:R_LeftFingers .
+
+hb:R_LeftLittleFinger a hb:AnatomicalRegion,
+        hb:LeftLittleFinger ;
+    rdfs:label "Left little finger"@en ;
+    hb:directPartOf hb:R_LeftFingers .
+
+hb:R_LeftMiddleFinger a hb:AnatomicalRegion,
+        hb:LeftMiddleFinger ;
+    rdfs:label "Left middle finger"@en ;
+    hb:directPartOf hb:R_LeftFingers .
+
+hb:R_LeftRingFinger a hb:AnatomicalRegion,
+        hb:LeftRingFinger ;
+    rdfs:label "Left ring finger"@en ;
+    hb:directPartOf hb:R_LeftFingers .
+
+hb:R_LeftSecondToe a hb:AnatomicalRegion,
+        hb:LeftSecondToe ;
+    rdfs:label "Left second toe"@en ;
+    hb:directPartOf hb:R_LeftToes .
+
+hb:R_LeftShoulder a hb:AnatomicalRegion,
+        hb:LeftShoulder ;
+    rdfs:label "Left shoulder"@en ;
+    hb:directPartOf hb:R_LeftUpperLimb .
+
+hb:R_LeftThirdToe a hb:AnatomicalRegion,
+        hb:LeftThirdToe ;
+    rdfs:label "Left third toe"@en ;
+    hb:directPartOf hb:R_LeftToes .
+
+hb:R_RightAnkle a hb:AnatomicalRegion,
+        hb:RightAnkle ;
+    rdfs:label "Right ankle"@en ;
+    hb:directPartOf hb:R_RightLowerLimb .
+
+hb:R_RightElbow a hb:AnatomicalRegion,
+        hb:RightElbow ;
+    rdfs:label "Right elbow"@en ;
+    hb:directPartOf hb:R_RightUpperLimb .
+
+hb:R_RightFifthToe a hb:AnatomicalRegion,
+        hb:RightFifthToe ;
+    rdfs:label "Right fifth toe"@en ;
+    hb:directPartOf hb:R_RightToes .
+
+hb:R_RightFourthToe a hb:AnatomicalRegion,
+        hb:RightFourthToe ;
+    rdfs:label "Right fourth toe"@en ;
+    hb:directPartOf hb:R_RightToes .
+
+hb:R_RightIndexFinger a hb:AnatomicalRegion,
+        hb:RightIndexFinger ;
+    rdfs:label "Right index finger"@en ;
+    hb:directPartOf hb:R_RightFingers .
+
+hb:R_RightLittleFinger a hb:AnatomicalRegion,
+        hb:RightLittleFinger ;
+    rdfs:label "Right little finger"@en ;
+    hb:directPartOf hb:R_RightFingers .
+
+hb:R_RightMiddleFinger a hb:AnatomicalRegion,
+        hb:RightMiddleFinger ;
+    rdfs:label "Right middle finger"@en ;
+    hb:directPartOf hb:R_RightFingers .
+
+hb:R_RightRingFinger a hb:AnatomicalRegion,
+        hb:RightRingFinger ;
+    rdfs:label "Right ring finger"@en ;
+    hb:directPartOf hb:R_RightFingers .
+
+hb:R_RightSecondToe a hb:AnatomicalRegion,
+        hb:RightSecondToe ;
+    rdfs:label "Right second toe"@en ;
+    hb:directPartOf hb:R_RightToes .
+
+hb:R_RightShoulder a hb:AnatomicalRegion,
+        hb:RightShoulder ;
+    rdfs:label "Right shoulder"@en ;
+    hb:directPartOf hb:R_RightUpperLimb .
+
+hb:R_RightThirdToe a hb:AnatomicalRegion,
+        hb:RightThirdToe ;
+    rdfs:label "Right third toe"@en ;
+    hb:directPartOf hb:R_RightToes .
+
+hb:R_Head a hb:AnatomicalRegion,
+        hb:Head ;
+    rdfs:label "Head"@en ;
+    hb:directPartOf hb:R_HumanBody .
+
+hb:R_HumanBody a hb:AnatomicalRegion,
+        hb:HumanBody ;
+    rdfs:label "Human body"@en .
+
+hb:R_LeftEarRegion a hb:AnatomicalRegion,
+        hb:LeftEarRegion ;
+    rdfs:label "Left ear region"@en ;
+    hb:directPartOf hb:R_Head .
+
+hb:R_LeftFoot a hb:AnatomicalRegion,
+        hb:LeftFoot ;
+    rdfs:label "Left foot"@en ;
+    hb:directPartOf hb:R_LeftLowerLimb .
+
+hb:R_LeftKnee a hb:AnatomicalRegion,
+        hb:LeftKnee ;
+    rdfs:label "Left knee"@en ;
+    hb:directPartOf hb:R_LeftLowerLimb .
+
+hb:R_Limbs a hb:AnatomicalRegion,
+        hb:Limbs ;
+    rdfs:label "Limbs"@en ;
+    hb:directPartOf hb:R_HumanBody .
+
+hb:R_Pelvis a hb:AnatomicalRegion,
+        hb:Pelvis ;
+    rdfs:label "Pelvis"@en ;
+    hb:directPartOf hb:R_Trunk .
+
+hb:R_RightEarRegion a hb:AnatomicalRegion,
+        hb:RightEarRegion ;
+    rdfs:label "Right ear region"@en ;
+    hb:directPartOf hb:R_Head .
+
+hb:R_RightFoot a hb:AnatomicalRegion,
+        hb:RightFoot ;
+    rdfs:label "Right foot"@en ;
+    hb:directPartOf hb:R_RightLowerLimb .
+
+hb:R_RightKnee a hb:AnatomicalRegion,
+        hb:RightKnee ;
+    rdfs:label "Right knee"@en ;
+    hb:directPartOf hb:R_RightLowerLimb .
+
+hb:R_Trunk a hb:AnatomicalRegion,
+        hb:Trunk ;
+    rdfs:label "Trunk"@en ;
+    hb:directPartOf hb:R_HumanBody .
 
 hb:B021 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Mandible"@en ;
+    hb:anatomicalDescription "The mandible forms the lower jaw."@en ;
+    hb:functionalDescription "The mandible moves the lower teeth during chewing."@en ;
     hb:hasMesh hb:B021_mesh ;
     hb:hasPose hb:B021_pose ;
     hb:latinName "Mandibula"^^xsd:string ;
+    hb:memberOfRegion hb:R_OralRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B023 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Atlas C1"@en ;
+    hb:anatomicalDescription "The atlas is the first vertebra in the neck."@en ;
+    hb:functionalDescription "The atlas supports the skull."@en ;
     hb:hasMesh hb:B023_mesh ;
     hb:hasPose hb:B023_pose ;
     hb:latinName "Atlas"^^xsd:string ;
+    hb:memberOfRegion hb:R_PosteriorNeck ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B024 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Axis C2"@en ;
+    hb:anatomicalDescription "The axis is the second vertebra in the neck."@en ;
+    hb:functionalDescription "The axis allows the head to turn."@en ;
     hb:hasMesh hb:B024_mesh ;
     hb:hasPose hb:B024_pose ;
     hb:latinName "Axis"^^xsd:string ;
+    hb:memberOfRegion hb:R_PosteriorNeck ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B025 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra C3"@en ;
+    hb:anatomicalDescription "Vertebra C3 lies in the neck."@en ;
+    hb:functionalDescription "Vertebra C3 helps the neck bend."@en ;
     hb:hasMesh hb:B025_mesh ;
     hb:hasPose hb:B025_pose ;
     hb:latinName "Vertebra cervicalis III"^^xsd:string ;
+    hb:memberOfRegion hb:R_PosteriorNeck ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B026 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra C4"@en ;
+    hb:anatomicalDescription "Vertebra C4 lies in the neck."@en ;
+    hb:functionalDescription "Vertebra C4 helps the neck bend."@en ;
     hb:hasMesh hb:B026_mesh ;
     hb:hasPose hb:B026_pose ;
     hb:latinName "Vertebra cervicalis IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_PosteriorNeck ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B027 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra C5"@en ;
+    hb:anatomicalDescription "Vertebra C5 lies in the neck."@en ;
+    hb:functionalDescription "Vertebra C5 helps the neck bend."@en ;
     hb:hasMesh hb:B027_mesh ;
     hb:hasPose hb:B027_pose ;
     hb:latinName "Vertebra cervicalis V"^^xsd:string ;
+    hb:memberOfRegion hb:R_PosteriorNeck ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B028 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra C6"@en ;
+    hb:anatomicalDescription "Vertebra C6 lies in the neck."@en ;
+    hb:functionalDescription "Vertebra C6 helps the neck bend."@en ;
     hb:hasMesh hb:B028_mesh ;
     hb:hasPose hb:B028_pose ;
     hb:latinName "Vertebra cervicalis VI"^^xsd:string ;
+    hb:memberOfRegion hb:R_PosteriorNeck ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B029 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra C7"@en ;
+    hb:anatomicalDescription "Vertebra C7 lies in the neck."@en ;
+    hb:functionalDescription "Vertebra C7 helps the neck bend."@en ;
     hb:hasMesh hb:B029_mesh ;
     hb:hasPose hb:B029_pose ;
     hb:latinName "Vertebra cervicalis VII"^^xsd:string ;
+    hb:memberOfRegion hb:R_PosteriorNeck ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B042 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra L1"@en ;
+    hb:anatomicalDescription "Vertebra L1 lies in the lower back."@en ;
+    hb:functionalDescription "Vertebra L1 supports the weight of the upper body."@en ;
     hb:hasMesh hb:B042_mesh ;
     hb:hasPose hb:B042_pose ;
     hb:latinName "Vertebra lumbalis I"^^xsd:string ;
+    hb:memberOfRegion hb:R_LumbarRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B043 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra L2"@en ;
+    hb:anatomicalDescription "Vertebra L2 lies in the lower back."@en ;
+    hb:functionalDescription "Vertebra L2 supports the weight of the upper body."@en ;
     hb:hasMesh hb:B043_mesh ;
     hb:hasPose hb:B043_pose ;
     hb:latinName "Vertebra lumbalis II"^^xsd:string ;
+    hb:memberOfRegion hb:R_LumbarRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B044 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra L3"@en ;
+    hb:anatomicalDescription "Vertebra L3 lies in the lower back."@en ;
+    hb:functionalDescription "Vertebra L3 supports the weight of the upper body."@en ;
     hb:hasMesh hb:B044_mesh ;
     hb:hasPose hb:B044_pose ;
     hb:latinName "Vertebra lumbalis III"^^xsd:string ;
+    hb:memberOfRegion hb:R_LumbarRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B045 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra L4"@en ;
+    hb:anatomicalDescription "Vertebra L4 lies in the lower back."@en ;
+    hb:functionalDescription "Vertebra L4 supports the weight of the upper body."@en ;
     hb:hasMesh hb:B045_mesh ;
     hb:hasPose hb:B045_pose ;
     hb:latinName "Vertebra lumbalis IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_LumbarRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B046 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra L5"@en ;
+    hb:anatomicalDescription "Vertebra L5 lies in the lower back."@en ;
+    hb:functionalDescription "Vertebra L5 supports the weight of the upper body."@en ;
     hb:hasMesh hb:B046_mesh ;
     hb:hasPose hb:B046_pose ;
     hb:latinName "Vertebra lumbalis V"^^xsd:string ;
+    hb:memberOfRegion hb:R_LumbarRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B071 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Sternum"@en ;
+    hb:anatomicalDescription "The sternum lies at the front of the chest."@en ;
+    hb:functionalDescription "The sternum helps protect the heart."@en ;
     hb:hasMesh hb:B071_mesh ;
     hb:hasPose hb:B071_pose ;
     hb:latinName "Sternum"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B075 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 2"@en ;
+    hb:anatomicalDescription "Rib 2 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 2 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B075_mesh ;
     hb:hasPose hb:B075_pose ;
     hb:latinName "Costa II"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B076 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 3"@en ;
+    hb:anatomicalDescription "Rib 3 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 3 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B076_mesh ;
     hb:hasPose hb:B076_pose ;
     hb:latinName "Costa III"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B077 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 4"@en ;
+    hb:anatomicalDescription "Rib 4 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 4 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B077_mesh ;
     hb:hasPose hb:B077_pose ;
     hb:latinName "Costa IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B078 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 5"@en ;
+    hb:anatomicalDescription "Rib 5 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 5 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B078_mesh ;
     hb:hasPose hb:B078_pose ;
     hb:latinName "Costa V"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B079 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 6"@en ;
+    hb:anatomicalDescription "Rib 6 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 6 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B079_mesh ;
     hb:hasPose hb:B079_pose ;
     hb:latinName "Costa VI"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B080 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 7"@en ;
+    hb:anatomicalDescription "Rib 7 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 7 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B080_mesh ;
     hb:hasPose hb:B080_pose ;
     hb:latinName "Costa VII"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B081 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 8"@en ;
+    hb:anatomicalDescription "Rib 8 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 8 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B081_mesh ;
     hb:hasPose hb:B081_pose ;
     hb:latinName "Costa VIII"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B082 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right rib 9"@en ;
+    hb:anatomicalDescription "Rib 9 on the right curves around the chest."@en ;
+    hb:functionalDescription "Rib 9 on the right moves with the chest during breathing."@en ;
     hb:hasMesh hb:B082_mesh ;
     hb:hasPose hb:B082_pose ;
     hb:latinName "Costa IX"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B087 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 2"@en ;
+    hb:anatomicalDescription "Rib 2 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 2 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B087_mesh ;
     hb:hasPose hb:B087_pose ;
     hb:latinName "Costa II"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B088 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 3"@en ;
+    hb:anatomicalDescription "Rib 3 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 3 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B088_mesh ;
     hb:hasPose hb:B088_pose ;
     hb:latinName "Costa III"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B089 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 4"@en ;
+    hb:anatomicalDescription "Rib 4 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 4 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B089_mesh ;
     hb:hasPose hb:B089_pose ;
     hb:latinName "Costa IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B090 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 5"@en ;
+    hb:anatomicalDescription "Rib 5 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 5 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B090_mesh ;
     hb:hasPose hb:B090_pose ;
     hb:latinName "Costa V"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B091 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 6"@en ;
+    hb:anatomicalDescription "Rib 6 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 6 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B091_mesh ;
     hb:hasPose hb:B091_pose ;
     hb:latinName "Costa VI"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B092 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 7"@en ;
+    hb:anatomicalDescription "Rib 7 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 7 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B092_mesh ;
     hb:hasPose hb:B092_pose ;
     hb:latinName "Costa VII"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B093 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 8"@en ;
+    hb:anatomicalDescription "Rib 8 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 8 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B093_mesh ;
     hb:hasPose hb:B093_pose ;
     hb:latinName "Costa VIII"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B094 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left rib 9"@en ;
+    hb:anatomicalDescription "Rib 9 on the left curves around the chest."@en ;
+    hb:functionalDescription "Rib 9 on the left moves with the chest during breathing."@en ;
     hb:hasMesh hb:B094_mesh ;
     hb:hasPose hb:B094_pose ;
     hb:latinName "Costa IX"^^xsd:string ;
+    hb:memberOfRegion hb:R_Thorax ;
     hb:region "Thorax"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B114 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right clavicle"@en ;
+    hb:anatomicalDescription "The right clavicle extends from the breastbone to the right shoulder."@en ;
+    hb:functionalDescription "The right clavicle holds the right shoulder away from the chest."@en ;
     hb:hasMesh hb:B114_mesh ;
     hb:hasPose hb:B114_pose ;
     hb:latinName "Clavicula"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightShoulder ;
     hb:region "Shoulder"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B115 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right scapula"@en ;
+    hb:anatomicalDescription "The right scapula lies on the right side of the upper back."@en ;
+    hb:functionalDescription "The right scapula provides a socket for the upper arm bone."@en ;
     hb:hasMesh hb:B115_mesh ;
     hb:hasPose hb:B115_pose ;
     hb:latinName "Scapula"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightShoulder ;
     hb:region "Shoulder"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B127 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right first metacarpal bone"@en ;
+    hb:anatomicalDescription "The right first metacarpal bone lies between the wrist and the thumb."@en ;
+    hb:functionalDescription "The right first metacarpal bone supports the thumb during gripping."@en ;
     hb:hasMesh hb:B127_mesh ;
     hb:hasPose hb:B127_pose ;
     hb:latinName "Os metacarpi I"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B132 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right thumb proximal phalanx"@en ;
+    hb:anatomicalDescription "The right thumb proximal phalanx lies at the base of the right thumb."@en ;
+    hb:functionalDescription "The right thumb proximal phalanx acts as a lever when the thumb bends."@en ;
     hb:hasMesh hb:B132_mesh ;
     hb:hasPose hb:B132_pose ;
     hb:latinName "Phalanx proximalis digiti I manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightThumb ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B133 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right index finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The right index finger proximal phalanx lies at the base of the right index finger."@en ;
+    hb:functionalDescription "The right index finger proximal phalanx acts as a lever when the index finger bends."@en ;
     hb:hasMesh hb:B133_mesh ;
     hb:hasPose hb:B133_pose ;
     hb:latinName "Phalanx proximalis digiti II manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightIndexFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B134 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right middle finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The right middle finger proximal phalanx lies at the base of the right middle finger."@en ;
+    hb:functionalDescription "The right middle finger proximal phalanx acts as a lever when the middle finger bends."@en ;
     hb:hasMesh hb:B134_mesh ;
     hb:hasPose hb:B134_pose ;
     hb:latinName "Phalanx proximalis digiti III manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMiddleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B135 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right ring finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The right ring finger proximal phalanx lies at the base of the right ring finger."@en ;
+    hb:functionalDescription "The right ring finger proximal phalanx acts as a lever when the ring finger bends."@en ;
     hb:hasMesh hb:B135_mesh ;
     hb:hasPose hb:B135_pose ;
     hb:latinName "Phalanx proximalis digiti IV manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightRingFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B136 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right little finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The right little finger proximal phalanx lies at the base of the right little finger."@en ;
+    hb:functionalDescription "The right little finger proximal phalanx acts as a lever when the little finger bends."@en ;
     hb:hasMesh hb:B136_mesh ;
     hb:hasPose hb:B136_pose ;
     hb:latinName "Phalanx proximalis digiti V manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightLittleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B137 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right index finger middle phalanx"@en ;
+    hb:anatomicalDescription "The right index finger middle phalanx lies at the middle of the right index finger."@en ;
+    hb:functionalDescription "The right index finger middle phalanx acts as a lever when the index finger bends."@en ;
     hb:hasMesh hb:B137_mesh ;
     hb:hasPose hb:B137_pose ;
     hb:latinName "Phalanx media digiti II manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightIndexFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B138 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right middle finger middle phalanx"@en ;
+    hb:anatomicalDescription "The right middle finger middle phalanx lies at the middle of the right middle finger."@en ;
+    hb:functionalDescription "The right middle finger middle phalanx acts as a lever when the middle finger bends."@en ;
     hb:hasMesh hb:B138_mesh ;
     hb:hasPose hb:B138_pose ;
     hb:latinName "Phalanx media digiti III manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMiddleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B139 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right ring finger middle phalanx"@en ;
+    hb:anatomicalDescription "The right ring finger middle phalanx lies at the middle of the right ring finger."@en ;
+    hb:functionalDescription "The right ring finger middle phalanx acts as a lever when the ring finger bends."@en ;
     hb:hasMesh hb:B139_mesh ;
     hb:hasPose hb:B139_pose ;
     hb:latinName "Phalanx media digiti IV manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightRingFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B140 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right little finger middle phalanx"@en ;
+    hb:anatomicalDescription "The right little finger middle phalanx lies at the middle of the right little finger."@en ;
+    hb:functionalDescription "The right little finger middle phalanx acts as a lever when the little finger bends."@en ;
     hb:hasMesh hb:B140_mesh ;
     hb:hasPose hb:B140_pose ;
     hb:latinName "Phalanx media digiti V manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightLittleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B146 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left clavicle"@en ;
+    hb:anatomicalDescription "The left clavicle extends from the breastbone to the left shoulder."@en ;
+    hb:functionalDescription "The left clavicle holds the left shoulder away from the chest."@en ;
     hb:hasMesh hb:B146_mesh ;
     hb:hasPose hb:B146_pose ;
     hb:latinName "Clavicula"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftShoulder ;
     hb:region "Shoulder"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B147 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left scapula"@en ;
+    hb:anatomicalDescription "The left scapula lies on the left side of the upper back."@en ;
+    hb:functionalDescription "The left scapula provides a socket for the upper arm bone."@en ;
     hb:hasMesh hb:B147_mesh ;
     hb:hasPose hb:B147_pose ;
     hb:latinName "Scapula"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftShoulder ;
     hb:region "Shoulder"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B159 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left first metacarpal bone"@en ;
+    hb:anatomicalDescription "The left first metacarpal bone lies between the wrist and the thumb."@en ;
+    hb:functionalDescription "The left first metacarpal bone supports the thumb during gripping."@en ;
     hb:hasMesh hb:B159_mesh ;
     hb:hasPose hb:B159_pose ;
     hb:latinName "Os metacarpi I"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B164 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left thumb proximal phalanx"@en ;
+    hb:anatomicalDescription "The left thumb proximal phalanx lies at the base of the left thumb."@en ;
+    hb:functionalDescription "The left thumb proximal phalanx acts as a lever when the thumb bends."@en ;
     hb:hasMesh hb:B164_mesh ;
     hb:hasPose hb:B164_pose ;
     hb:latinName "Phalanx proximalis digiti I manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftThumb ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B165 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left index finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The left index finger proximal phalanx lies at the base of the left index finger."@en ;
+    hb:functionalDescription "The left index finger proximal phalanx acts as a lever when the index finger bends."@en ;
     hb:hasMesh hb:B165_mesh ;
     hb:hasPose hb:B165_pose ;
     hb:latinName "Phalanx proximalis digiti II manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftIndexFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B166 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left middle finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The left middle finger proximal phalanx lies at the base of the left middle finger."@en ;
+    hb:functionalDescription "The left middle finger proximal phalanx acts as a lever when the middle finger bends."@en ;
     hb:hasMesh hb:B166_mesh ;
     hb:hasPose hb:B166_pose ;
     hb:latinName "Phalanx proximalis digiti III manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMiddleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B167 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left ring finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The left ring finger proximal phalanx lies at the base of the left ring finger."@en ;
+    hb:functionalDescription "The left ring finger proximal phalanx acts as a lever when the ring finger bends."@en ;
     hb:hasMesh hb:B167_mesh ;
     hb:hasPose hb:B167_pose ;
     hb:latinName "Phalanx proximalis digiti IV manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftRingFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B168 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left little finger proximal phalanx"@en ;
+    hb:anatomicalDescription "The left little finger proximal phalanx lies at the base of the left little finger."@en ;
+    hb:functionalDescription "The left little finger proximal phalanx acts as a lever when the little finger bends."@en ;
     hb:hasMesh hb:B168_mesh ;
     hb:hasPose hb:B168_pose ;
     hb:latinName "Phalanx proximalis digiti V manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftLittleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B169 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left index finger middle phalanx"@en ;
+    hb:anatomicalDescription "The left index finger middle phalanx lies at the middle of the left index finger."@en ;
+    hb:functionalDescription "The left index finger middle phalanx acts as a lever when the index finger bends."@en ;
     hb:hasMesh hb:B169_mesh ;
     hb:hasPose hb:B169_pose ;
     hb:latinName "Phalanx media digiti II manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftIndexFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B170 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left middle finger middle phalanx"@en ;
+    hb:anatomicalDescription "The left middle finger middle phalanx lies at the middle of the left middle finger."@en ;
+    hb:functionalDescription "The left middle finger middle phalanx acts as a lever when the middle finger bends."@en ;
     hb:hasMesh hb:B170_mesh ;
     hb:hasPose hb:B170_pose ;
     hb:latinName "Phalanx media digiti III manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMiddleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B171 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left ring finger middle phalanx"@en ;
+    hb:anatomicalDescription "The left ring finger middle phalanx lies at the middle of the left ring finger."@en ;
+    hb:functionalDescription "The left ring finger middle phalanx acts as a lever when the ring finger bends."@en ;
     hb:hasMesh hb:B171_mesh ;
     hb:hasPose hb:B171_pose ;
     hb:latinName "Phalanx media digiti IV manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftRingFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B172 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left little finger middle phalanx"@en ;
+    hb:anatomicalDescription "The left little finger middle phalanx lies at the middle of the left little finger."@en ;
+    hb:functionalDescription "The left little finger middle phalanx acts as a lever when the little finger bends."@en ;
     hb:hasMesh hb:B172_mesh ;
     hb:hasPose hb:B172_pose ;
     hb:latinName "Phalanx media digiti V manus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftLittleFinger ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B185 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right calcaneus"@en ;
+    hb:anatomicalDescription "The right calcaneus forms the right heel."@en ;
+    hb:functionalDescription "The right calcaneus supports the heel during standing."@en ;
     hb:hasMesh hb:B185_mesh ;
     hb:hasPose hb:B185_pose ;
     hb:latinName "Calcaneus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHindfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B191 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right first metatarsal bone"@en ;
+    hb:anatomicalDescription "The right first metatarsal bone lies behind the great toe."@en ;
+    hb:functionalDescription "The right first metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B191_mesh ;
     hb:hasPose hb:B191_pose ;
     hb:latinName "Os metatarsi I"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B196 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right big toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The right big toe proximal phalanx lies at the base of the right great toe."@en ;
+    hb:functionalDescription "The right big toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B196_mesh ;
     hb:hasPose hb:B196_pose ;
     hb:latinName "Phalanx proximalis digiti I pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightGreatToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B197 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The right second toe proximal phalanx lies at the base of the right second toe."@en ;
+    hb:functionalDescription "The right second toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B197_mesh ;
     hb:hasPose hb:B197_pose ;
     hb:latinName "Phalanx proximalis digiti II pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightSecondToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B198 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right third toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The right third toe proximal phalanx lies at the base of the right third toe."@en ;
+    hb:functionalDescription "The right third toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B198_mesh ;
     hb:hasPose hb:B198_pose ;
     hb:latinName "Phalanx proximalis digiti III pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightThirdToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B199 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fourth toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The right fourth toe proximal phalanx lies at the base of the right fourth toe."@en ;
+    hb:functionalDescription "The right fourth toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B199_mesh ;
     hb:hasPose hb:B199_pose ;
     hb:latinName "Phalanx proximalis digiti IV pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightFourthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B200 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right little toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The right little toe proximal phalanx lies at the base of the right fifth toe."@en ;
+    hb:functionalDescription "The right little toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B200_mesh ;
     hb:hasPose hb:B200_pose ;
     hb:latinName "Phalanx proximalis digiti V pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B201 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second toe middle phalanx"@en ;
+    hb:anatomicalDescription "The right second toe middle phalanx lies at the middle of the right second toe."@en ;
+    hb:functionalDescription "The right second toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B201_mesh ;
     hb:hasPose hb:B201_pose ;
     hb:latinName "Phalanx media digiti II pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightSecondToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B202 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right third toe middle phalanx"@en ;
+    hb:anatomicalDescription "The right third toe middle phalanx lies at the middle of the right third toe."@en ;
+    hb:functionalDescription "The right third toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B202_mesh ;
     hb:hasPose hb:B202_pose ;
     hb:latinName "Phalanx media digiti III pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightThirdToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B203 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fourth toe middle phalanx"@en ;
+    hb:anatomicalDescription "The right fourth toe middle phalanx lies at the middle of the right fourth toe."@en ;
+    hb:functionalDescription "The right fourth toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B203_mesh ;
     hb:hasPose hb:B203_pose ;
     hb:latinName "Phalanx media digiti IV pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightFourthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B204 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right little toe middle phalanx"@en ;
+    hb:anatomicalDescription "The right little toe middle phalanx lies at the middle of the right fifth toe."@en ;
+    hb:functionalDescription "The right little toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B204_mesh ;
     hb:hasPose hb:B204_pose ;
     hb:latinName "Phalanx media digiti V pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B216 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left calcaneus"@en ;
+    hb:anatomicalDescription "The left calcaneus forms the left heel."@en ;
+    hb:functionalDescription "The left calcaneus supports the heel during standing."@en ;
     hb:hasMesh hb:B216_mesh ;
     hb:hasPose hb:B216_pose ;
     hb:latinName "Calcaneus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHindfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B222 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left first metatarsal bone"@en ;
+    hb:anatomicalDescription "The left first metatarsal bone lies behind the great toe."@en ;
+    hb:functionalDescription "The left first metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B222_mesh ;
     hb:hasPose hb:B222_pose ;
     hb:latinName "Os metatarsi I"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B227 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left big toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The left big toe proximal phalanx lies at the base of the left great toe."@en ;
+    hb:functionalDescription "The left big toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B227_mesh ;
     hb:hasPose hb:B227_pose ;
     hb:latinName "Phalanx proximalis digiti I pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftGreatToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B228 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left second toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The left second toe proximal phalanx lies at the base of the left second toe."@en ;
+    hb:functionalDescription "The left second toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B228_mesh ;
     hb:hasPose hb:B228_pose ;
     hb:latinName "Phalanx proximalis digiti II pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftSecondToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B229 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left third toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The left third toe proximal phalanx lies at the base of the left third toe."@en ;
+    hb:functionalDescription "The left third toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B229_mesh ;
     hb:hasPose hb:B229_pose ;
     hb:latinName "Phalanx proximalis digiti III pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftThirdToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B230 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fourth toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The left fourth toe proximal phalanx lies at the base of the left fourth toe."@en ;
+    hb:functionalDescription "The left fourth toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B230_mesh ;
     hb:hasPose hb:B230_pose ;
     hb:latinName "Phalanx proximalis digiti IV pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftFourthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B231 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left little toe proximal phalanx"@en ;
+    hb:anatomicalDescription "The left little toe proximal phalanx lies at the base of the left fifth toe."@en ;
+    hb:functionalDescription "The left little toe proximal phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B231_mesh ;
     hb:hasPose hb:B231_pose ;
     hb:latinName "Phalanx proximalis digiti V pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B232 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left second toe middle phalanx"@en ;
+    hb:anatomicalDescription "The left second toe middle phalanx lies at the middle of the left second toe."@en ;
+    hb:functionalDescription "The left second toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B232_mesh ;
     hb:hasPose hb:B232_pose ;
     hb:latinName "Phalanx media digiti II pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftSecondToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B233 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left third toe middle phalanx"@en ;
+    hb:anatomicalDescription "The left third toe middle phalanx lies at the middle of the left third toe."@en ;
+    hb:functionalDescription "The left third toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B233_mesh ;
     hb:hasPose hb:B233_pose ;
     hb:latinName "Phalanx media digiti III pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftThirdToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B234 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fourth toe middle phalanx"@en ;
+    hb:anatomicalDescription "The left fourth toe middle phalanx lies at the middle of the left fourth toe."@en ;
+    hb:functionalDescription "The left fourth toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B234_mesh ;
     hb:hasPose hb:B234_pose ;
     hb:latinName "Phalanx media digiti IV pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftFourthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B235 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left little toe middle phalanx"@en ;
+    hb:anatomicalDescription "The left little toe middle phalanx lies at the middle of the left fifth toe."@en ;
+    hb:functionalDescription "The left little toe middle phalanx helps the toe bend during walking."@en ;
     hb:hasMesh hb:B235_mesh ;
     hb:hasPose hb:B235_pose ;
     hb:latinName "Phalanx media digiti V pedis"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:R_LeftFingers a hb:AnatomicalRegion,
+        hb:LeftFingers ;
+    rdfs:label "Left fingers"@en ;
+    hb:directPartOf hb:R_LeftHand .
+
+hb:R_LeftForefoot a hb:AnatomicalRegion,
+        hb:LeftForefoot ;
+    rdfs:label "Left forefoot"@en ;
+    hb:directPartOf hb:R_LeftFoot .
+
+hb:R_LeftMidfoot a hb:AnatomicalRegion,
+        hb:LeftMidfoot ;
+    rdfs:label "Left midfoot"@en ;
+    hb:directPartOf hb:R_LeftFoot .
+
+hb:R_LeftPalm a hb:AnatomicalRegion,
+        hb:LeftPalm ;
+    rdfs:label "Left palm"@en ;
+    hb:directPartOf hb:R_LeftHand .
+
+hb:R_LeftToes a hb:AnatomicalRegion,
+        hb:LeftToes ;
+    rdfs:label "Left toes"@en ;
+    hb:directPartOf hb:R_LeftFoot .
+
+hb:R_LumbarRegion a hb:AnatomicalRegion,
+        hb:LumbarRegion ;
+    rdfs:label "Lumbar region"@en ;
+    hb:directPartOf hb:R_Back .
+
+hb:R_OralRegion a hb:AnatomicalRegion,
+        hb:OralRegion ;
+    rdfs:label "Oral region"@en ;
+    hb:directPartOf hb:R_FacialRegion .
+
+hb:R_RightFingers a hb:AnatomicalRegion,
+        hb:RightFingers ;
+    rdfs:label "Right fingers"@en ;
+    hb:directPartOf hb:R_RightHand .
+
+hb:R_RightForefoot a hb:AnatomicalRegion,
+        hb:RightForefoot ;
+    rdfs:label "Right forefoot"@en ;
+    hb:directPartOf hb:R_RightFoot .
+
+hb:R_RightMidfoot a hb:AnatomicalRegion,
+        hb:RightMidfoot ;
+    rdfs:label "Right midfoot"@en ;
+    hb:directPartOf hb:R_RightFoot .
+
+hb:R_RightPalm a hb:AnatomicalRegion,
+        hb:RightPalm ;
+    rdfs:label "Right palm"@en ;
+    hb:directPartOf hb:R_RightHand .
+
+hb:R_RightToes a hb:AnatomicalRegion,
+        hb:RightToes ;
+    rdfs:label "Right toes"@en ;
+    hb:directPartOf hb:R_RightFoot .
+
+hb:R_FacialRegion a hb:AnatomicalRegion,
+        hb:FacialRegion ;
+    rdfs:label "Facial region"@en ;
+    hb:directPartOf hb:R_Head .
+
+hb:R_LeftLowerLimb a hb:AnatomicalRegion,
+        hb:LeftLowerLimb ;
+    rdfs:label "Left lower limb"@en ;
+    hb:directPartOf hb:R_Limbs .
+
+hb:R_LeftUpperLimb a hb:AnatomicalRegion,
+        hb:LeftUpperLimb ;
+    rdfs:label "Left upper limb"@en ;
+    hb:directPartOf hb:R_Limbs .
+
+hb:R_RightLowerLimb a hb:AnatomicalRegion,
+        hb:RightLowerLimb ;
+    rdfs:label "Right lower limb"@en ;
+    hb:directPartOf hb:R_Limbs .
+
+hb:R_RightUpperLimb a hb:AnatomicalRegion,
+        hb:RightUpperLimb ;
+    rdfs:label "Right upper limb"@en ;
+    hb:directPartOf hb:R_Limbs .
 
 hb:B116 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right humerus"@en ;
+    hb:anatomicalDescription "The right humerus extends from the right shoulder to the elbow."@en ;
+    hb:functionalDescription "The right humerus acts as a lever for muscles that move the arm."@en ;
     hb:hasMesh hb:B116_mesh ;
     hb:hasPose hb:B116_pose ;
     hb:latinName "Humerus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightArm,
+        hb:R_RightElbow,
+        hb:R_RightShoulder ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B118 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right ulna"@en ;
+    hb:anatomicalDescription "The right ulna lies on the little finger side of the right forearm."@en ;
+    hb:functionalDescription "The right ulna forms the main hinge of the elbow."@en ;
     hb:hasMesh hb:B118_mesh ;
     hb:hasPose hb:B118_pose ;
     hb:latinName "Ulna"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightElbow,
+        hb:R_RightForearm,
+        hb:R_RightWrist ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B121 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right triquetral"@en ;
+    hb:anatomicalDescription "The right triquetral lies on the little finger side of the right wrist."@en ;
+    hb:functionalDescription "The right triquetral helps the wrist bend towards the little finger."@en ;
     hb:hasMesh hb:B121_mesh ;
     hb:hasPose hb:B121_pose ;
     hb:latinName "Os triquetrum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B131 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fifth metacarpal bone"@en ;
+    hb:anatomicalDescription "The right fifth metacarpal bone lies between the wrist and the little finger."@en ;
+    hb:functionalDescription "The right fifth metacarpal bone supports the little finger during gripping."@en ;
     hb:hasMesh hb:B131_mesh ;
     hb:hasPose hb:B131_pose ;
     hb:latinName "Os metacarpi V"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B148 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left humerus"@en ;
+    hb:anatomicalDescription "The left humerus extends from the left shoulder to the elbow."@en ;
+    hb:functionalDescription "The left humerus acts as a lever for muscles that move the arm."@en ;
     hb:hasMesh hb:B148_mesh ;
     hb:hasPose hb:B148_pose ;
     hb:latinName "Humerus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftArm,
+        hb:R_LeftElbow,
+        hb:R_LeftShoulder ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B150 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left ulna"@en ;
+    hb:anatomicalDescription "The left ulna lies on the little finger side of the left forearm."@en ;
+    hb:functionalDescription "The left ulna forms the main hinge of the elbow."@en ;
     hb:hasMesh hb:B150_mesh ;
     hb:hasPose hb:B150_pose ;
     hb:latinName "Ulna"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftElbow,
+        hb:R_LeftForearm,
+        hb:R_LeftWrist ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B153 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left triquetral"@en ;
+    hb:anatomicalDescription "The left triquetral lies on the little finger side of the left wrist."@en ;
+    hb:functionalDescription "The left triquetral helps the wrist bend towards the little finger."@en ;
     hb:hasMesh hb:B153_mesh ;
     hb:hasPose hb:B153_pose ;
     hb:latinName "Os triquetrum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B163 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fifth metacarpal bone"@en ;
+    hb:anatomicalDescription "The left fifth metacarpal bone lies between the wrist and the little finger."@en ;
+    hb:functionalDescription "The left fifth metacarpal bone supports the little finger during gripping."@en ;
     hb:hasMesh hb:B163_mesh ;
     hb:hasPose hb:B163_pose ;
     hb:latinName "Os metacarpi V"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B178 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right hip bone"@en ;
+    hb:anatomicalDescription "The right hip bone forms the right side of the pelvis."@en ;
+    hb:functionalDescription "The right hip bone transfers weight to the right thigh."@en ;
     hb:hasMesh hb:B178_mesh ;
     hb:hasPose hb:B178_pose ;
     hb:latinName "Os coxae"^^xsd:string ;
+    hb:memberOfRegion hb:R_Pelvis,
+        hb:R_RightHip ;
     hb:region "Pelvis"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B179 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left hip bone"@en ;
+    hb:anatomicalDescription "The left hip bone forms the left side of the pelvis."@en ;
+    hb:functionalDescription "The left hip bone transfers weight to the left thigh."@en ;
     hb:hasMesh hb:B179_mesh ;
     hb:hasPose hb:B179_pose ;
     hb:latinName "Os coxae"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHip,
+        hb:R_Pelvis ;
     hb:region "Pelvis"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B180 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right femur"@en ;
+    hb:anatomicalDescription "The right femur is a long bone in the right thigh. It extends from the hip to the knee."@en ;
+    hb:functionalDescription "The right femur supports body weight. It transfers force between the hip and the knee."@en ;
     hb:hasMesh hb:B180_mesh ;
     hb:hasPose hb:B180_pose ;
     hb:latinName "Femur"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHip,
+        hb:R_RightKnee,
+        hb:R_RightThigh ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B183 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fibula"@en ;
+    hb:anatomicalDescription "The right fibula lies on the outer side of the right lower leg."@en ;
+    hb:functionalDescription "The right fibula stabilizes the outer side of the ankle."@en ;
     hb:hasMesh hb:B183_mesh ;
     hb:hasPose hb:B183_pose ;
     hb:latinName "Fibula"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightAnkle,
+        hb:R_RightKnee,
+        hb:R_RightLeg ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B195 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fifth metatarsal bone"@en ;
+    hb:anatomicalDescription "The right fifth metatarsal bone lies behind the fifth toe."@en ;
+    hb:functionalDescription "The right fifth metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B195_mesh ;
     hb:hasPose hb:B195_pose ;
     hb:latinName "Os metatarsi V"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B211 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left femur"@en ;
+    hb:anatomicalDescription "The left femur is a long bone in the left thigh. It extends from the hip to the knee."@en ;
+    hb:functionalDescription "The left femur supports body weight. It transfers force between the hip and the knee."@en ;
     hb:hasMesh hb:B211_mesh ;
     hb:hasPose hb:B211_pose ;
     hb:latinName "Femur"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHip,
+        hb:R_LeftKnee,
+        hb:R_LeftThigh ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B214 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fibula"@en ;
+    hb:anatomicalDescription "The left fibula lies on the outer side of the left lower leg."@en ;
+    hb:functionalDescription "The left fibula stabilizes the outer side of the ankle."@en ;
     hb:hasMesh hb:B214_mesh ;
     hb:hasPose hb:B214_pose ;
     hb:latinName "Fibula"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftAnkle,
+        hb:R_LeftKnee,
+        hb:R_LeftLeg ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B226 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fifth metatarsal bone"@en ;
+    hb:anatomicalDescription "The left fifth metatarsal bone lies behind the fifth toe."@en ;
+    hb:functionalDescription "The left fifth metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B226_mesh ;
     hb:hasPose hb:B226_pose ;
     hb:latinName "Os metatarsi V"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:R_LeftOrbitalRegion a hb:AnatomicalRegion,
+        hb:LeftOrbitalRegion ;
+    rdfs:label "Left orbital region"@en ;
+    hb:directPartOf hb:R_FacialRegion .
+
+hb:R_PosteriorNeck a hb:AnatomicalRegion,
+        hb:PosteriorNeck ;
+    rdfs:label "Posterior neck"@en ;
+    hb:directPartOf hb:R_Neck .
+
+hb:R_RightOrbitalRegion a hb:AnatomicalRegion,
+        hb:RightOrbitalRegion ;
+    rdfs:label "Right orbital region"@en ;
+    hb:directPartOf hb:R_FacialRegion .
 
 hb:B047 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Sacrum"@en ;
+    hb:anatomicalDescription "The sacrum lies between the two hip bones."@en ;
+    hb:functionalDescription "The sacrum transfers weight from the spine to the pelvis."@en ;
     hb:hasMesh hb:B047_mesh ;
     hb:hasPose hb:B047_pose ;
     hb:latinName "Os sacrum"^^xsd:string ;
+    hb:memberOfRegion hb:R_Pelvis,
+        hb:R_SacralRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
+
+hb:R_CranialRegion a hb:AnatomicalRegion,
+        hb:CranialRegion ;
+    rdfs:label "Cranial region"@en ;
+    hb:directPartOf hb:R_Head .
 
 hb:B008 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right nasal bone"@en ;
+    hb:anatomicalDescription "The right nasal bone forms part of the bridge of the nose."@en ;
+    hb:functionalDescription "The right nasal bone supports the upper part of the nose."@en ;
     hb:hasMesh hb:B008_mesh ;
     hb:hasPose hb:B008_pose ;
     hb:latinName "Os nasale"^^xsd:string ;
+    hb:memberOfRegion hb:R_NasalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B009 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right lacrimal bone"@en ;
+    hb:anatomicalDescription "The right lacrimal bone lies on the inner wall of the right eye socket."@en ;
+    hb:functionalDescription "The right lacrimal bone helps form the channel that drains tears."@en ;
     hb:hasMesh hb:B009_mesh ;
     hb:hasPose hb:B009_pose ;
     hb:latinName "Os lacrimale"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B010 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right zygomatic bone"@en ;
+    hb:anatomicalDescription "The right zygomatic bone forms the right cheekbone."@en ;
+    hb:functionalDescription "The right zygomatic bone helps protect the right eye."@en ;
     hb:hasMesh hb:B010_mesh ;
     hb:hasPose hb:B010_pose ;
     hb:latinName "Os zygomaticum"^^xsd:string ;
+    hb:memberOfRegion hb:R_FacialRegion,
+        hb:R_RightOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B013 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right inferior nasal concha"@en ;
+    hb:anatomicalDescription "The right inferior nasal concha curves into the right nasal passage."@en ;
+    hb:functionalDescription "The right inferior nasal concha helps warm and humidify inhaled air."@en ;
     hb:hasMesh hb:B013_mesh ;
     hb:hasPose hb:B013_pose ;
     hb:latinName "Concha nasalis inferior"^^xsd:string ;
+    hb:memberOfRegion hb:R_NasalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B014 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left nasal bone"@en ;
+    hb:anatomicalDescription "The left nasal bone forms part of the bridge of the nose."@en ;
+    hb:functionalDescription "The left nasal bone supports the upper part of the nose."@en ;
     hb:hasMesh hb:B014_mesh ;
     hb:hasPose hb:B014_pose ;
     hb:latinName "Os nasale"^^xsd:string ;
+    hb:memberOfRegion hb:R_NasalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B015 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left lacrimal bone"@en ;
+    hb:anatomicalDescription "The left lacrimal bone lies on the inner wall of the left eye socket."@en ;
+    hb:functionalDescription "The left lacrimal bone helps form the channel that drains tears."@en ;
     hb:hasMesh hb:B015_mesh ;
     hb:hasPose hb:B015_pose ;
     hb:latinName "Os lacrimale"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B016 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left zygomatic bone"@en ;
+    hb:anatomicalDescription "The left zygomatic bone forms the left cheekbone."@en ;
+    hb:functionalDescription "The left zygomatic bone helps protect the left eye."@en ;
     hb:hasMesh hb:B016_mesh ;
     hb:hasPose hb:B016_pose ;
     hb:latinName "Os zygomaticum"^^xsd:string ;
+    hb:memberOfRegion hb:R_FacialRegion,
+        hb:R_LeftOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B019 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left inferior nasal concha"@en ;
+    hb:anatomicalDescription "The left inferior nasal concha curves into the left nasal passage."@en ;
+    hb:functionalDescription "The left inferior nasal concha helps warm and humidify inhaled air."@en ;
     hb:hasMesh hb:B019_mesh ;
     hb:hasPose hb:B019_pose ;
     hb:latinName "Concha nasalis inferior"^^xsd:string ;
+    hb:memberOfRegion hb:R_NasalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B038 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T9"@en ;
+    hb:anatomicalDescription "Vertebra T9 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T9 anchors the ribs."@en ;
     hb:hasMesh hb:B038_mesh ;
     hb:hasPose hb:B038_pose ;
     hb:latinName "Vertebra thoracica IX"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B039 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T10"@en ;
+    hb:anatomicalDescription "Vertebra T10 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T10 anchors the ribs."@en ;
     hb:hasMesh hb:B039_mesh ;
     hb:hasPose hb:B039_pose ;
     hb:latinName "Vertebra thoracica X"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B040 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T11"@en ;
+    hb:anatomicalDescription "Vertebra T11 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T11 anchors the ribs."@en ;
     hb:hasMesh hb:B040_mesh ;
     hb:hasPose hb:B040_pose ;
     hb:latinName "Vertebra thoracica XI"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B041 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T12"@en ;
+    hb:anatomicalDescription "Vertebra T12 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T12 anchors the ribs."@en ;
     hb:hasMesh hb:B041_mesh ;
     hb:hasPose hb:B041_pose ;
     hb:latinName "Vertebra thoracica XII"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B120 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right lunate"@en ;
+    hb:anatomicalDescription "The right lunate lies near the centre of the right wrist."@en ;
+    hb:functionalDescription "The right lunate transfers loads from the hand to the radius."@en ;
     hb:hasMesh hb:B120_mesh ;
     hb:hasPose hb:B120_pose ;
     hb:latinName "Os lunatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B123 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right trapezium"@en ;
+    hb:anatomicalDescription "The right trapezium lies at the base of the right thumb."@en ;
+    hb:functionalDescription "The right trapezium helps the thumb move across the palm."@en ;
     hb:hasMesh hb:B123_mesh ;
     hb:hasPose hb:B123_pose ;
     hb:latinName "Os trapezium"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B124 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right trapezoid"@en ;
+    hb:anatomicalDescription "The right trapezoid lies at the base of the right index finger metacarpal."@en ;
+    hb:functionalDescription "The right trapezoid stabilizes the base of the index finger metacarpal."@en ;
     hb:hasMesh hb:B124_mesh ;
     hb:hasPose hb:B124_pose ;
     hb:latinName "Os trapezoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B126 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right hamate"@en ;
+    hb:anatomicalDescription "The right hamate lies near the bases of the right ring and little finger metacarpals."@en ;
+    hb:functionalDescription "The right hamate supports the ring and little finger metacarpals."@en ;
     hb:hasMesh hb:B126_mesh ;
     hb:hasPose hb:B126_pose ;
     hb:latinName "Os hamatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B129 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right third metacarpal bone"@en ;
+    hb:anatomicalDescription "The right third metacarpal bone lies between the wrist and the middle finger."@en ;
+    hb:functionalDescription "The right third metacarpal bone supports the middle finger during gripping."@en ;
     hb:hasMesh hb:B129_mesh ;
     hb:hasPose hb:B129_pose ;
     hb:latinName "Os metacarpi III"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B152 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left lunate"@en ;
+    hb:anatomicalDescription "The left lunate lies near the centre of the left wrist."@en ;
+    hb:functionalDescription "The left lunate transfers loads from the hand to the radius."@en ;
     hb:hasMesh hb:B152_mesh ;
     hb:hasPose hb:B152_pose ;
     hb:latinName "Os lunatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B155 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left trapezium"@en ;
+    hb:anatomicalDescription "The left trapezium lies at the base of the left thumb."@en ;
+    hb:functionalDescription "The left trapezium helps the thumb move across the palm."@en ;
     hb:hasMesh hb:B155_mesh ;
     hb:hasPose hb:B155_pose ;
     hb:latinName "Os trapezium"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B156 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left trapezoid"@en ;
+    hb:anatomicalDescription "The left trapezoid lies at the base of the left index finger metacarpal."@en ;
+    hb:functionalDescription "The left trapezoid stabilizes the base of the index finger metacarpal."@en ;
     hb:hasMesh hb:B156_mesh ;
     hb:hasPose hb:B156_pose ;
     hb:latinName "Os trapezoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B158 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left hamate"@en ;
+    hb:anatomicalDescription "The left hamate lies near the bases of the left ring and little finger metacarpals."@en ;
+    hb:functionalDescription "The left hamate supports the ring and little finger metacarpals."@en ;
     hb:hasMesh hb:B158_mesh ;
     hb:hasPose hb:B158_pose ;
     hb:latinName "Os hamatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B161 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left third metacarpal bone"@en ;
+    hb:anatomicalDescription "The left third metacarpal bone lies between the wrist and the middle finger."@en ;
+    hb:functionalDescription "The left third metacarpal bone supports the middle finger during gripping."@en ;
     hb:hasMesh hb:B161_mesh ;
     hb:hasPose hb:B161_pose ;
     hb:latinName "Os metacarpi III"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B182 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right tibia"@en ;
+    hb:anatomicalDescription "The right tibia is the larger bone of the right lower leg."@en ;
+    hb:functionalDescription "The right tibia transfers body weight from the knee to the ankle."@en ;
     hb:hasMesh hb:B182_mesh ;
     hb:hasPose hb:B182_pose ;
     hb:latinName "Tibia"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightAnkle,
+        hb:R_RightKnee,
+        hb:R_RightLeg ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B184 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right talus"@en ;
+    hb:anatomicalDescription "The right talus sits between the right lower leg and heel bone."@en ;
+    hb:functionalDescription "The right talus transfers weight from the leg to the foot."@en ;
     hb:hasMesh hb:B184_mesh ;
     hb:hasPose hb:B184_pose ;
     hb:latinName "Talus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightAnkle,
+        hb:R_RightHindfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B186 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right navicular"@en ;
+    hb:anatomicalDescription "The right navicular lies on the inner side of the right midfoot."@en ;
+    hb:functionalDescription "The right navicular helps support the inner arch of the foot."@en ;
     hb:hasMesh hb:B186_mesh ;
     hb:hasPose hb:B186_pose ;
     hb:latinName "Os naviculare"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B187 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right cuboid"@en ;
+    hb:anatomicalDescription "The right cuboid lies on the outer side of the right midfoot."@en ;
+    hb:functionalDescription "The right cuboid supports the outer edge of the foot."@en ;
     hb:hasMesh hb:B187_mesh ;
     hb:hasPose hb:B187_pose ;
     hb:latinName "Os cuboideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B188 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right medial cuneiform"@en ;
+    hb:anatomicalDescription "The right medial cuneiform lies behind the first metatarsal of the right foot."@en ;
+    hb:functionalDescription "The right medial cuneiform supports the inner arch of the foot."@en ;
     hb:hasMesh hb:B188_mesh ;
     hb:hasPose hb:B188_pose ;
     hb:latinName "Os cuneiforme mediale"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B189 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right intermediate cuneiform"@en ;
+    hb:anatomicalDescription "The right intermediate cuneiform lies behind the second metatarsal of the right foot."@en ;
+    hb:functionalDescription "The right intermediate cuneiform helps stabilize the second metatarsal."@en ;
     hb:hasMesh hb:B189_mesh ;
     hb:hasPose hb:B189_pose ;
     hb:latinName "Os cuneiforme intermedium"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B193 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right third metatarsal bone"@en ;
+    hb:anatomicalDescription "The right third metatarsal bone lies behind the third toe."@en ;
+    hb:functionalDescription "The right third metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B193_mesh ;
     hb:hasPose hb:B193_pose ;
     hb:latinName "Os metatarsi III"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B194 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fourth metatarsal bone"@en ;
+    hb:anatomicalDescription "The right fourth metatarsal bone lies behind the fourth toe."@en ;
+    hb:functionalDescription "The right fourth metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B194_mesh ;
     hb:hasPose hb:B194_pose ;
     hb:latinName "Os metatarsi IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B213 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left tibia"@en ;
+    hb:anatomicalDescription "The left tibia is the larger bone of the left lower leg."@en ;
+    hb:functionalDescription "The left tibia transfers body weight from the knee to the ankle."@en ;
     hb:hasMesh hb:B213_mesh ;
     hb:hasPose hb:B213_pose ;
     hb:latinName "Tibia"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftAnkle,
+        hb:R_LeftKnee,
+        hb:R_LeftLeg ;
     hb:region "Leg"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B215 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left talus"@en ;
+    hb:anatomicalDescription "The left talus sits between the left lower leg and heel bone."@en ;
+    hb:functionalDescription "The left talus transfers weight from the leg to the foot."@en ;
     hb:hasMesh hb:B215_mesh ;
     hb:hasPose hb:B215_pose ;
     hb:latinName "Talus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftAnkle,
+        hb:R_LeftHindfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B217 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left navicular"@en ;
+    hb:anatomicalDescription "The left navicular lies on the inner side of the left midfoot."@en ;
+    hb:functionalDescription "The left navicular helps support the inner arch of the foot."@en ;
     hb:hasMesh hb:B217_mesh ;
     hb:hasPose hb:B217_pose ;
     hb:latinName "Os naviculare"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B218 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left cuboid"@en ;
+    hb:anatomicalDescription "The left cuboid lies on the outer side of the left midfoot."@en ;
+    hb:functionalDescription "The left cuboid supports the outer edge of the foot."@en ;
     hb:hasMesh hb:B218_mesh ;
     hb:hasPose hb:B218_pose ;
     hb:latinName "Os cuboideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B219 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left medial cuneiform"@en ;
+    hb:anatomicalDescription "The left medial cuneiform lies behind the first metatarsal of the left foot."@en ;
+    hb:functionalDescription "The left medial cuneiform supports the inner arch of the foot."@en ;
     hb:hasMesh hb:B219_mesh ;
     hb:hasPose hb:B219_pose ;
     hb:latinName "Os cuneiforme mediale"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B220 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left intermediate cuneiform"@en ;
+    hb:anatomicalDescription "The left intermediate cuneiform lies behind the second metatarsal of the left foot."@en ;
+    hb:functionalDescription "The left intermediate cuneiform helps stabilize the second metatarsal."@en ;
     hb:hasMesh hb:B220_mesh ;
     hb:hasPose hb:B220_pose ;
     hb:latinName "Os cuneiforme intermedium"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B224 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left third metatarsal bone"@en ;
+    hb:anatomicalDescription "The left third metatarsal bone lies behind the third toe."@en ;
+    hb:functionalDescription "The left third metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B224_mesh ;
     hb:hasPose hb:B224_pose ;
     hb:latinName "Os metatarsi III"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B225 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fourth metatarsal bone"@en ;
+    hb:anatomicalDescription "The left fourth metatarsal bone lies behind the fourth toe."@en ;
+    hb:functionalDescription "The left fourth metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B225_mesh ;
     hb:hasPose hb:B225_pose ;
     hb:latinName "Os metatarsi IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:R_LeftHand a hb:AnatomicalRegion,
+        hb:LeftHand ;
+    rdfs:label "Left hand"@en ;
+    hb:directPartOf hb:R_LeftUpperLimb .
+
+hb:R_LeftWrist a hb:AnatomicalRegion,
+        hb:LeftWrist ;
+    rdfs:label "Left wrist"@en ;
+    hb:directPartOf hb:R_LeftUpperLimb .
+
+hb:R_NasalRegion a hb:AnatomicalRegion,
+        hb:NasalRegion ;
+    rdfs:label "Nasal region"@en ;
+    hb:directPartOf hb:R_FacialRegion .
+
+hb:R_RightHand a hb:AnatomicalRegion,
+        hb:RightHand ;
+    rdfs:label "Right hand"@en ;
+    hb:directPartOf hb:R_RightUpperLimb .
+
+hb:R_RightWrist a hb:AnatomicalRegion,
+        hb:RightWrist ;
+    rdfs:label "Right wrist"@en ;
+    hb:directPartOf hb:R_RightUpperLimb .
 
 hb:B001 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right parietal bone"@en ;
+    hb:anatomicalDescription "The right parietal bone forms part of the upper right side of the skull."@en ;
+    hb:functionalDescription "The right parietal bone protects the brain."@en ;
     hb:hasMesh hb:B001_mesh ;
     hb:hasPose hb:B001_pose ;
     hb:latinName "Os parietale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B002 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left parietal bone"@en ;
+    hb:anatomicalDescription "The left parietal bone forms part of the upper left side of the skull."@en ;
+    hb:functionalDescription "The left parietal bone protects the brain."@en ;
     hb:hasMesh hb:B002_mesh ;
     hb:hasPose hb:B002_pose ;
     hb:latinName "Os parietale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B004 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right temporal bone"@en ;
+    hb:anatomicalDescription "The right temporal bone lies at the right side of the skull."@en ;
+    hb:functionalDescription "The right temporal bone protects the structures of the right inner ear."@en ;
     hb:hasMesh hb:B004_mesh ;
     hb:hasPose hb:B004_pose ;
     hb:latinName "Os temporale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion,
+        hb:R_RightEarRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B005 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left temporal bone"@en ;
+    hb:anatomicalDescription "The left temporal bone lies at the left side of the skull."@en ;
+    hb:functionalDescription "The left temporal bone protects the structures of the left inner ear."@en ;
     hb:hasMesh hb:B005_mesh ;
     hb:hasPose hb:B005_pose ;
     hb:latinName "Os temporale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion,
+        hb:R_LeftEarRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B117 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right radius"@en ;
+    hb:anatomicalDescription "The right radius lies on the thumb side of the right forearm."@en ;
+    hb:functionalDescription "The right radius rotates around the ulna as the palm turns."@en ;
     hb:hasMesh hb:B117_mesh ;
     hb:hasPose hb:B117_pose ;
     hb:latinName "Radius"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightElbow,
+        hb:R_RightForearm,
+        hb:R_RightWrist ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B119 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right scaphoid"@en ;
+    hb:anatomicalDescription "The right scaphoid lies on the thumb side of the right wrist."@en ;
+    hb:functionalDescription "The right scaphoid helps transfer loads from the hand to the forearm."@en ;
     hb:hasMesh hb:B119_mesh ;
     hb:hasPose hb:B119_pose ;
     hb:latinName "Os scaphoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B128 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second metacarpal bone"@en ;
+    hb:anatomicalDescription "The right second metacarpal bone lies between the wrist and the index finger."@en ;
+    hb:functionalDescription "The right second metacarpal bone supports the index finger during gripping."@en ;
     hb:hasMesh hb:B128_mesh ;
     hb:hasPose hb:B128_pose ;
     hb:latinName "Os metacarpi II"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B130 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right fourth metacarpal bone"@en ;
+    hb:anatomicalDescription "The right fourth metacarpal bone lies between the wrist and the ring finger."@en ;
+    hb:functionalDescription "The right fourth metacarpal bone supports the ring finger during gripping."@en ;
     hb:hasMesh hb:B130_mesh ;
     hb:hasPose hb:B130_pose ;
     hb:latinName "Os metacarpi IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B149 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left radius"@en ;
+    hb:anatomicalDescription "The left radius lies on the thumb side of the left forearm."@en ;
+    hb:functionalDescription "The left radius rotates around the ulna as the palm turns."@en ;
     hb:hasMesh hb:B149_mesh ;
     hb:hasPose hb:B149_pose ;
     hb:latinName "Radius"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftElbow,
+        hb:R_LeftForearm,
+        hb:R_LeftWrist ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B151 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left scaphoid"@en ;
+    hb:anatomicalDescription "The left scaphoid lies on the thumb side of the left wrist."@en ;
+    hb:functionalDescription "The left scaphoid helps transfer loads from the hand to the forearm."@en ;
     hb:hasMesh hb:B151_mesh ;
     hb:hasPose hb:B151_pose ;
     hb:latinName "Os scaphoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B160 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left second metacarpal bone"@en ;
+    hb:anatomicalDescription "The left second metacarpal bone lies between the wrist and the index finger."@en ;
+    hb:functionalDescription "The left second metacarpal bone supports the index finger during gripping."@en ;
     hb:hasMesh hb:B160_mesh ;
     hb:hasPose hb:B160_pose ;
     hb:latinName "Os metacarpi II"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B162 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fourth metacarpal bone"@en ;
+    hb:anatomicalDescription "The left fourth metacarpal bone lies between the wrist and the ring finger."@en ;
+    hb:functionalDescription "The left fourth metacarpal bone supports the ring finger during gripping."@en ;
     hb:hasMesh hb:B162_mesh ;
     hb:hasPose hb:B162_pose ;
     hb:latinName "Os metacarpi IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B190 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right lateral cuneiform"@en ;
+    hb:anatomicalDescription "The right lateral cuneiform lies behind the third metatarsal of the right foot."@en ;
+    hb:functionalDescription "The right lateral cuneiform helps support the transverse arch of the foot."@en ;
     hb:hasMesh hb:B190_mesh ;
     hb:hasPose hb:B190_pose ;
     hb:latinName "Os cuneiforme laterale"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B192 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second metatarsal bone"@en ;
+    hb:anatomicalDescription "The right second metatarsal bone lies behind the second toe."@en ;
+    hb:functionalDescription "The right second metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B192_mesh ;
     hb:hasPose hb:B192_pose ;
     hb:latinName "Os metatarsi II"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B221 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left lateral cuneiform"@en ;
+    hb:anatomicalDescription "The left lateral cuneiform lies behind the third metatarsal of the left foot."@en ;
+    hb:functionalDescription "The left lateral cuneiform helps support the transverse arch of the foot."@en ;
     hb:hasMesh hb:B221_mesh ;
     hb:hasPose hb:B221_pose ;
     hb:latinName "Os cuneiforme laterale"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B223 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left second metatarsal bone"@en ;
+    hb:anatomicalDescription "The left second metatarsal bone lies behind the second toe."@en ;
+    hb:functionalDescription "The left second metatarsal bone transfers weight to the front of the foot during walking."@en ;
     hb:hasMesh hb:B223_mesh ;
     hb:hasPose hb:B223_pose ;
     hb:latinName "Os metatarsi II"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:R_ThoracicRegion a hb:AnatomicalRegion,
+        hb:ThoracicRegion ;
+    rdfs:label "Thoracic region"@en ;
+    hb:directPartOf hb:R_Back .
 
 hb:B003 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Occipital bone"@en ;
+    hb:anatomicalDescription "The occipital bone forms the back of the skull."@en ;
+    hb:functionalDescription "The occipital bone protects the back of the brain."@en ;
     hb:hasMesh hb:B003_mesh ;
     hb:hasPose hb:B003_pose ;
     hb:latinName "Os occipitale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B012 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right palatine bone"@en ;
+    hb:anatomicalDescription "The right palatine bone forms part of the back of the hard palate."@en ;
+    hb:functionalDescription "The right palatine bone helps separate the mouth from the nasal cavity."@en ;
     hb:hasMesh hb:B012_mesh ;
     hb:hasPose hb:B012_pose ;
     hb:latinName "Os palatinum"^^xsd:string ;
+    hb:memberOfRegion hb:R_NasalRegion,
+        hb:R_OralRegion,
+        hb:R_RightOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B018 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left palatine bone"@en ;
+    hb:anatomicalDescription "The left palatine bone forms part of the back of the hard palate."@en ;
+    hb:functionalDescription "The left palatine bone helps separate the mouth from the nasal cavity."@en ;
     hb:hasMesh hb:B018_mesh ;
     hb:hasPose hb:B018_pose ;
     hb:latinName "Os palatinum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftOrbitalRegion,
+        hb:R_NasalRegion,
+        hb:R_OralRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B020 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vomer"@en ;
+    hb:anatomicalDescription "The vomer forms the lower rear part of the nasal septum."@en ;
+    hb:functionalDescription "The vomer separates the two nasal passages."@en ;
     hb:hasMesh hb:B020_mesh ;
     hb:hasPose hb:B020_pose ;
     hb:latinName "Vomer"^^xsd:string ;
+    hb:memberOfRegion hb:R_NasalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B030 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T1"@en ;
+    hb:anatomicalDescription "Vertebra T1 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T1 anchors the ribs."@en ;
     hb:hasMesh hb:B030_mesh ;
     hb:hasPose hb:B030_pose ;
     hb:latinName "Vertebra thoracica I"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B031 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T2"@en ;
+    hb:anatomicalDescription "Vertebra T2 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T2 anchors the ribs."@en ;
     hb:hasMesh hb:B031_mesh ;
     hb:hasPose hb:B031_pose ;
     hb:latinName "Vertebra thoracica II"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B032 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T3"@en ;
+    hb:anatomicalDescription "Vertebra T3 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T3 anchors the ribs."@en ;
     hb:hasMesh hb:B032_mesh ;
     hb:hasPose hb:B032_pose ;
     hb:latinName "Vertebra thoracica III"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B033 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T4"@en ;
+    hb:anatomicalDescription "Vertebra T4 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T4 anchors the ribs."@en ;
     hb:hasMesh hb:B033_mesh ;
     hb:hasPose hb:B033_pose ;
     hb:latinName "Vertebra thoracica IV"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B034 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T5"@en ;
+    hb:anatomicalDescription "Vertebra T5 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T5 anchors the ribs."@en ;
     hb:hasMesh hb:B034_mesh ;
     hb:hasPose hb:B034_pose ;
     hb:latinName "Vertebra thoracica V"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B035 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T6"@en ;
+    hb:anatomicalDescription "Vertebra T6 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T6 anchors the ribs."@en ;
     hb:hasMesh hb:B035_mesh ;
     hb:hasPose hb:B035_pose ;
     hb:latinName "Vertebra thoracica VI"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B036 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T7"@en ;
+    hb:anatomicalDescription "Vertebra T7 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T7 anchors the ribs."@en ;
     hb:hasMesh hb:B036_mesh ;
     hb:hasPose hb:B036_pose ;
     hb:latinName "Vertebra thoracica VII"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B037 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T8"@en ;
+    hb:anatomicalDescription "Vertebra T8 lies in the upper or middle back."@en ;
+    hb:functionalDescription "Vertebra T8 anchors the ribs."@en ;
     hb:hasMesh hb:B037_mesh ;
     hb:hasPose hb:B037_pose ;
     hb:latinName "Vertebra thoracica VIII"^^xsd:string ;
+    hb:memberOfRegion hb:R_ThoracicRegion ;
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B125 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right capitate"@en ;
+    hb:anatomicalDescription "The right capitate lies in the centre of the right wrist."@en ;
+    hb:functionalDescription "The right capitate transfers force through the wrist."@en ;
     hb:hasMesh hb:B125_mesh ;
     hb:hasPose hb:B125_pose ;
     hb:latinName "Os capitatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B157 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left capitate"@en ;
+    hb:anatomicalDescription "The left capitate lies in the centre of the left wrist."@en ;
+    hb:functionalDescription "The left capitate transfers force through the wrist."@en ;
     hb:hasMesh hb:B157_mesh ;
     hb:hasPose hb:B157_pose ;
     hb:latinName "Os capitatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B011 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right maxilla"@en ;
+    hb:anatomicalDescription "The right maxilla forms the right part of the upper jaw."@en ;
+    hb:functionalDescription "The right maxilla holds the upper teeth on the right side."@en ;
     hb:hasMesh hb:B011_mesh ;
     hb:hasPose hb:B011_pose ;
     hb:latinName "Maxilla"^^xsd:string ;
+    hb:memberOfRegion hb:R_NasalRegion,
+        hb:R_OralRegion,
+        hb:R_RightOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B017 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Left maxilla"@en ;
+    hb:anatomicalDescription "The left maxilla forms the left part of the upper jaw."@en ;
+    hb:functionalDescription "The left maxilla holds the upper teeth on the left side."@en ;
     hb:hasMesh hb:B017_mesh ;
     hb:hasPose hb:B017_pose ;
     hb:latinName "Maxilla"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftOrbitalRegion,
+        hb:R_NasalRegion,
+        hb:R_OralRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B000 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Frontal bone"@en ;
+    hb:anatomicalDescription "The frontal bone forms the forehead."@en ;
+    hb:functionalDescription "The frontal bone protects the front of the brain."@en ;
     hb:hasMesh hb:B000_mesh ;
     hb:hasPose hb:B000_pose ;
     hb:latinName "Os frontale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion,
+        hb:R_LeftOrbitalRegion,
+        hb:R_RightOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
 hb:B006 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Sphenoid bone"@en ;
+    hb:anatomicalDescription "The sphenoid bone lies near the centre of the skull base."@en ;
+    hb:functionalDescription "The sphenoid bone supports the pituitary gland."@en ;
     hb:hasMesh hb:B006_mesh ;
     hb:hasPose hb:B006_pose ;
     hb:latinName "Os sphenoidale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion,
+        hb:R_LeftOrbitalRegion,
+        hb:R_RightOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
+
+hb:R_Thorax a hb:AnatomicalRegion,
+        hb:Thorax ;
+    rdfs:label "Thorax"@en ;
+    hb:directPartOf hb:R_Trunk .
 
 hb:B007 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Ethmoid bone"@en ;
+    hb:anatomicalDescription "The ethmoid bone lies between the eye sockets."@en ;
+    hb:functionalDescription "The ethmoid bone separates the nasal cavity from the cranial cavity."@en ;
     hb:hasMesh hb:B007_mesh ;
     hb:hasPose hb:B007_pose ;
     hb:latinName "Os ethmoidale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion,
+        hb:R_LeftOrbitalRegion,
+        hb:R_NasalRegion,
+        hb:R_RightOrbitalRegion ;
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
@@ -11366,6 +12932,9 @@ hb:AxialBone a owl:Class ;
 hb:AppendicularBone a owl:Class ;
     rdfs:comment "A limb or girdle bone."@en ;
     rdfs:subClassOf hb:Bone .
+
+hb:AnatomicalRegion a owl:Class ;
+    rdfs:comment "A grouping of anatomical structures without an independent spatial boundary."@en .
 
 hb:Mesh a owl:Class ;
     rdfs:comment "Indexed triangle surface in bone-local coordinates."@en .

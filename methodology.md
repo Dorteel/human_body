@@ -375,3 +375,77 @@ For each accepted question, record its inputs, expected output, required classes
 - **CQ208** — Which spatial measurements lack a unit of measurement?
 - **CQ209** — Which spatial assertions lack a reference coordinate system?
 - **CQ210** — Which assertions lack provenance?
+
+## v1.2 · Anatomical regions and bone descriptions
+
+### 1. Scope and competency questions
+
+A region groups anatomical structures. Its location follows its members as the body moves. It has no independent 3D boundary. This cycle covers regional membership and two short descriptions per bone. Functions remain plain text.
+
+Six questions from the review are now executable. CQ212 means “What is the left upper limb made of?” Here the answer lists its immediate regions. CQ214 asks for individual bones.
+
+| ID | Question | Example answer or check |
+| --- | --- | --- |
+| CQ212 | What anatomical regions constitute the left upper limb? | Left shoulder, arm, elbow, forearm, wrist and hand |
+| CQ213 | Where is the left index finger? | Left fingers → left hand → left upper limb → limbs → human body |
+| CQ214 | Which bones belong directly to a given region? | The left index finger has a proximal, middle and distal phalanx. |
+| CQ219 | What is this bone and where is it? | Return its anatomical description. |
+| CQ220 | What does this bone do? | Return its functional description. |
+| CQ221 | Which bones lack regional membership or either description? | Report each missing field by bone ID. |
+
+### 2. Reuse the v1.1 ontology
+
+Keep the existing bone identifiers, classes, poses, meshes and joint records. Retain the original `region` string for compatibility. Review broad labels such as “Arm & forearm” bone by bone before assigning precise memberships. A label alone cannot distinguish the two regions.
+
+### 3. Terms and agreed grouping
+
+Indentation means “part of”. Each line lists the immediate children of the named group. Paired regions have left and right counterparts in the reference body.
+
+- **Human body** → Head, Neck, Trunk, Limbs
+    - **Head** → Cranial region, Facial region, Ear region
+        - **Facial region** → Orbital region, Nasal region, Oral region
+    - **Neck** → Anterior neck, Posterior neck
+    - **Trunk** → Thorax, Abdomen, Pelvis, Back
+        - **Back** → Thoracic region, Lumbar region, Sacral region
+    - **Limbs** → Upper limb, Lower limb
+        - **Upper limb** → Shoulder, Arm, Elbow, Forearm, Wrist, Hand
+            - **Hand** → Palm, Fingers
+                - **Fingers** → Thumb, Index finger, Middle finger, Ring finger, Little finger
+        - **Lower limb** → Hip, Thigh, Knee, Leg, Ankle, Foot
+            - **Foot** → Hindfoot, Midfoot, Forefoot, Toes
+                - **Toes** → Great toe, Second toe, Third toe, Fourth toe, Fifth toe
+
+### 4. Classes and hierarchy
+
+Add `AnatomicalRegion`. Apply OD01 to region concepts. For example, `LeftHand` is a subclass of `Hand`, and `Hand` is a subclass of `AnatomicalRegion`. The reference body's left hand is an individual. Its relationship to the left upper limb is a part-whole relationship. Use the whole body as the root grouping for regional queries.
+
+### 5. Properties
+
+| Property | From | To | Questions |
+| --- | --- | --- | --- |
+| `directPartOf` | AnatomicalRegion | Immediate parent region | CQ212–213 |
+| `memberOfRegion` | Bone | Direct region | CQ214 |
+| `anatomicalDescription` | Bone | English text | CQ219 |
+| `functionalDescription` | Bone | English text | CQ220 |
+
+### 6. Constraints and writing rules
+
+- Every region must reach the root. Reject cycles. Store only immediate links.
+- A bone may belong to several regions. Follow `hb:memberOfRegion/hb:directPartOf*` to include descendants in a region query. CQ214 uses only the first link.
+- Require at least one direct region and one nonempty English text for each description per bone. Check coverage with CQ221.
+- Write simple declarative sentences. State one fact per sentence. Describe shape or location in the anatomical field. Describe what the bone does in the functional field. Review the wording by reading each answer on its own.
+
+### 7. Example individuals and acceptance checks
+
+The reference body's left femur (`B211`) belongs directly to the left thigh, left hip and left knee in this example. Each region is part of the left lower limb.
+
+| Field | Example text |
+| --- | --- |
+| Anatomical description | The left femur is a long bone in the left thigh. It extends from the hip to the knee. |
+| Functional description | The left femur supports body weight. It transfers force between the hip and the knee. |
+
+Check that a left lower limb query returns B211 once. A right lower limb query must exclude it. Changing the pose must leave membership unchanged. Removing either description from the example must make CQ221 report the missing field.
+
+The source table contains 82 region individuals. Their IDs begin with `R_`. The `regionClass` column names the OWL class. The `directPartOf` column holds one parent ID except at the root. Bone rows list direct memberships separated by vertical bars. Regions can overlap. For example, the carpal bones belong to the wrist and hand. A group can contain no bones directly.
+
+The descriptions are short educational summaries. The region assignments reflect this project's grouping choices. Neither has received expert review. References include OpenStax on the [skull](https://openstax.org/books/anatomy-and-physiology/pages/7-2-the-skull), [spine](https://openstax.org/books/anatomy-and-physiology/pages/7-3-the-vertebral-column), [rib cage](https://openstax.org/books/anatomy-and-physiology/pages/7-4-the-thoracic-cage), [shoulder](https://openstax.org/books/anatomy-and-physiology/pages/8-1-the-pectoral-girdle), [upper limb](https://openstax.org/books/anatomy-and-physiology/pages/8-2-bones-of-the-upper-limb), [pelvis](https://openstax.org/books/anatomy-and-physiology/pages/8-3-the-pelvic-girdle) and [lower limb](https://openstax.org/books/anatomy-and-physiology/pages/8-4-bones-of-the-lower-limb), and the [NIDCD account of hearing](https://www.nidcd.nih.gov/health/how-do-we-hear).

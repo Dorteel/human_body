@@ -25,7 +25,7 @@ python -B -m human_body.queries 3 B149
 - RDFLib 7.6.0 creates the schema in ontology.py, builds and parses Turtle in populate.py, and runs SPARQL in queries.py. It installs pyparsing for parsing queries.
 - Python-Markdown 3.11.5 converts trusted methodology text into HTML in populate.py.
 - The Python standard library handles CSV, Base64, binary layout, numerical checks, paths, command arguments, regular expressions and JSON. The package uses Python namespace packages, so it needs no initializer. The -B option prevents bytecode files.
-- Keep the existing HTML. Its scripts and styles form the template. The build overwrites the embedded snapshot and the Turtle file. Run it after editing trusted inputs. Queries without arguments runs all eight. Questions 3, 4, 5 and 8 accept another bone ID as the second argument.
+- Keep the existing HTML. Its scripts and styles form the template. The build overwrites the embedded snapshot and the Turtle file. Run it after editing trusted inputs. Queries without arguments runs all 14. Use the displayed number, for example `python -B -m human_body.queries 213`. Questions 3, 4, 5, 8, 219 and 220 accept a bone ID. Questions 212–214 accept a region ID, for example `python -B -m human_body.queries 213 R_RightThumb`. The CLI checks that the identifier has the required type and data.
 - Git tracks the document revisions. It is independent of the model build.
 
 ## Source preparation and testing
@@ -37,3 +37,10 @@ The CSV already contains the processed reference data. These tools were used out
 - Playwright and Chrome checked offline browser interactions and responsive layouts.
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan. The adapted geometry and derived spatial data in the CSV, Turtle and viewer retain the [same licence](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en).
+
+
+## Editing the query interface
+
+Edit the `Question` definitions in `human_body/queries.py`. Each entry declares its number, wording, result type, SPARQL and optional parameter, aliases and focus rule. Use the same parameter name in the wording and SPARQL, for example `{bone}` and `hb:{bone}`. The parameter defines the default example, RDF class and any required relationships. The examples at the top of the panel refer to these entries by number, resource ID and wording index.
+
+Run `python -B -m human_body.populate` after edits. The build executes the templates for eligible resources and embeds the catalogue and saved results in the HTML. The browser matches typed text to those entries. Live SPARQL runs the selected query against the same snapshot. No Python process is needed while viewing.
