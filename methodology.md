@@ -86,3 +86,292 @@ The builder checks keys, references, divisions, quaternion norms, mesh indices a
 ### Attribution
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan. Adapted from [OrganUI's simplified meshes](https://github.com/organui/skeleton-3d/blob/main/docs/MODEL_PROVENANCE.md). The geometry and derived spatial data remain under [CC BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en). This is an educational reference model.
+
+## v1.1 · Competency questions for the static skeleton
+
+The 210 questions below are candidates for review. Each asks what a user should be able to learn from the ontology, a specific skeleton, or the evidence behind the model. For example, CQ11 asks about bone types. CQ169 asks which individual bones instantiate a type. CQ173 needs evidence of absence. A missing record alone only establishes a gap in our data.
+
+### OD01 · Classes and individuals
+
+Use classes for anatomical concepts, including lateralized concepts. In the proposed hierarchy, LeftFemur is a subclass of Femur, which is a subclass of Bone. The reference body's left femur is an individual of LeftFemur. A physical left femur and its digital representation can both instantiate this class. We defer modeling the distinction between them. This decision guides the next ontology revision. The current graph still represents laterality with the side property.
+
+### Reading the catalogue alongside the viewer
+
+The catalogue uses CQ01 through CQ210. The viewer retains its eight original query numbers from version 0.2. The table maps those saved queries to related catalogue questions. Some cover only part of a question or a single example.
+
+| Viewer query | Catalogue references | Current coverage |
+| --- | --- | --- |
+| CQ1 | CQ04, CQ05, CQ08, CQ22 | Names, keys and regions for the reference inventory |
+| CQ2 | CQ25, CQ26 | Counts by division |
+| CQ3 | CQ53, CQ61, CQ63 | Named connections and neighbours of the left radius |
+| CQ4 | CQ107, CQ116, CQ157 | Translation and orientation of the left radius |
+| CQ5 | CQ146, CQ148 | Estimated joint points on the left radius |
+| CQ6 | CQ196 | Inventory entries without a mesh |
+| CQ7 | CQ65 | Bones without a recorded connection |
+| CQ8 | CQ80 | Mesh key, source and vertex count for the left radius |
+
+The viewer draws a straight edge between bone origins. Selecting an edge reveals all joint records for that pair. For example, the radius and ulna share one edge and two radioulnar joints. Estimated surface points remain separate data. Counting edges and counting joints answer different questions.
+
+With Live SPARQL off, the viewer displays saved answers. Switch it on to edit a query or run a custom query against the embedded Turtle graph. Return bone and joint identifiers to highlight the results in 3D.
+
+### How to review a question
+
+For each accepted question, record its inputs, expected output, required classes and properties, answering method, example answer and validation status. Definitions call for ontology axioms. Retrieval and aggregation fit SPARQL. Distances, volumes and shortest paths may require additional computation. For validation, specify the scope of the dataset and how to interpret missing evidence.
+
+### 1. Bone identification and nomenclature
+
+- **CQ01** — What is a bone?
+- **CQ02** — Which bones exist in the human body?
+- **CQ03** — How many bones are there in the human body?
+- **CQ04** — What is the English name of a given bone?
+- **CQ05** — What is the Latin name of a given bone?
+- **CQ06** — What alternative names does a given bone have?
+- **CQ07** — Which bone corresponds to a given anatomical name?
+- **CQ08** — What is the unique identifier of a given bone?
+- **CQ09** — Which bones share the same anatomical name?
+- **CQ10** — How can two bones of the same anatomical type be distinguished?
+
+### 2. Bone classification
+
+- **CQ11** — What types of bones exist?
+- **CQ12** — To which type does a given bone belong?
+- **CQ13** — Which bones belong to a given type?
+- **CQ14** — How many bones belong to a given type?
+- **CQ15** — What are the defining characteristics of a given bone type?
+- **CQ16** — Which bone types are subtypes of another bone type?
+- **CQ17** — Can a bone belong to multiple bone classifications?
+- **CQ18** — Which bone classifications are mutually exclusive?
+- **CQ19** — Which bones belong to the same anatomical type as a given bone?
+
+### 3. Anatomical organization and mereology
+
+- **CQ20** — What are the constituent parts of the human skeleton?
+- **CQ21** — Which bones constitute a given anatomical region?
+- **CQ22** — To which anatomical region does a given bone belong?
+- **CQ23** — Which anatomical regions constitute another anatomical region?
+- **CQ24** — Which anatomical regions contain a given anatomical region?
+- **CQ25** — Which bones constitute the axial skeleton?
+- **CQ26** — Which bones constitute the appendicular skeleton?
+- **CQ27** — How many bones constitute a given anatomical region?
+- **CQ28** — Can a bone belong to multiple anatomical regions?
+- **CQ29** — Which anatomical structures are parts of a given bone?
+- **CQ30** — Which bones are composed of multiple fused anatomical structures?
+- **CQ31** — Which anatomical structures form shared boundaries between regions?
+- **CQ32** — What is the complete part-whole hierarchy of a given bone?
+
+### 4. Laterality and symmetry
+
+- **CQ33** — On which side of the body is a given bone located?
+- **CQ34** — Which bones belong to the left side of the body?
+- **CQ35** — Which bones belong to the right side of the body?
+- **CQ36** — Which bones are unpaired?
+- **CQ37** — Which bones occur in bilateral pairs?
+- **CQ38** — What is the contralateral counterpart of a given bone?
+- **CQ39** — Does a given bone have a contralateral counterpart?
+- **CQ40** — Which bones are situated on the anatomical midline?
+- **CQ41** — Which bilateral bones are geometrically symmetrical?
+- **CQ42** — To what extent do two contralateral bones differ geometrically?
+
+### 5. Joints and articulations
+
+- **CQ43** — What is a joint?
+- **CQ44** — Which joints exist in the human body?
+- **CQ45** — How many joints exist in the human body?
+- **CQ46** — What is the English name of a given joint?
+- **CQ47** — What is the Latin name of a given joint?
+- **CQ48** — What types of joints exist?
+- **CQ49** — To which type does a given joint belong?
+- **CQ50** — Which joints belong to a given type?
+- **CQ51** — Which bones participate in a given joint?
+- **CQ52** — How many bones participate in a given joint?
+- **CQ53** — In which joints does a given bone participate?
+- **CQ54** — How many joints does a given bone participate in?
+- **CQ55** — Which joints involve more than two bones?
+- **CQ56** — Which joints consist of multiple articulations?
+- **CQ57** — Which articulations constitute a given joint?
+- **CQ58** — Can two bones participate together in multiple articulations?
+- **CQ59** — Which joints have a contralateral counterpart?
+- **CQ60** — To which anatomical region does a given joint belong?
+
+### 6. Skeletal connectivity and topology
+
+- **CQ61** — Which bones are directly connected to a given bone?
+- **CQ62** — Are two given bones directly connected?
+- **CQ63** — Through which joints are two given bones connected?
+- **CQ64** — How many distinct bones are directly connected to a given bone?
+- **CQ65** — Which bones have no direct connection to another bone?
+- **CQ66** — Which bones are connected to exactly one other bone?
+- **CQ67** — Which bone has the largest number of direct skeletal connections?
+- **CQ68** — Are two given bones indirectly connected?
+- **CQ69** — What is the shortest path between two given bones?
+- **CQ70** — Which bones lie along a given skeletal path?
+- **CQ71** — Which joints lie along a given skeletal path?
+- **CQ72** — Are there multiple skeletal paths between two given bones?
+- **CQ73** — Which bones form closed skeletal chains?
+- **CQ74** — Which bones constitute a connected component of the skeleton?
+- **CQ75** — Which bones connect two anatomical regions?
+- **CQ76** — Which joints connect two anatomical regions?
+- **CQ77** — Which bone's removal would disconnect a connected component?
+- **CQ78** — Which joint's removal would disconnect a connected component?
+
+### 7. Bone geometry
+
+- **CQ79** — What is the geometry of a given bone?
+- **CQ80** — How is the geometry of a given bone represented?
+- **CQ81** — What is the length of a given bone?
+- **CQ82** — What is the width of a given bone?
+- **CQ83** — What is the depth of a given bone?
+- **CQ84** — What is the volume of a given bone?
+- **CQ85** — What is the surface area of a given bone?
+- **CQ86** — What is the geometric centre of a given bone?
+- **CQ87** — What are the principal geometric axes of a given bone?
+- **CQ88** — What is the bounding box of a given bone?
+- **CQ89** — Which points constitute the surface of a given bone?
+- **CQ90** — Which anatomical structures constitute the geometry of a given bone?
+- **CQ91** — Which bones have similar geometries?
+- **CQ92** — Which bones have a geometric representation available?
+
+### 8. Coordinate systems
+
+- **CQ93** — Which coordinate systems exist in our model?
+- **CQ94** — What is the global coordinate system of the human body?
+- **CQ95** — What is the origin of the global coordinate system?
+- **CQ96** — What do the global coordinate system's three axes represent anatomically?
+- **CQ97** — What units of measurement are used?
+- **CQ98** — Does each bone have its own local coordinate system?
+- **CQ99** — What is the origin of a given bone's local coordinate system?
+- **CQ100** — How are the axes of a bone's local coordinate system defined?
+- **CQ101** — In which coordinate system is a given point expressed?
+- **CQ102** — How can a local coordinate be transformed into a global coordinate?
+- **CQ103** — How can a global coordinate be transformed into a local coordinate?
+- **CQ104** — How can a coordinate be transformed between two bones' local coordinate systems?
+
+### 9. Position
+
+- **CQ105** — What is the position of a given bone?
+- **CQ106** — Which point on the bone defines its position?
+- **CQ107** — What are the global Cartesian coordinates of a given bone?
+- **CQ108** — What is the position of a given bone relative to another bone?
+- **CQ109** — What is the distance between the origins of two bones?
+- **CQ110** — What is the minimum distance between the surfaces of two bones?
+- **CQ111** — Which bone is spatially closest to a given bone?
+- **CQ112** — Which bones are located within a specified distance of a given point?
+- **CQ113** — Which bones occupy a given spatial region?
+- **CQ114** — Which bones intersect geometrically?
+- **CQ115** — Which bones are in physical contact in the reference configuration?
+
+### 10. Orientation
+
+- **CQ116** — What is the orientation of a given bone?
+- **CQ117** — How is the orientation of a given bone represented?
+- **CQ118** — Relative to which coordinate system is the orientation expressed?
+- **CQ119** — What is the orientation of a given bone relative to another bone?
+- **CQ120** — What is the angle between the longitudinal axes of two given bones?
+- **CQ121** — Which direction does a given bone's longitudinal axis point towards?
+- **CQ122** — What are the global directions of a bone's local coordinate axes?
+- **CQ123** — Which bones have parallel principal axes within a specified tolerance?
+- **CQ124** — Which bones have perpendicular principal axes within a specified tolerance?
+
+### 11. Anatomical spatial relationships
+
+- **CQ125** — Which bones are superior to a given bone?
+- **CQ126** — Which bones are inferior to a given bone?
+- **CQ127** — Which bones are anterior to a given bone?
+- **CQ128** — Which bones are posterior to a given bone?
+- **CQ129** — Which bones are medial to a given bone?
+- **CQ130** — Which bones are lateral to a given bone?
+- **CQ131** — Which bones are proximal to a given bone along a limb?
+- **CQ132** — Which bones are distal to a given bone along a limb?
+- **CQ133** — Which bones are ipsilateral to a given bone?
+- **CQ134** — Which bones are contralateral to a given bone?
+- **CQ135** — Which bones lie between two given bones?
+- **CQ136** — Which bones surround a given anatomical space?
+
+### 12. Anatomical landmarks and attachment points
+
+- **CQ137** — What is an anatomical landmark?
+- **CQ138** — Which anatomical landmarks exist on a given bone?
+- **CQ139** — To which bone does a given anatomical landmark belong?
+- **CQ140** — What is the English name of a given landmark?
+- **CQ141** — What is the Latin name of a given landmark?
+- **CQ142** — What types of anatomical landmarks exist?
+- **CQ143** — Which landmarks participate in skeletal articulations?
+- **CQ144** — Which attachment points exist on a given bone?
+- **CQ145** — What is attached at a given attachment point?
+- **CQ146** — What are the local coordinates of a given attachment point?
+- **CQ147** — What are the global coordinates of a given attachment point?
+- **CQ148** — Which attachment points participate in a given joint?
+- **CQ149** — Which attachment points on two different bones correspond to one another?
+- **CQ150** — What is the distance between two corresponding attachment points?
+- **CQ151** — Can multiple structures share an attachment point?
+- **CQ152** — Can a structure have multiple attachment points on the same bone?
+- **CQ153** — Is a given attachment represented by a point, a line or an area?
+- **CQ154** — Which attachment points are located on the surface of a given bone?
+- **CQ155** — Which attachment points are estimated and which are anatomically documented?
+
+### 13. Pose and skeletal configuration
+
+- **CQ156** — What is a pose?
+- **CQ157** — What constitutes the pose of a given bone?
+- **CQ158** — Which bone does a given pose describe?
+- **CQ159** — What is a skeletal configuration?
+- **CQ160** — Which bone poses constitute a given skeletal configuration?
+- **CQ161** — What is the reference configuration of the skeleton?
+- **CQ162** — Does every bone have a pose in the reference configuration?
+- **CQ163** — Can a bone have multiple poses in different configurations?
+- **CQ164** — Which geometric properties remain unchanged across different poses?
+- **CQ165** — Which spatial properties depend on the skeletal configuration?
+- **CQ166** — What is the complete transformation required to place a given bone in the reference configuration?
+
+### 14. Reference body and individual variation
+
+- **CQ167** — Which human body does a given skeleton belong to?
+- **CQ168** — Which skeleton does a given bone belong to?
+- **CQ169** — Which bones are instances of a given anatomical bone type?
+- **CQ170** — Which bones correspond to one another across different human bodies?
+- **CQ171** — How many bones does a particular individual have?
+- **CQ172** — Which bones are expected to occur in a conventional reference skeleton?
+- **CQ173** — Which expected bones are absent from a particular skeleton?
+- **CQ174** — Which additional bones are present in a particular skeleton?
+- **CQ175** — Which bones exhibit anatomical variation?
+- **CQ176** — Which anatomical properties belong to the general concept of a bone type?
+- **CQ177** — Which anatomical properties belong to an individual bone?
+
+### 15. Provenance and epistemic status
+
+- **CQ178** — What is the source of a given anatomical assertion?
+- **CQ179** — What is the source of a given bone's geometry?
+- **CQ180** — What is the source of a given bone's position?
+- **CQ181** — What is the source of a given bone's orientation?
+- **CQ182** — What is the source of a given skeletal connection?
+- **CQ183** — What is the source of a given anatomical name?
+- **CQ184** — Which assertions were obtained directly from source data?
+- **CQ185** — Which assertions were computationally derived?
+- **CQ186** — Which assertions were manually introduced?
+- **CQ187** — Which assertions are estimates?
+- **CQ188** — How was a given estimate calculated?
+- **CQ189** — What is the uncertainty associated with a given measurement?
+- **CQ190** — Which assertions have been anatomically verified?
+- **CQ191** — Which assertions remain unverified?
+- **CQ192** — Which assertions have conflicting sources?
+
+### 16. Completeness and consistency
+
+- **CQ193** — Which bones lack an English name?
+- **CQ194** — Which bones lack a Latin name?
+- **CQ195** — Which bones lack a classification?
+- **CQ196** — Which bones lack a geometric representation?
+- **CQ197** — Which bones lack a position?
+- **CQ198** — Which bones lack an orientation?
+- **CQ199** — Which bones lack a local coordinate system?
+- **CQ200** — Which recorded joints lack participating bones?
+- **CQ201** — Which joints lack corresponding connection points?
+- **CQ202** — Which connection points lack coordinates?
+- **CQ203** — Which connection points are inconsistent with their bone's geometry?
+- **CQ204** — Which paired bones lack a recorded contralateral counterpart?
+- **CQ205** — Which individuals have contradictory classifications?
+- **CQ206** — Which individuals have contradictory laterality assignments?
+- **CQ207** — Which skeletal connections have been duplicated?
+- **CQ208** — Which spatial measurements lack a unit of measurement?
+- **CQ209** — Which spatial assertions lack a reference coordinate system?
+- **CQ210** — Which assertions lack provenance?

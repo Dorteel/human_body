@@ -4,6 +4,12 @@
 
 Open `visualization.html` directly in a modern browser. The spatial views require WebGL and a little-endian device. Three.js 0.160.1 is embedded with its MIT notice for rendering, camera transforms and picking. No server, network connection or Python installation is needed for viewing. External references open online. Files opens plain text from the local disk. It does not import changes into the model.
 
+### Optional live queries
+
+The viewer embeds [Oxigraph 0.5.14](https://github.com/oxigraph/oxigraph/tree/main/js) with its MIT notice. Live SPARQL starts off. Enabling it uses a Web Worker, WebAssembly and DecompressionStream to load the graph locally and run read-only queries. Switching it off terminates the worker. The saved results work without the engine. Removing the script block with id `oxigraphWorker` disables the switch.
+
+The viewer stops live queries after 15 seconds and displays up to 1,000 results. The display cap applies after evaluation. Use SPARQL LIMIT to restrict the result set.
+
 ## Rebuild from this directory
 
 Use Python 3.12 and an environment outside the repository. The commands below use a temporary virtual environment on Linux. Distributions that separate the venv module require the corresponding python3-venv package.
