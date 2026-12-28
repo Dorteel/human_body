@@ -449,3 +449,63 @@ Check that a left lower limb query returns B211 once. A right lower limb query m
 The source table contains 82 region individuals. Their IDs begin with `R_`. The `regionClass` column names the OWL class. The `directPartOf` column holds one parent ID except at the root. Bone rows list direct memberships separated by vertical bars. Regions can overlap. For example, the carpal bones belong to the wrist and hand. A group can contain no bones directly.
 
 The descriptions are short educational summaries. The region assignments reflect this project's grouping choices. Neither has received expert review. References include OpenStax on the [skull](https://openstax.org/books/anatomy-and-physiology/pages/7-2-the-skull), [spine](https://openstax.org/books/anatomy-and-physiology/pages/7-3-the-vertebral-column), [rib cage](https://openstax.org/books/anatomy-and-physiology/pages/7-4-the-thoracic-cage), [shoulder](https://openstax.org/books/anatomy-and-physiology/pages/8-1-the-pectoral-girdle), [upper limb](https://openstax.org/books/anatomy-and-physiology/pages/8-2-bones-of-the-upper-limb), [pelvis](https://openstax.org/books/anatomy-and-physiology/pages/8-3-the-pelvic-girdle) and [lower limb](https://openstax.org/books/anatomy-and-physiology/pages/8-4-bones-of-the-lower-limb), and the [NIDCD account of hearing](https://www.nidcd.nih.gov/health/how-do-we-hear).
+
+## v2.0 · Phase 1 — Joints
+
+### 1. Domain, scope and competency questions
+
+Where does the left elbow bend? We can name the bones, inspect where the meshes approach each other and identify the surfaces to trace. We still need measured landmarks to describe an axis in this body. The layer covers every connection in the v1.2 inventory. That inventory is an incomplete model of one skeleton.
+
+| ID | Question | Acceptance check |
+| --- | --- | --- |
+| CQ222 | Which articulations make up the left elbow? | Humeroradial, humeroulnar and proximal radioulnar |
+| CQ223 | Which bones meet at the left elbow? | Three distinct bones and six component memberships |
+| CQ224 | Where are the estimated points of the left elbow? | Six endpoints, each in bone-local and reference XYZ, in mm |
+| CQ225 | What movements are recorded for the left elbow? | Eight component and motion combinations |
+| CQ226 | Which measurements are missing for the left elbow? | Three estimated placements. Axes and individual limits remain unknown. |
+| CQ227 | Which landmarks need tracing at the left elbow? | Six surface roles, including two uses of the radial head |
+| CQ228 | What population benchmarks are available for the left elbow? | Four cohort means in degrees with the source |
+| CQ229 | Which joint groups involve the left radius? | Elbow, distal radioulnar joint and wrist |
+| CQ230 | Which connections have no estimated placement? | Four middle-ear connections and the sacrococcygeal joint |
+
+### 2. Local reuse
+
+Keep the v1.2 namespace and every existing bone, pose, region, joint and point identifier. No ontology is imported. The version IRI ends in `/ontology/2.0`. A later movement record can identify this version, component IDs and the assumptions used separately. Ligaments, muscles, skin, motion playback and load calculations remain future work.
+
+### 3. Terms and evidence
+
+A **joint complex** is a named group for browsing. Its components are the original pairwise records. A group can cover one connection, several parts of a joint, or a family such as the skull sutures. Counts of these groups are not anatomical joint counts. Some spinal and rib records already summarize multiple contacts.
+
+Evidence describes an individual claim. **Reviewed** means checked against a cited general source during this cycle. It implies neither independent clinical review nor a measurement of this skeleton. **Estimated** marks sampled mesh points. **Unknown** means a reviewed value is missing. An unlisted movement carries no prohibition.
+
+### 4. Classes
+
+Keep Joint and JointComplex disjoint. Joint describes a connection between two bones. JointComplex collects the components. EstimatedPoint remains a ConnectionPoint. LandmarkTarget identifies a surface that still needs localization. MotionConstraint describes principal movement qualitatively. MotionBenchmark records a cohort statistic. EvidenceStatus distinguishes the three statuses above.
+
+### 5. Properties and source records
+
+| Source data | Graph relationship | Use |
+| --- | --- | --- |
+| complex row and joint.complexID | hasComplex, hasComponent, participatingBone | The union of the component bone pairs |
+| joint.localA and localB | hasPoint, onBone, local and reference XYZ | Two coordinate frames for the same estimate |
+| joint.landmarkA and landmarkB | hasLandmarkTarget, targetBone, landmarkPosition | Surface roles on a particular bone |
+| joint.review and sourceURL | componentEvidence, rdfs:seeAlso | Review of the named anatomical pairing |
+| joint.motionID and profile row | motionConstraint, motionFamily, principalMotion, motionEvidence | Shared qualitative motion vocabulary |
+| benchmark row | hasBenchmark, movement, cohort, meanDegrees | Population context shared across sides |
+| availability of measurements | placementEvidence, axisEvidence, limitEvidence | Evidence for this individual |
+
+### 6. Facets and limits
+
+Each component has one group in this release, two distinct bones and one motion profile. A profile can have several principal motions. Motions at different contacts can be coupled. Do not sum them to obtain degrees of freedom. The 277 components with a sourced profile include generalizations by joint family. For 32 components, motion remains unresolved. These include intertarsal, intermetacarpal and intermetatarsal contacts, the sacrococcygeal joint and the spheno-occipital union. Pair-specific review currently covers the six elbow records only.
+
+The placement rule uses the original nearest sampled vertices. Rotate each local vertex by its own bone's normalized XYZW quaternion and add the bone translation. The graph stores reference coordinates to six decimal places for reproducibility. The input mesh grid is 0.02 mm. No clinical precision is implied. The viewer projects the midpoint of each pair for navigation and shows the endpoints in close-up. Neither the midpoint nor the segment between vertices defines a rotation axis. If either mesh is missing, neither point is supplied.
+
+The [CDC range of motion study](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html) provides ten reference means for males aged 20–44 across elbow, hip, knee and ankle. The cohort choice is illustrative. For example, 144.6° is the reported elbow flexion mean. It is not a stop angle. Neither the age of this individual nor any individual motion limits have been inferred.
+
+### 7. Individuals, evidence and checks
+
+In **Joints**, choose **Left elbow**. The distal humerus meets the ulna at the trochlea and the radius at the capitulum. The radial head also meets the radial notch of the ulna. These are three entries in C_LeftElbow. J149_150_1 is proximal and J149_150_2 belongs to a different group at the wrist end of the forearm. The [elbow review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/) and [OpenStax upper limb chapter](https://openstax.org/books/anatomy-and-physiology/pages/8-2-bones-of-the-upper-limb) support this anatomy. A future flexion model still needs a reviewed distal humerus axis and motion measurements. The forearm also needs evidence at its distal articulation.
+
+The source table cites each general motion profile. Start with [types of movement](https://openstax.org/books/anatomy-and-physiology/pages/9-5-types-of-body-movements) and [selected synovial joints](https://openstax.org/books/anatomy-and-physiology/pages/9-6-anatomy-of-selected-synovial-joints). Membership in a browsing group is a project decision. It does not assert that all group members share one joint capsule.
+
+The build checks 113 groups, 309 components, 304 estimated pairs, five missing placements and the nine example answers. It checks the coordinate transform using a known quarter turn and a translation. The viewer offers **All joints** for whole-body navigation. Use the group list to separate overlapping markers or find unplaced connections.

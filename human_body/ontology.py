@@ -3,8 +3,9 @@
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, RDFS, XSD
 
-BASE = "https://github.com/Dorteel/human_body#"
-H    = Namespace(BASE)
+BASE    = "https://github.com/Dorteel/human_body#"
+H       = Namespace(BASE)
+VERSION = "2.0"
 
 CLASSES = {
     "Skeleton":         "One reference skeleton.",
@@ -12,6 +13,11 @@ CLASSES = {
     "AxialBone":        "A bone of the head, neck or trunk in the axial inventory.",
     "AppendicularBone": "A limb or girdle bone.",
     "Joint":            "A recorded pairwise skeletal connection, possibly a complex.",
+    "JointComplex":     "A named group of one or more skeletal connections in this inventory.",
+    "MotionConstraint": "A qualitative motion profile. Unlisted movements remain unspecified.",
+    "MotionBenchmark":  "A population statistic in degrees, independent of subject limits.",
+    "EvidenceStatus":   "How a particular claim is supported in this release.",
+    "LandmarkTarget":   "A named surface to identify on a bone. Its coordinates may be unknown.",
     "Pose":             "Placement of a bone in the reference frame.",
     "Mesh":             "Indexed triangle surface in bone-local coordinates.",
     "ConnectionPoint":  "A representative location on one bone for one connection.",
@@ -42,17 +48,36 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
-    "directPartOf":   ("AnatomicalRegion", "AnatomicalRegion"),
-    "memberOfRegion": ("Bone",             "AnatomicalRegion"),
-    "hasBone":        ("Skeleton",         "Bone"),
-    "hasPose":        ("Bone",             "Pose"),
-    "hasMesh":        ("Bone",             "Mesh"),
-    "connectsBone":   ("Joint",            "Bone"),
-    "hasPoint":       ("Joint",            "ConnectionPoint"),
-    "onBone":         ("ConnectionPoint",  "Bone"),
+    "hasComplex":         ("Skeleton",          "JointComplex"),
+    "hasComponent":       ("JointComplex",      "Joint"),
+    "participatingBone":  ("JointComplex",      "Bone"),
+    "hasBenchmark":       ("JointComplex",      "MotionBenchmark"),
+    "motionConstraint":   ("Joint",             "MotionConstraint"),
+    "hasLandmarkTarget":  ("Joint",             "LandmarkTarget"),
+    "targetBone":         ("LandmarkTarget",    "Bone"),
+    "landmarkPosition":   ("LandmarkTarget",    "EvidenceStatus"),
+    "componentEvidence":  ("Joint",             "EvidenceStatus"),
+    "placementEvidence":  ("Joint",             "EvidenceStatus"),
+    "axisEvidence":       ("Joint",             "EvidenceStatus"),
+    "limitEvidence":      ("Joint",             "EvidenceStatus"),
+    "motionEvidence":     ("MotionConstraint",  "EvidenceStatus"),
+    "directPartOf":       ("AnatomicalRegion",  "AnatomicalRegion"),
+    "memberOfRegion":     ("Bone",              "AnatomicalRegion"),
+    "hasBone":            ("Skeleton",          "Bone"),
+    "hasPose":            ("Bone",              "Pose"),
+    "hasMesh":            ("Bone",              "Mesh"),
+    "connectsBone":       ("Joint",             "Bone"),
+    "hasPoint":           ("Joint",             "ConnectionPoint"),
+    "onBone":             ("ConnectionPoint",   "Bone"),
 }
 
 DATA = {
+    "motionFamily":    ("MotionConstraint", XSD.string),
+    "principalMotion": ("MotionConstraint", XSD.string),
+    "movement":        ("MotionBenchmark",  XSD.string),
+    "cohort":          ("MotionBenchmark",  XSD.string),
+    "meanDegrees":     ("MotionBenchmark",  XSD.decimal),
+    **{"reference" + axis + "Mm": ("ConnectionPoint", XSD.decimal) for axis in "XYZ"},
     "anatomicalDescription": ("Bone", RDF.langString),
     "functionalDescription": ("Bone", RDF.langString),
     "latinName":             ("Bone", XSD.string),
@@ -73,6 +98,10 @@ def blueprint():
     graph.bind("hb", H)
     graph.add((URIRef(BASE[:-1]), RDF.type, OWL.Ontology))
 
+    ontology = URIRef(BASE[:-1])
+    graph.add((ontology, OWL.versionInfo, Literal(VERSION)))
+    graph.add((ontology, OWL.versionIRI, URIRef(f"{ontology}/ontology/{VERSION}")))
+    graph.add((H.JointComplex, OWL.disjointWith, H.Joint))
     for name, description in CLASSES.items():
         graph.add((H[name], RDF.type, OWL.Class))
         graph.add((H[name], RDFS.comment, Literal(description, lang="en")))
@@ -92,7 +121,11 @@ def blueprint():
         graph.add((H[name], RDF.type,    property_type))
         graph.add((H[name], RDFS.domain, H[domain]))
         graph.add((H[name], RDFS.range,  range_type))
-        if not is_object_property or name in ("hasPose", "hasMesh", "onBone"):
+        if name != "principalMotion" and (not is_object_property or name in (
+            "hasPose", "hasMesh", "onBone", "targetBone", "motionConstraint",
+            "componentEvidence", "placementEvidence", "axisEvidence", "limitEvidence",
+            "landmarkPosition", "motionEvidence",
+        )):
             graph.add((H[name], RDF.type, OWL.FunctionalProperty))
     return graph
 

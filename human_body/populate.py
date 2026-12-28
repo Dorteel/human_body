@@ -8,7 +8,7 @@ import struct
 from pathlib import Path
 
 import markdown
-from rdflib import Graph, Literal
+from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import RDF, RDFS
 
 from .ontology import CLASSES, DATA, REGION_PARENTS, H, blueprint
@@ -118,7 +118,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "joint", "region") and row["name"], key)
+        require(row["kind"] in ("bone", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -172,6 +172,110 @@ def add_joints(graph, rows, bones, surfaces):
                 add_vector(graph, point, "localXMm localYMm localZMm", coordinates)
 
 
+def reference_point(bone, local):
+    """Apply the same normalized XYZW quaternion and translation as the viewer."""
+    values = numbers(bone["quaternionXYZW"], 4)
+    x, y, z, w = (v / math.hypot(*values) for v in values)
+    a, b, c = local
+    tx = 2 * (y*c - z*b)
+    ty = 2 * (z*a - x*c)
+    tz = 2 * (x*b - y*a)
+    rotated = (a + w*tx + y*tz - z*ty,
+               b + w*ty + z*tx - x*tz,
+               c + w*tz + x*ty - y*tx)
+    return [round(t + v, 6) for t, v in zip(numbers(bone["positionXYZ"], 3), rotated)]
+
+
+def add_joint_layer(graph, rows):
+    """Keep anatomy, measured geometry and motion evidence separate."""
+    indexed = {row["id"]: row for row in rows}
+    groups  = {row["id"]: row for row in rows if row["kind"] == "complex"}
+    sources = {
+        "Reviewed":  "Checked against a cited general anatomical source.",
+        "Estimated": "Nearest sampled vertex pair from the reference meshes.",
+        "Unknown":   "No reviewed value is recorded for this claim.",
+    }
+
+    for status, meaning in sources.items():
+        graph.add((H[status], RDF.type, H.EvidenceStatus))
+        graph.add((H[status], RDFS.comment, Literal(meaning, lang="en")))
+
+    for row in rows:
+        kind = row["kind"]
+        node = H[row["id"]]
+        source = row["sourceURL"]
+        if source:
+            require(source.startswith("https://"), row["id"])
+            graph.add((node, RDFS.seeAlso, URIRef(source)))
+
+        if kind == "complex":
+            graph.add((node, RDF.type, H.JointComplex))
+            graph.add((H.reference, H.hasComplex, node))
+            if row["functionalDescription"]:
+                graph.add((node, RDFS.comment, Literal(row["functionalDescription"], lang="en")))
+
+        if kind == "benchmark":
+            require(source and row["cohort"] and row["benchmark"], row["id"])
+            require(math.isfinite(float(row["degrees"])), row["id"])
+            graph.add((node, RDF.type, H.MotionBenchmark))
+            add_literal(graph, node, "cohort", row["cohort"])
+            add_literal(graph, node, "movement", row["motion"])
+            add_literal(graph, node, "meanDegrees", row["degrees"])
+            for key, group in groups.items():
+                if group["benchmark"] == row["benchmark"]:
+                    graph.add((H[key], H.hasBenchmark, node))
+
+        if kind == "profile":
+            require(row["review"] in ("Unknown", "Reviewed"), row["id"])
+            require(bool(row["motion"]) == bool(source) == (row["review"] == "Reviewed"), row["id"])
+            graph.add((node, RDF.type, H.MotionConstraint))
+            graph.add((node, H.motionEvidence, H[row["review"]]))
+            add_literal(graph, node, "motionFamily", row["mode"])
+            for motion in filter(None, row["motion"].split("|")):
+                add_literal(graph, node, "principalMotion", motion)
+
+        if kind != "joint":
+            continue
+
+        key     = row["id"]
+        group   = row["complexID"]
+        profile = row["motionID"]
+        require(group in groups and indexed.get(profile, {}).get("kind") == "profile", key)
+        require(row["review"] in ("Unknown", "Reviewed"), key)
+        require(bool(source) == (row["review"] == "Reviewed"), key)
+        require(bool(row["localA"]) == bool(row["localB"]), key)
+        placement = H.Estimated if row["localA"] else H.Unknown
+
+        graph.add((H[group], H.hasComponent, node))
+        graph.add((node, H.motionConstraint, H[profile]))
+        graph.add((node, H.componentEvidence, H[row["review"]]))
+        graph.add((node, H.placementEvidence, placement))
+        graph.add((node, H.axisEvidence, H.Unknown))
+        graph.add((node, H.limitEvidence, H.Unknown))
+
+        for end in "AB":
+            bone = indexed[row["bone" + end]]
+            require(groups[group]["side"] in ("Midline", bone["side"]) or bone["side"] == "Midline", key)
+            graph.add((H[group], H.participatingBone, H[bone["id"]]))
+            if row["local" + end]:
+                point = H[key + "_" + end]
+                local = numbers(row["local" + end], 3)
+                world = reference_point(bone, local)
+                add_vector(graph, point, "referenceXMm referenceYMm referenceZMm",
+                           [f"{value:.6f}" for value in world])
+            if row["landmark" + end]:
+                require(source, key)
+                target = H[key + "_target" + end]
+                graph.add((node, H.hasLandmarkTarget, target))
+                graph.add((target, RDF.type, H.LandmarkTarget))
+                graph.add((target, RDFS.label, Literal(row["landmark" + end], lang="en")))
+                graph.add((target, H.targetBone, H[bone["id"]]))
+                graph.add((target, H.landmarkPosition, H.Unknown))
+
+    for key in groups:
+        require((H[key], H.hasComponent, None) in graph, "Empty joint group " + key)
+
+
 def populate(rows):
     require(len({row["id"] for row in rows}) == len(rows), "Duplicate key")
     graph = blueprint()
@@ -180,12 +284,62 @@ def populate(rows):
     regions         = add_regions(graph, rows)
     bones, surfaces = add_bones(graph, rows, regions)
     add_joints(graph, rows, bones, surfaces)
+    add_joint_layer(graph, rows)
 
     require(
         len(bones) == 206 and len(set(graph.subjects(RDF.type, H.AxialBone))) == 80,
         "Expected the reference inventory of 80 + 126",
     )
     return graph
+
+
+def verify_joint_layer(graph, catalogue):
+    """Regression checks for the reference release. Fail before publishing either snapshot."""
+    groups = set(graph.subjects(RDF.type, H.JointComplex))
+    joints = set(graph.subjects(RDF.type, H.Joint))
+    points = set(graph.subjects(RDF.type, H.ConnectionPoint))
+    require((len(groups), len(joints), len(points)) == (113, 309, 608), "Joint inventory")
+    for group in groups:
+        parts = set(graph.objects(group, H.hasComponent))
+        bones = {bone for part in parts for bone in graph.objects(part, H.connectsBone)}
+        require(parts <= joints and bones == set(graph.objects(group, H.participatingBone)), group)
+
+    for joint in joints:
+        require(len(set(graph.subjects(H.hasComponent, joint))) == 1, joint)
+        owners = set(graph.objects(joint, H.connectsBone))
+        require(len(owners) == 2, joint)
+        pair = set(graph.objects(joint, H.hasPoint))
+        require(len(pair) in (0, 2), joint)
+        expected = H.Estimated if pair else H.Unknown
+        require(graph.value(joint, H.placementEvidence) == expected, joint)
+        require(graph.value(joint, H.axisEvidence) == H.Unknown, joint)
+        require(graph.value(joint, H.limitEvidence) == H.Unknown, joint)
+        if pair:
+            require({graph.value(point, H.onBone) for point in pair} == owners, joint)
+        profile = graph.value(joint, H.motionConstraint)
+        require((profile, RDF.type, H.MotionConstraint) in graph, joint)
+
+    for point in points:
+        require((point, RDF.type, H.EstimatedPoint) in graph, point)
+        for axis in "XYZ":
+            require(math.isfinite(float(graph.value(point, H[f"reference{axis}Mm"]))), point)
+
+    # A non-identity synthetic pose tests rotation order, direction, units and translation.
+    test_pose = {"quaternionXYZW": "0 0 1 1", "positionXYZ": "1 2 3"}
+    require(reference_point(test_pose, [4, 0, 0]) == [1, 6, 3], "Frame convention")
+
+    elbow = H.C_LeftElbow
+    expected_parts = {H.J148_149_1, H.J148_150_1, H.J149_150_1}
+    require(set(graph.objects(elbow, H.hasComponent)) == expected_parts, "Left elbow membership")
+    require(set(graph.objects(elbow, H.participatingBone)) == {H.B148, H.B149, H.B150}, elbow)
+    for part in expected_parts:
+        require((part, H.componentEvidence, H.Reviewed) in graph, part)
+        require(len(set(graph.objects(part, H.hasLandmarkTarget))) == 2, part)
+
+    counts = {q["number"]: len(q["rows"]) for q in catalogue["questions"]}
+    expected = {222: 3, 223: 6, 224: 6, 225: 8, 226: 3, 227: 6, 228: 4, 229: 3, 230: 5}
+    for number, total in expected.items():
+        require(counts[number] == total, f"CQ{number} expected {total} rows")
 
 
 def build():
@@ -199,6 +353,7 @@ def build():
     require(len(parsed) == len(graph), "Unexpected change in triple count")
 
     catalogue = export_catalogue(parsed)
+    verify_joint_layer(parsed, catalogue)
 
     html = ROOT / "visualization.html"
     template = html.read_text(encoding="utf8")

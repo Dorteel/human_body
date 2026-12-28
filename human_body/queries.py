@@ -1,6 +1,6 @@
 """The query catalogue shared by the CLI and the offline viewer.
 
-Run python -B -m human_body.queries [number [bone_or_region_id]].
+Run python -B -m human_body.queries [number [resource_id]].
 Each placeholder refers to a typed graph resource. Only its label appears in
 the question. The SPARQL uses the resource ID from the same binding.
 """
@@ -35,6 +35,8 @@ bone             = Parameter("bone", "Bone", "B149")
 placed_bone      = Parameter("bone", "Bone", "B149", outgoing="hasMesh")
 bone_with_points = Parameter("bone", "Bone", "B149", incoming="onBone")
 region           = Parameter("region", "AnatomicalRegion", "R_LeftIndexFinger")
+joint_group      = Parameter("complex", "JointComplex", "C_LeftElbow")
+benchmark_group  = Parameter("complex", "JointComplex", "C_LeftElbow", outgoing="hasBenchmark")
 parent_region    = Parameter("region", "AnatomicalRegion", "R_LeftUpperLimb", incoming="directPartOf")
 
 
@@ -252,12 +254,155 @@ QUESTIONS = (
             } ORDER BY ?id ?missing
         """,
     ),
+    # Joint complexes preserve each existing pairwise connection as a component.
+    Question(
+        number      = 222,
+        title       = "Which articulations make up the {complex}?",
+        result_type = "components",
+        sparql      = """
+            SELECT ?component ?name ?anatomy WHERE {
+              hb:{complex} hb:hasComponent ?component .
+              ?component rdfs:label ?name ; hb:componentEvidence ?anatomy .
+            } ORDER BY ?component
+        """,
+        parameter   = joint_group,
+        focus       = "complex",
+        aliases     = ("Show me the {complex}.", "What makes up the {complex}?"),
+        prefer_name = 1,
+    ),
+
+    Question(
+        number      = 223,
+        title       = "Which bones meet at the {complex}?",
+        result_type = "participants",
+        sparql      = """
+            SELECT ?component ?bone ?name WHERE {
+              hb:{complex} hb:hasComponent ?component .
+              ?component hb:connectsBone ?bone .
+              ?bone rdfs:label ?name .
+            } ORDER BY ?component ?bone
+        """,
+        parameter   = joint_group,
+        focus       = "complex",
+    ),
+
+    Question(
+        number      = 224,
+        title       = "Where are the estimated points of the {complex}?",
+        result_type = "coordinates",
+        sparql      = """
+            SELECT ?component ?bone ?localX ?localY ?localZ ?worldX ?worldY ?worldZ WHERE {
+              hb:{complex} hb:hasComponent ?component .
+              ?component hb:hasPoint ?point .
+              ?point hb:onBone ?bone ;
+                     hb:localXMm ?localX ; hb:localYMm ?localY ; hb:localZMm ?localZ ;
+                     hb:referenceXMm ?worldX ; hb:referenceYMm ?worldY ; hb:referenceZMm ?worldZ .
+            } ORDER BY ?component ?bone
+        """,
+        parameter   = joint_group,
+        focus       = "complex",
+    ),
+
+    Question(
+        number      = 225,
+        title       = "What movements are recorded for the {complex}?",
+        result_type = "motion constraints",
+        sparql      = """
+            SELECT ?component ?family ?movement ?evidence WHERE {
+              hb:{complex} hb:hasComponent ?component .
+              ?component hb:motionConstraint ?profile .
+              ?profile hb:motionFamily ?family ; hb:motionEvidence ?evidence .
+              OPTIONAL { ?profile hb:principalMotion ?action }
+              BIND(COALESCE(?action, "Unknown") AS ?movement)
+            } ORDER BY ?component ?movement
+        """,
+        parameter   = joint_group,
+        focus       = "complex",
+        aliases     = ("How does the {complex} move?",),
+    ),
+
+    Question(
+        number      = 226,
+        title       = "Which measurements are missing for the {complex}?",
+        result_type = "evidence",
+        sparql      = """
+            SELECT ?component ?placement ?axis ?limits WHERE {
+              hb:{complex} hb:hasComponent ?component .
+              ?component hb:placementEvidence ?placement ; hb:axisEvidence ?axis ;
+                         hb:limitEvidence ?limits .
+              FILTER(hb:Unknown IN (?placement, ?axis, ?limits))
+            } ORDER BY ?component
+        """,
+        parameter   = joint_group,
+        focus       = "complex",
+    ),
+
+    Question(
+        number      = 227,
+        title       = "Which landmarks need tracing at the {complex}?",
+        result_type = "landmark targets",
+        sparql      = """
+            SELECT ?component ?bone ?landmark ?coordinates WHERE {
+              hb:{complex} hb:hasComponent ?component .
+              ?component hb:hasLandmarkTarget ?target .
+              ?target hb:targetBone ?bone ; rdfs:label ?landmark ; hb:landmarkPosition ?coordinates .
+            } ORDER BY ?component ?bone
+        """,
+        parameter   = joint_group,
+        focus       = "complex",
+    ),
+
+    Question(
+        number      = 228,
+        title       = "What population benchmarks are available for the {complex}?",
+        result_type = "reference means",
+        sparql      = """
+            SELECT ?movement ?meanDegrees ?cohort ?source WHERE {
+              hb:{complex} hb:hasBenchmark ?reference .
+              ?reference hb:movement ?movement ; hb:meanDegrees ?meanDegrees ;
+                         hb:cohort ?cohort ; rdfs:seeAlso ?source .
+            } ORDER BY ?movement
+        """,
+        parameter   = benchmark_group,
+        focus       = "complex",
+    ),
+
+    Question(
+        number      = 229,
+        title       = "Which joint groups involve the {bone}?",
+        result_type = "complexes",
+        sparql      = """
+            SELECT ?group ?name WHERE {
+              ?group hb:participatingBone hb:{bone} ; rdfs:label ?name .
+            } ORDER BY ?group
+        """,
+        parameter   = bone,
+        focus       = "subject",
+    ),
+
+    Question(
+        number      = 230,
+        title       = "Which connections have no estimated placement?",
+        result_type = "missing placement",
+        sparql      = """
+            SELECT ?group ?component ?name WHERE {
+              ?group hb:hasComponent ?component .
+              ?component hb:placementEvidence hb:Unknown ; rdfs:label ?name .
+            } ORDER BY ?component
+        """,
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]
 START_QUESTION = 3
 # (CQ number, resource ID, wording index). Wording 0 is the canonical title.
-EXAMPLES = [(220, "B211", 0), (213, "R_LeftIndexFinger", 0), (212, "R_LeftUpperLimb", 1)]
+EXAMPLES = [
+    (222, "C_LeftElbow",       1),
+    (220, "B211",              0),
+    (213, "R_LeftIndexFinger", 0),
+    (212, "R_LeftUpperLimb",   1),
+]
 CUSTOM_EXAMPLE = """# Change B149 (left radius) to another bone ID.
 SELECT ?joint ?bone ?name WHERE {
   ?joint hb:connectsBone hb:B149, ?bone .
@@ -282,6 +427,8 @@ def targets(graph, focus, node):
     """Spatial metadata only. The answer itself always comes from SPARQL."""
     if focus == "none":
         return []
+    if focus == "complex":
+        return [local(node)]
     if focus == "subject":
         return [local(node)]
     if focus == "connections":
