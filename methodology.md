@@ -729,3 +729,37 @@ Keep vertices strictly below Y = 220 mm and the mesh edges joining them. At this
 The three reference patches contain 2,514 left arm vertices, 2,473 right arm vertices and 11,937 central vertices. The old width threshold captured 210 thigh vertices and missed 273 arm vertices. Assign the former to their own femur. Restore the forearm and elbow blend on the latter. This check is specific to the separated patches below the cut. For a different surface, review the cut and expected components again.
 
 The existing 46 pathways cover selected examples in 12 of 113 browsing groups. Neither that count nor a successful query establishes complete anatomical coverage. The next muscle iteration needs a separately justified inventory, stable identities for muscles and their parts, and an explicit account of omissions and unresolved placements.
+
+## v8.2 · Return to Phase 3 · A muscle inventory independent of geometry
+
+### 1. Scope and competency questions
+
+Which named skeletal muscles belong to each region of the reference body? Which are represented by a drawn path? Can we find a named muscle without a surface, distinguish a head from its parent, and tell which structures are still missing geometry? Can we start at the foot and find the individual interossei? Can we account for every selected source number even when all paths are hidden?
+
+This is a catalogue of skeletal muscle terminology and expected regional records for an adult model. The reference mesh is male. Keep variants and sex-specific terms available for study without asserting that all occur in that individual. Smooth muscle of organs and vessels and cardiac muscle belong to separate future inventories. A collective name can denote a series with uncertain membership. We will not turn its name into a fabricated count of individual muscles.
+
+### 2. Reuse decision
+
+Use only the local v8.1 ontology. Reuse AnatomicalRegion, the existing regional hierarchy, MusclePath and TendonSegment. As in the skeleton inventory, use [FIPAT Terminologia Anatomica, second edition, part 2, chapter 4](https://fipat.library.dal.ca/wp-content/uploads/2020/09/FIPAT-TA2-Part-2.pdf#page=53) as a nomenclature reference. Printed entry numbers are provenance. We import no external classes or axioms. The reference section runs from head muscles through the plantar interossei. We check the selected anatomical terms separately from the graphical paths. The chapter also includes headings, fascia, ligaments, tendon sheaths and other structures that do not belong in the muscle list.
+
+### 3. Terms
+
+Separate a catalogue entry, a regional occurrence, a named part or group, a series and a rendered path. A record can be identifiable by name and region before its attachments are known. A path represents one line of action. A muscle can have several. The paths of two heads of triceps brachii refer to the same parent on the same side.
+
+### 4. Classes
+
+MuscleEntry is the root of the local catalogue. Distinguish named muscles, series, parts and group labels. Regional records instantiate the catalogue in the atlas. Keep these records separate from TissuePath and from its geometry. A catalogue includes alternative or variable terms without treating their presence on this person as established.
+
+### 5. Properties
+
+Keep names, a citation number, study region and reference qualification on the entry. Connect each regional record to its entry and the existing anatomical region. Use side and an ordinal when applicable. Link paths directly to regional records. A separate relationship connects named parts to their parent entry. Never infer a precise location from the region alone.
+
+### 6. Facets and checks
+
+Freeze the expected terminology numbers before comparing them to the path set. Require unique keys, a valid local region, a valid parent for each part and an explicit placement status for every regional record. Check both sides when paired. Check repeated hand and foot groups against the [intrinsic hand](https://teachmeanatomy.info/upper-limb/muscles/hand/) and [intrinsic foot](https://teachmeanatomy.info/lower-limb/muscles/foot/) descriptions. Treat the separate thumb palmar interosseous entry as a variant. Retain the short spinal series as named series pending a level-by-level review. A passing inventory test establishes coverage of the documented reference selection. It cannot establish subject-specific presence or validate geometry.
+
+### 7. Individuals and acceptance
+
+The 406 terms comprise 242 named muscle entries, 26 series, 96 named parts and 42 group labels. They produce 550 regional records across 14 study regions under the stated counting rules. CQ249 lists records directly associated with a local anatomical region. CQ250 returns the missing paths. CQ251 distinguishes heads of the triceps. CQ252 counts distinct records per study region. CQ253 follows a path back to a record and, where known, a part. In this release, 46 paths refer to 42 records and leave 508 records without geometry. Zero records have paths in the head, neck, back, chest, abdomen, pelvis, hand and foot.
+
+The build checks reference numbers, totals per region, path identity and agreement with the missing-path query after a Turtle round trip. Deleting any one term must fail the inventory check. The next iterations must resolve the remaining series and side assignments, review the attachment evidence and check placement separately. Keep Phase 3 open.

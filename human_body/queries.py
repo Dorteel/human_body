@@ -625,6 +625,72 @@ QUESTIONS = (
         """,
     ),
 
+    Question(
+        number      = 249,
+        title       = "Which muscle records are listed directly in the {region}?",
+        result_type = "muscle records",
+        sparql      = """
+            SELECT ?record ?name ?placement ?term WHERE {
+              ?record hb:listedIn hb:{region} ; rdfs:label ?name ; hb:pathStatus ?placement ;
+                      hb:catalogueEntry/hb:termNumber ?term .
+            } ORDER BY ?name
+        """,
+        parameter   = Parameter("region", "AnatomicalRegion", "R_LeftHand", incoming="listedIn"),
+    ),
+
+    Question(
+        number      = 250,
+        title       = "Which muscle records still lack paths?",
+        result_type = "unplaced records",
+        sparql      = """
+            SELECT ?record ?name ?region ?qualification WHERE {
+              ?record a hb:MuscleRecord ; rdfs:label ?name ; hb:listedIn ?region ;
+                      hb:catalogueEntry/hb:termQualifier ?qualification .
+              FILTER NOT EXISTS { ?path hb:representsRecord ?record }
+            } ORDER BY ?region ?name
+        """,
+    ),
+
+    Question(
+        number      = 251,
+        title       = "Which named parts belong to the {entry}?",
+        result_type = "muscle parts",
+        sparql      = """
+            SELECT ?part ?name ?term (COUNT(?path) AS ?drawnPaths) WHERE {
+              ?part hb:partOfEntry hb:{entry} ; rdfs:label ?name ; hb:termNumber ?term .
+              OPTIONAL { ?path hb:representsPart ?part }
+            } GROUP BY ?part ?name ?term ORDER BY ?term
+        """,
+        parameter   = Parameter("entry", "MuscleEntry", "ME_TricepsBrachii", incoming="partOfEntry"),
+    ),
+
+    Question(
+        number      = 252,
+        title       = "How many muscle records have a path in each study region?",
+        result_type = "coverage",
+        sparql      = """
+            SELECT ?region (COUNT(DISTINCT ?record) AS ?records)
+                   (COUNT(DISTINCT ?drawn) AS ?withPath) WHERE {
+              ?record hb:catalogueEntry/hb:studyRegion ?region .
+              OPTIONAL { ?path hb:representsRecord ?record . BIND(?record AS ?drawn) }
+            } GROUP BY ?region ORDER BY ?region
+        """,
+    ),
+
+    Question(
+        number      = 253,
+        title       = "What does the {muscle} path represent?",
+        result_type = "muscle identity",
+        sparql      = """
+            SELECT ?record ?name ?term ?part WHERE {
+              hb:{muscle} hb:representsRecord ?record .
+              ?record rdfs:label ?name ; hb:catalogueEntry/hb:termNumber ?term .
+              OPTIONAL { hb:{muscle} hb:representsPart ?part }
+            }
+        """,
+        parameter   = Parameter("muscle", "MusclePath", "U_LeftBiceps"),
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]

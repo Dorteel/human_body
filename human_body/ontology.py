@@ -5,9 +5,15 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "8.1"
+VERSION = "8.2"
 
 CLASSES = {
+    "MuscleEntry":      "A skeletal muscle catalogue term independent of available geometry.",
+    "NamedMuscle":      "An inventory entry for a named muscle.",
+    "MuscleSeries":     "An inventory entry for a repeated set of muscles.",
+    "MusclePart":       "A named part such as a head, belly or fibre division.",
+    "MuscleGroup":      "A collective label, excluded from individual counts.",
+    "MuscleRecord":     "A regional catalogue record, with side or ordinal where established.",
     "SkinPatch":        "A connected part of the skin below a reference cut.",
     "Movement":         "A replayable single-guide cycle under stated model conditions.",
     "LoadModel":        "Illustrative masses and offsets for one driven chain.",
@@ -63,6 +69,11 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "catalogueEntry":   ("MuscleRecord", "MuscleEntry"),
+    "partOfEntry":      ("MusclePart", "MuscleEntry"),
+    "listedIn":         ("MuscleRecord", "AnatomicalRegion"),
+    "representsRecord": ("MusclePath", "MuscleRecord"),
+    "representsPart":   ("MusclePath", "MusclePart"),
     "hasSkinPatch":    ("SkinEnvelope", "SkinPatch"),
     "patchDriver":     ("SkinPatch", "Bone"),
     "followsGuide":    ("Movement", "HingeGuide"),
@@ -111,6 +122,13 @@ OBJECTS = {
 }
 
 DATA = {
+    "termNumber":      ("MuscleEntry", XSD.positiveInteger),
+    "studyRegion":     ("MuscleEntry", XSD.string),
+    "termQualifier":   ("MuscleEntry", XSD.string),
+    "searchAlias":     ("MuscleEntry", XSD.string),
+    "recordSide":      ("MuscleRecord", XSD.string),
+    "seriesIndex":     ("MuscleRecord", XSD.positiveInteger),
+    "pathStatus":      ("MuscleRecord", XSD.string),
     "patchVertices":   ("SkinPatch", XSD.positiveInteger),
     "cutHeightMm":     ("SkinPatch", XSD.double),
     "modelVersion":   ("Movement", XSD.string),
@@ -201,6 +219,12 @@ def blueprint():
             "landmarkPosition", "motionEvidence",
         )):
             graph.add((H[name], RDF.type, OWL.FunctionalProperty))
+    for category in (H.NamedMuscle, H.MuscleSeries, H.MuscleGroup, H.MusclePart):
+        graph.add((category, RDFS.subClassOf, H.MuscleEntry))
+    graph.add((H.MuscleRecord, OWL.disjointWith, H.TissuePath))
+    graph.add((H.MuscleRecord, OWL.disjointWith, H.MuscleEntry))
+    for relation in (H.catalogueEntry, H.partOfEntry, H.listedIn, H.representsRecord, H.representsPart):
+        graph.add((relation, RDF.type, OWL.FunctionalProperty))
     graph.add((H.Ligament, RDFS.subClassOf, H.TissuePath))
     graph.add((H.Attachment, RDFS.subClassOf, H.PathPoint))
     graph.add((H.RoutingPoint, RDFS.subClassOf, H.PathPoint))

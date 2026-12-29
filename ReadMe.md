@@ -2,7 +2,7 @@
 
 Open [the movement library](visualization.html#movement) locally or start with [the left elbow carrying 2 kg](visualization.html#Move_LeftElbow_2). Select the short head of the biceps and press **Play**. The estimates use illustrative inputs and limited anatomy.
 
-- `source.csv` holds the reference bones, meshes, poses, joint groups, connections, motion profiles benchmarks, tissue paths, the skin envelope, load models and movement recipes.
+- `source.csv` holds the reference bones, meshes, poses, joint groups, connections, motion profiles benchmarks, muscle terms, tissue paths, the skin envelope, load models and movement recipes.
 - `human_body.ttl` contains the OWL ontology and RDF instances.
 - `human_body/` is the Python package.
     - `ontology.py` defines the vocabulary and its axioms.
@@ -12,6 +12,12 @@ Open [the movement library](visualization.html#movement) locally or start with [
 - `methodology.md` records ontology engineering decisions and limitations.
 - `Requirements.md` lists dependencies, their uses and build instructions.
 - `daily report/` contains dated project journal entries.
+
+## Muscle inventory
+
+Open [Muscles](visualization.html#muscles). Choose a region or search for a muscle by name, alias or printed TA2 number. **Without a 3D path** lists terms with no matching drawing. [Triceps brachii](visualization.html#ME_TricepsBrachii) shows how several heads can belong to one muscle. Opening a part limits the 3D links to that part.
+
+CQ249–253 distinguish catalogue terms, regional records, parts and illustrative paths. Parts and groups contribute no additional regional records. A series can stand for several muscles. Some entries describe variants or sex-specific structures. See the [methodology](methodology.md) for the reference selection and remaining gaps.
 
 ## Movement
 

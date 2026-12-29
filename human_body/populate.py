@@ -119,7 +119,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "movement", "policy", "loadcase", "hinge", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
+        require(row["kind"] in ("bone", "muscleEntry", "movement", "policy", "loadcase", "hinge", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -650,6 +650,123 @@ def add_movements(graph, rows):
     require(conditions == {(guide, kg) for guide in models for kg in (0, 2)}, "Missing comparison")
 
 
+# Printed reference numbers outside the selected muscle inventory in TA2 part 2, 2040–2687.
+# These cover regional headings, non-muscle structures, fascial compartments and a blank entry.
+EXCLUDED_TERMS = """
+2040 2046-2047 2049-2050 2059 2085 2127 2135-2146 2162 2171 2177-2178 2206-2224
+2242-2246 2253 2255-2256 2259 2298-2299 2316-2326 2333-2335 2338-2344 2348-2350
+2353-2356 2358-2362 2365-2372 2376-2381 2383-2401 2410-2411 2415 2419 2430-2450
+2461 2463 2467 2470 2476-2477 2489-2490 2494-2495 2498 2501-2505 2511 2519
+2536-2592 2601 2609 2611-2612 2621-2624 2626 2634 2637 2643 2646-2648 2651
+2654-2655 2661-2662 2664 2669
+"""
+
+
+def check_muscle_entries(entries):
+    """Check reference coverage before considering whether a drawable path exists."""
+    expected = set(range(2040, 2688))
+    for interval in EXCLUDED_TERMS.split():
+        limits = list(map(int, interval.split("-")))
+        expected.difference_update(range(limits[0], limits[-1] + 1))
+    found = {int(row["termNumber"]) for row in entries.values()}
+    require(len(found) == len(entries), "Duplicate muscle term number")
+    require(found == expected, f"Missing muscle terms {expected - found}. Unexpected {found - expected}")
+    for key, row in entries.items():
+        require(key.startswith("ME_") and row["sourceURL"] and row["review"], key)
+        category = row["division"]
+        require(category in ("NamedMuscle", "MuscleSeries", "MuscleGroup", "MusclePart"), key)
+        require(row["side"] in ("Paired", "Midline", "Unresolved", "Catalogue"), key)
+        require((category in ("MusclePart", "MuscleGroup")) == (row["side"] == "Catalogue"), key)
+        require(bool(row["parentEntry"]) == (category == "MusclePart"), key)
+        if category == "MusclePart":
+            parent = entries[row["parentEntry"]]
+            require(parent["division"] in ("NamedMuscle", "MuscleSeries"), key)
+            require(parent["region"] == row["region"], key)
+        if row["side"] != "Catalogue":
+            counts = {2532: 4, 2533: 4, 2534: 3, 2685: 4, 2686: 4, 2687: 3}
+            require(int(row["memberCount"]) == counts.get(int(row["termNumber"]), 1), key)
+
+
+def add_muscle_inventory(graph, rows, regions):
+    """Regional records index expected anatomy. They do not assert presence in the mesh donor."""
+    entries = {row["id"]: row for row in rows if row["kind"] == "muscleEntry"}
+    check_muscle_entries(entries)
+    inventory = {}
+    for key, row in entries.items():
+        entry = H[key]
+        graph.add((entry, RDF.type, H.MuscleEntry))
+        graph.add((entry, RDF.type, H[row["division"]]))
+        add_literal(graph, entry, "termNumber", row["termNumber"])
+        add_literal(graph, entry, "studyRegion", row["region"])
+        add_literal(graph, entry, "termQualifier", row["review"])
+        if row["alias"]:
+            add_literal(graph, entry, "searchAlias", row["alias"])
+        if row["parentEntry"]:
+            graph.add((entry, H.partOfEntry, H[row["parentEntry"]]))
+        if row["side"] == "Catalogue":
+            continue
+        sides = ("Left", "Right") if row["side"] == "Paired" else (row["side"],)
+        count = int(row["memberCount"])
+        for side in sides:
+            region = row["memberOfRegion"]
+            if "R_" + side + region in regions:
+                region = side + region
+            require("R_" + region in regions, key)
+            for number in range(1, count + 1):
+                suffix = str(number) if count > 1 else ""
+                record_id = "MR_" + side + key.removeprefix("ME_") + suffix
+                require(record_id not in inventory, record_id)
+                record = H[record_id]
+                label = row["name"]
+                if suffix:
+                    label = label.replace("Lumbricals", "Lumbrical").replace("interossei", "interosseous")
+                    label += f" {number}"
+                if side in ("Left", "Right"):
+                    label = side + " " + label[0].lower() + label[1:]
+                inventory[record_id] = (key, side)
+                graph.add((record, RDF.type, H.MuscleRecord))
+                graph.add((record, RDFS.label, Literal(label, lang="en")))
+                graph.add((record, H.catalogueEntry, entry))
+                graph.add((record, H.listedIn, H["R_" + region]))
+                add_literal(graph, record, "recordSide", side)
+                if suffix:
+                    add_literal(graph, record, "seriesIndex", number)
+    for row in rows:
+        if row["kind"] != "muscle":
+            continue
+        record_id = row["muscleRecord"]
+        require(record_id in inventory, "Unidentified muscle path " + row["id"])
+        key, side = inventory[record_id]
+        require(side == row["side"], row["id"])
+        path = H[row["id"]]
+        graph.add((path, H.representsRecord, H[record_id]))
+        part = row["pathPart"]
+        if part:
+            require(entries[part]["parentEntry"] == key, part)
+            graph.add((path, H.representsPart, H[part]))
+    for record_id in inventory:
+        placed = (None, H.representsRecord, H[record_id]) in graph
+        add_literal(graph, H[record_id], "pathStatus", "Illustrative path" if placed else "No path")
+
+
+def muscle_directory(graph):
+    """Export the same regional records used by the competency questions."""
+    def local(value):
+        return str(value).split("#")[-1]
+
+    directory = []
+    for record in sorted(graph.subjects(RDF.type, H.MuscleRecord)):
+        directory.append({
+            "id": local(record),
+            "name": str(graph.value(record, RDFS.label)),
+            "entry": local(graph.value(record, H.catalogueEntry)),
+            "region": local(graph.value(record, H.listedIn)),
+            "side": str(graph.value(record, H.recordSide)),
+            "paths": sorted(local(path) for path in graph.subjects(H.representsRecord, record)),
+        })
+    return directory
+
+
 def populate(rows):
     require(len({row["id"] for row in rows}) == len(rows), "Duplicate key")
     graph = blueprint()
@@ -663,6 +780,7 @@ def populate(rows):
     add_load_models(graph, rows)
     add_cover(graph, rows, bones)
     add_tissues(graph, rows, surfaces)
+    add_muscle_inventory(graph, rows, regions)
     add_movements(graph, rows)
 
     require(
@@ -721,6 +839,36 @@ def verify_joint_layer(graph, catalogue):
         require(counts[number] == total, f"CQ{number} expected {total} rows")
 
 
+def verify_muscle_inventory(graph, catalogue):
+    """Check individual identities, the independent regional totals and the viewer answers."""
+    expected = {
+        "Head": 111, "Neck": 62, "Back": 85, "Chest": 24, "Abdomen": 14, "Pelvis": 26,
+        "Shoulder": 12, "Arm": 10, "Forearm": 40, "Hand": 40, "Hip": 24, "Thigh": 32,
+        "Leg": 26, "Foot": 44,
+    }
+    questions = {q["number"]: q["rows"] for q in catalogue["questions"]}
+    totals = {region: int(count) for region, count, drawn in questions[252]}
+    require(totals == expected, "Regional reference inventory")
+    records = set(graph.subjects(RDF.type, H.MuscleRecord))
+    require(len(records) == sum(expected.values()), "Muscle record total")
+    missing = set()
+    for record in records:
+        entry = graph.value(record, H.catalogueEntry, any=False)
+        region = graph.value(record, H.listedIn, any=False)
+        require((entry, RDF.type, H.MuscleEntry) in graph, record)
+        require((region, RDF.type, H.AnatomicalRegion) in graph, record)
+        placed = (None, H.representsRecord, record) in graph
+        if not placed:
+            missing.add(str(record).split("#")[-1])
+        status = graph.value(record, H.pathStatus, any=False)
+        require(str(status) == ("Illustrative path" if placed else "No path"), record)
+    require(missing == {row[0] for row in questions[250]}, "Missing path query")
+    require(sum(int(row[2]) for row in questions[252]) == len(records - {H[k] for k in missing}),
+            "Path coverage query")
+    for path in graph.subjects(RDF.type, H.MusclePath):
+        require(graph.value(path, H.representsRecord, any=False) in records, path)
+
+
 def build():
     """Read the source, round-trip the graph, then refresh only the viewer snapshot."""
     csv.field_size_limit(2 * 1024 * 1024)  # Bound the encoded envelope as well as bone meshes.
@@ -734,6 +882,7 @@ def build():
 
     catalogue = export_catalogue(parsed)
     verify_joint_layer(parsed, catalogue)
+    verify_muscle_inventory(parsed, catalogue)
     require(len(set(parsed.subjects(RDF.type, H.Movement))) == 24, "Movement library")
     require(len(set(parsed.subjects(RDF.type, H.LoadSample))) == 120, "Sample count")
     for movement in parsed.subjects(RDF.type, H.Movement):
@@ -770,6 +919,7 @@ def build():
 
     data = dict(
         modelVersion = VERSION,
+        muscleDirectory = muscle_directory(parsed),
         files    = files,
         classes  = classes,
         records  = rows,
