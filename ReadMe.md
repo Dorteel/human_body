@@ -19,6 +19,10 @@ Open [Muscles](visualization.html#muscles). Choose a region or search for a musc
 
 CQ249–253 distinguish catalogue terms, regional records, parts and illustrative paths. Parts and groups contribute no additional regional records. A series can stand for several muscles. Some entries describe variants or sex-specific structures. See the [methodology](methodology.md) for the reference selection and remaining gaps.
 
+To inspect a placement, open [the back](visualization.html#U_LeftTrapeziusTransverseFibres), [head](visualization.html#U_LeftMasseterSuperficialPart), [chest](visualization.html#U_LeftPectoralisMajorSternocostalPart), [abdomen](visualization.html#U_LeftRectusAbdominis), [hand](visualization.html#U_LeftAbductorPollicisBrevis) or [foot](visualization.html#U_LeftAbductorHallucis). The **View** menu in Movement switches between regional reference poses and the movement library. CQ254 lists the paths excluded from movement calculations.
+
+In v8.3, 84 of 550 regional records have at least one illustrative 3D path. The other 466 lack a path. See CQ252 for a breakdown. The inventory includes series with unresolved members and terms with unresolved laterality. It cannot establish a full individual muscle count.
+
 ## Movement
 
 Open **Movement** for a separate 3D view. Select a side, joint and tissue. Turn the model by dragging, zoom with the wheel and choose **Fit** after isolating a structure. CQ231–233 expose ligaments, attachment sites and paths. These are illustrative estimates for selected regions.

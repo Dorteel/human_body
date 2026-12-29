@@ -277,6 +277,58 @@ def add_joint_layer(graph, rows):
         require((H[key], H.hasComponent, None) in graph, "Empty joint group " + key)
 
 
+def crosses_triangle(start, end, a, b, c):
+    """Möller–Trumbore test restricted to the open interior of the path segment."""
+    def difference(p, q):
+        return p[0] - q[0], p[1] - q[1], p[2] - q[2]
+
+    def dot(p, q):
+        return p[0]*q[0] + p[1]*q[1] + p[2]*q[2]
+
+    def cross(p, q):
+        return p[1]*q[2] - p[2]*q[1], p[2]*q[0] - p[0]*q[2], p[0]*q[1] - p[1]*q[0]
+
+    direction = difference(end, start)
+    edge1 = difference(b, a)
+    edge2 = difference(c, a)
+    normal = cross(direction, edge2)
+    determinant = dot(edge1, normal)
+    if abs(determinant) < 1e-10:
+        return False
+    offset = difference(start, a)
+    u = dot(offset, normal) / determinant
+    if not 0 <= u <= 1:
+        return False
+    perpendicular = cross(offset, edge1)
+    v = dot(direction, perpendicular) / determinant
+    if v < 0 or u + v > 1:
+        return False
+    fraction = dot(edge2, perpendicular) / determinant
+    return 1e-5 < fraction < 1 - 1e-5
+
+
+def verify_regional_routes(rows, routes):
+    """Use the indexed faces, independently of the attachment vertex membership check."""
+    for bone in rows:
+        if bone["kind"] != "bone" or not bone["vertices"]:
+            continue
+        data = base64.b64decode(bone["meshBase64"])
+        offset = int(bone["vertices"]) * VERTEX_BYTES
+        points = [
+            reference_point(bone, [v / UNITS_PER_MM for v in point])
+            for point in struct.iter_unpack("<hhh", data[:offset])
+        ]
+        bounds = [(min(axis), max(axis)) for axis in zip(*points)]
+        faces = list(struct.iter_unpack("<HHH", data[offset:]))
+        for key, route in routes.items():
+            for start, end in pairwise(route):
+                if any(max(a, b) < low or min(a, b) > high
+                       for a, b, (low, high) in zip(start, end, bounds)):
+                    continue
+                require(not any(crosses_triangle(start, end, points[i], points[j], points[k])
+                                for i, j, k in faces), f"{key} crosses {bone['id']}")
+
+
 def add_tissues(graph, rows, surfaces):
     """The first and last points are on meshes. Routing guides may be off the surface."""
     indexed = {row["id"]: row for row in rows}
@@ -284,6 +336,7 @@ def add_tissues(graph, rows, surfaces):
     graph.add((H.Illustrative, RDFS.comment, Literal(
         "An author-selected geometric model with no subject-specific measurement.", lang="en"
     )))
+    regional_routes = {}
     tissue_types = {"ligament": H.Ligament, "muscle": H.MusclePath}
     for row in rows:
         kind = row["kind"]
@@ -298,7 +351,13 @@ def add_tissues(graph, rows, surfaces):
         graph.add((tissue, H.pathEvidence, H.Illustrative))
         add_literal(graph, tissue, "actionText", row["functionalDescription"])
         add_literal(graph, tissue, "displayRadiusMm", row["radiusMm"])
-        for group in row["complexID"].split("|"):
+        regional = row["mode"] == "Regional"
+        if regional:
+            require(kind == "muscle" and not row["complexID"], key)
+            graph.add((tissue, RDF.type, H.RegionalMusclePath))
+        else:
+            require(row["complexID"], key)
+        for group in filter(None, row["complexID"].split("|")):
             require(indexed[group]["kind"] == "complex" and indexed[group]["side"] == row["side"], key)
             graph.add((tissue, H.spansGroup, H[group]))
 
@@ -309,7 +368,9 @@ def add_tissues(graph, rows, surfaces):
         path.append((row["boneB"], row["localB"], row["landmarkB"]))
         positions = []
         for order, (frame, offset, label) in enumerate(path, 1):
-            require(frame in surfaces and indexed[frame]["side"] == row["side"], key)
+            require(frame in surfaces, key)
+            same_side = indexed[frame]["side"] == row["side"]
+            require(same_side or (regional and indexed[frame]["side"] == "Midline"), key)
             local = numbers(offset, 3)
             endpoint = order in (1, len(path))
             if endpoint:
@@ -333,9 +394,13 @@ def add_tissues(graph, rows, surfaces):
             graph.add((tendon, RDF.type, H.TendonSegment))
             graph.add((tendon, H.tendonEndpoint, H[f"{key}_P{len(path)}"]))
             add_literal(graph, tendon, "terminalFraction", fraction)
+        if regional:
+            regional_routes[key] = positions
         lengths = [math.dist(a, b) for a, b in pairwise(positions)]
         require(min(lengths) > 0 and sum(lengths) < 1000, key)
         add_literal(graph, tissue, "pathLengthMm", round(sum(lengths), 3))
+
+    verify_regional_routes(rows, regional_routes)
 
 
 def skin_patches(payload, count):
@@ -739,6 +804,8 @@ def add_muscle_inventory(graph, rows, regions):
         key, side = inventory[record_id]
         require(side == row["side"], row["id"])
         path = H[row["id"]]
+        if row["mode"] == "Regional":
+            require(entries[key]["region"] == row["region"], path)
         graph.add((path, H.representsRecord, H[record_id]))
         part = row["pathPart"]
         if part:
@@ -893,7 +960,19 @@ def build():
             estimates = set(parsed.objects(sample, H.hasEstimate))
             require({parsed.value(e, H.forPath) for e in estimates} == paths, sample)
             require(len(estimates) == len(paths), sample)
-    require(len(set(parsed.subjects(RDF.type, H.MusclePath))) == 46, "Reference muscle path set")
+    studies = set(parsed.subjects(RDF.type, H.RegionalMusclePath))
+    paths = set(parsed.subjects(RDF.type, H.MusclePath))
+    require(len(studies) == 48 and len(paths - studies) == 46, "Muscle path inventory")
+    study_results = next(q["rows"] for q in catalogue["questions"] if q["number"] == 254)
+    require({H[row[1]] for row in study_results} == studies, "Regional path query")
+    for path in studies:
+        require((path, H.spansGroup, None) not in parsed, path)
+        require((None, H.includesPath, path) not in parsed, path)
+        require((None, H.forPath, path) not in parsed, path)
+    sides = {(row["region"], row["side"]) for row in rows if row["mode"] == "Regional"}
+    regions = ("Head", "Neck", "Back", "Chest", "Abdomen", "Pelvis", "Hand", "Foot")
+    require(sides == {(region, side) for region in regions for side in ("Left", "Right")},
+            "Expected bilateral regional placements")
     for muscle in parsed.subjects(RDF.type, H.MusclePath):
         tendon = parsed.value(muscle, H.terminalTendon, any=False)
         endpoint = parsed.value(tendon, H.tendonEndpoint, any=False)

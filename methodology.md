@@ -763,3 +763,48 @@ Freeze the expected terminology numbers before comparing them to the path set. R
 The 406 terms comprise 242 named muscle entries, 26 series, 96 named parts and 42 group labels. They produce 550 regional records across 14 study regions under the stated counting rules. CQ249 lists records directly associated with a local anatomical region. CQ250 returns the missing paths. CQ251 distinguishes heads of the triceps. CQ252 counts distinct records per study region. CQ253 follows a path back to a record and, where known, a part. In this release, 46 paths refer to 42 records and leave 508 records without geometry. Zero records have paths in the head, neck, back, chest, abdomen, pelvis, hand and foot.
 
 The build checks reference numbers, totals per region, path identity and agreement with the missing-path query after a Turtle round trip. Deleting any one term must fail the inventory check. The next iterations must resolve the remaining series and side assignments, review the attachment evidence and check placement separately. Keep Phase 3 open.
+
+## v8.3 · Return to Phase 3 · Regional attachments
+
+### 1. Scope and competency questions
+
+Start with the eight study regions with zero paths in CQ252. Can we inspect a path on both sides of each region? Which bone carries each endpoint? Which placements have no movement simulation? An attachment study represents a selected line through a muscle in the reference pose. A broad sheet or a multi-headed muscle may need many such lines and a surface model.
+
+### 2. Reuse decision
+
+Use only the local v8.2 ontology, frames, bone meshes, inventory identities, attachment points, tendon segments and path conventions. Use anatomical descriptions to identify candidate landmarks. Keep a citation on each path. The references give no coordinates for this donor.
+
+### 3. Terms
+
+Separate an attachment study from a path included in a movement. Distinguish the bony landmark, a selected mesh vertex, a routing guide and a hypothetical terminal segment. A guide is a drawing control.
+
+### 4. Classes
+
+Introduce RegionalMusclePath under MusclePath. Keep its TissuePath and MusclePath assertions explicit for offline queries. Reuse the term and record for each identity, including named heads or parts when specified.
+
+### 5. Properties
+
+Follow representsRecord and catalogueEntry to get the study region. Use pathFrame for the bone at each endpoint and pathOrder for sequence. Keep spansGroup for the movement model. Do not assign a joint to a study simply to make it appear in the viewer.
+
+### 6. Facets and checks
+
+Allow a paired path to attach to a midline bone. Reject contralateral frames and mismatched records. Require a citation, two labelled mesh vertices, valid guides and a terminal fraction. Check each region on both sides. Exclude study paths from movement samples, loads and force plots. Test opening a study after movement and switching back to a cycle.
+
+### 7. Individuals and acceptance
+
+CQ254 follows each reference path to its start and end bones. There are 24 bilateral examples. They add 48 paths for 42 previously unrepresented records. Trapezius has three illustrative routes per side. Pectoralis major has two. Both still have one record per side. Here is the count of distinct records with any path in each newly drawn study region.
+
+| Study region | With a path | Regional records | Anatomical reference |
+| --- | ---: | ---: | --- |
+| Head | 4 | 111 | [Muscles of mastication](https://teachmeanatomy.info/head/muscles/mastication/) |
+| Neck | 2 | 62 | [Geniohyoid](https://teachmeanatomy.info/ENCYCLOPAEDIA/G/GENIOHYOID/) |
+| Back | 10 | 85 | [Superficial back muscles](https://teachmeanatomy.info/back/muscles/superficial/) |
+| Chest | 4 | 24 | [Pectoral muscles](https://teachmeanatomy.info/upper-limb/muscles/pectoral-region/) |
+| Abdomen | 2 | 14 | [Rectus abdominis](https://teachmeanatomy.info/encyclopaedia/r/rectus-abdominis/) |
+| Pelvis | 2 | 26 | [Pelvic floor](https://teachmeanatomy.info/pelvis/muscles/pelvic-floor/) |
+| Hand | 12 | 40 | [Intrinsic hand muscles](https://teachmeanatomy.info/upper-limb/muscles/hand/) |
+| Foot | 6 | 44 | [Intrinsic foot muscles](https://teachmeanatomy.info/lower-limb/muscles/foot/) |
+
+Choose candidate neighbourhoods on the reference skeleton. For each end, inspect nearby vertices and reject a segment that cuts through a bone. Save the selected vertex and the routing guides in the local frames. The builder checks intersection of the interior of each new reference segment with the indexed bone triangles. It skips parallel faces and the first and last 0.001% of each segment to allow endpoint contact. This test cannot detect overlap of the outer muscle surfaces or verify the precise landmark. The last 12% of each new line is a schematic drawing convention. Widths and segment fractions are author estimates.
+
+Of the 550 records, 84 have an illustrative path and 466 still lack one. The 46 paths in the movement model retain their existing assumptions. In the whole-body view, points follow their frames. This can change the appearance of a reference path even when it contributes no force. Inspect regional attachments at rest. The model still needs independent landmark review, level-specific records for unresolved series, wrapping and soft-tissue attachment models.

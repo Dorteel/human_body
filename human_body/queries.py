@@ -691,6 +691,22 @@ QUESTIONS = (
         parameter   = Parameter("muscle", "MusclePath", "U_LeftBiceps"),
     ),
 
+    Question(
+        number      = 254,
+        title       = "Which regional muscle paths are excluded from movement calculations?",
+        result_type = "regional attachments",
+        sparql      = """
+            SELECT ?region ?path ?name ?startBone ?endBone WHERE {
+              ?path a hb:RegionalMusclePath ; rdfs:label ?name ;
+                    hb:representsRecord/hb:catalogueEntry/hb:studyRegion ?region ;
+                    hb:hasPathPoint ?start ; hb:terminalTendon/hb:tendonEndpoint ?end .
+              ?start hb:pathOrder ?first ; hb:pathFrame ?startBone .
+              FILTER (?first = 1)
+              ?end hb:pathFrame ?endBone .
+              FILTER NOT EXISTS { ?movement hb:includesPath ?path }
+            } ORDER BY ?region ?name
+        """,
+    ),
 )
 
 NUMBERS = [q.number for q in QUESTIONS]

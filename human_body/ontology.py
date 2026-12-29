@@ -5,7 +5,7 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "8.2"
+VERSION = "8.3"
 
 CLASSES = {
     "MuscleEntry":      "A skeletal muscle catalogue term independent of available geometry.",
@@ -22,6 +22,7 @@ CLASSES = {
     "PathEstimate":     "A path length and any supported force and stress estimates for one sample.",
     "HingeGuide":       "A one-axis demonstration in the reference frame with a chosen angular excursion.",
     "SkinEnvelope":     "A schematic outer cover for one configuration of the reference body.",
+    "RegionalMusclePath": "A reference placement excluded from joint guides and load estimates.",
     "MusclePath":       "A muscle or selected head represented along one line of action.",
     "TendonSegment":    "The schematic terminal part of a muscle path, possibly shared anatomically.",
     "TissuePath":       "An ordered, bone-relative representation of one tissue or bundle.",
@@ -231,6 +232,7 @@ def blueprint():
     graph.add((H.Attachment, OWL.disjointWith, H.RoutingPoint))
     graph.add((H.pathFrame, RDF.type, OWL.FunctionalProperty))
     graph.add((H.MusclePath, RDFS.subClassOf, H.TissuePath))
+    graph.add((H.RegionalMusclePath, RDFS.subClassOf, H.MusclePath))
     graph.add((H.MusclePath, OWL.disjointWith, H.Ligament))
     graph.add((H.terminalTendon, RDF.type, OWL.FunctionalProperty))
     graph.add((H.tendonEndpoint, RDF.type, OWL.FunctionalProperty))
