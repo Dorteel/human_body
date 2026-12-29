@@ -119,7 +119,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
+        require(row["kind"] in ("bone", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -338,6 +338,40 @@ def add_tissues(graph, rows, surfaces):
         add_literal(graph, tissue, "pathLengthMm", round(sum(lengths), 3))
 
 
+def add_cover(graph, rows, bones):
+    """Validate a closed triangulation and the two frame weights per vertex."""
+    cover, = (r for r in rows if r["kind"] == "skin")
+    node = H[cover["id"]]
+    require(cover["review"] == "Illustrative" and cover["memberOfRegion"] == "R_HumanBody", node)
+    count = int(cover["vertices"])
+    payload = base64.b64decode(cover["meshBase64"], validate=True)
+    require(0 < count < 65536 and len(payload) > 9 * count, node)
+    require((len(payload) - 9 * count) % FACE_BYTES == 0, node)
+    graph.add((node, RDF.type, H.SkinEnvelope))
+    graph.add((node, H.coversRegion, H.R_HumanBody))
+    graph.add((node, H.coverEvidence, H.Illustrative))
+    add_literal(graph, node, "shellSource", cover["sourceMesh"])
+    add_literal(graph, node, "shellVertices", count)
+    add_literal(graph, node, "shellTriangles", (len(payload) - 9 * count) // FACE_BYTES)
+    drivers = set()
+    for a, b, weight in struct.iter_unpack("BBB", payload[6 * count:9 * count]):
+        require(weight <= 128 and (weight > 0 or a == 0), "Invalid skin weight")
+        drivers.update([a, b])
+    for key in sorted(drivers - {0}):
+        bone = bones[f"B{key:03}"]
+        require((bone, H.hasPose, None) in graph, bone)
+        graph.add((node, H.skinDriver, bone))
+    edges = set()
+    used = set()
+    for a, b, c in struct.iter_unpack("<HHH", payload[9 * count:]):
+        require(max(a, b, c) < count and len({a, b, c}) == 3, "Invalid skin face")
+        used.update([a, b, c])
+        for edge in ((a, b), (b, c), (c, a)):
+            require(edge not in edges, "Duplicate directed edge")
+            edges.add(edge)
+    require(len(used) == count and all((b, a) in edges for a, b in edges), "Open cover")
+
+
 def populate(rows):
     require(len({row["id"] for row in rows}) == len(rows), "Duplicate key")
     graph = blueprint()
@@ -347,6 +381,7 @@ def populate(rows):
     bones, surfaces = add_bones(graph, rows, regions)
     add_joints(graph, rows, bones, surfaces)
     add_joint_layer(graph, rows)
+    add_cover(graph, rows, bones)
     add_tissues(graph, rows, surfaces)
 
     require(
@@ -407,6 +442,7 @@ def verify_joint_layer(graph, catalogue):
 
 def build():
     """Read the source, round-trip the graph, then refresh only the viewer snapshot."""
+    csv.field_size_limit(2 * 1024 * 1024)  # Bound the encoded envelope as well as bone meshes.
     with (ROOT / "source.csv").open(encoding="utf8", newline="") as f:
         rows = list(csv.DictReader(f))
 

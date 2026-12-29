@@ -5,8 +5,28 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://github.com/Dorteel/human_body> a owl:Ontology ;
-    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/4.0> ;
-    owl:versionInfo "4.0" .
+    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/5.0> ;
+    owl:versionInfo "5.0" .
+
+hb:Cover a hb:SkinEnvelope ;
+    rdfs:label "Reference skin envelope"@en ;
+    hb:coverEvidence hb:Illustrative ;
+    hb:coversRegion hb:R_HumanBody ;
+    hb:shellSource "Local reference loft, 3 mm grid"^^xsd:string ;
+    hb:shellTriangles "49000"^^xsd:positiveInteger ;
+    hb:shellVertices "24502"^^xsd:positiveInteger ;
+    hb:skinDriver hb:B116,
+        hb:B117,
+        hb:B119,
+        hb:B148,
+        hb:B149,
+        hb:B151,
+        hb:B180,
+        hb:B182,
+        hb:B184,
+        hb:B211,
+        hb:B213,
+        hb:B215 .
 
 hb:L_LeftACL a hb:Ligament,
         hb:TissuePath ;
@@ -1104,6 +1124,14 @@ hb:connectsBone a owl:ObjectProperty ;
     rdfs:domain hb:Joint ;
     rdfs:range hb:Bone .
 
+hb:coverEvidence a owl:ObjectProperty ;
+    rdfs:domain hb:SkinEnvelope ;
+    rdfs:range hb:EvidenceStatus .
+
+hb:coversRegion a owl:ObjectProperty ;
+    rdfs:domain hb:SkinEnvelope ;
+    rdfs:range hb:AnatomicalRegion .
+
 hb:csvKey a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Mesh ;
@@ -1633,10 +1661,29 @@ hb:region a owl:DatatypeProperty,
     rdfs:domain hb:Bone ;
     rdfs:range xsd:string .
 
+hb:shellSource a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:SkinEnvelope ;
+    rdfs:range xsd:string .
+
+hb:shellTriangles a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:SkinEnvelope ;
+    rdfs:range xsd:positiveInteger .
+
+hb:shellVertices a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:SkinEnvelope ;
+    rdfs:range xsd:positiveInteger .
+
 hb:side a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Bone ;
     rdfs:range xsd:string .
+
+hb:skinDriver a owl:ObjectProperty ;
+    rdfs:domain hb:SkinEnvelope ;
+    rdfs:range hb:Bone .
 
 hb:sourceMesh a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -19063,10 +19110,6 @@ hb:R_Head a hb:AnatomicalRegion,
     rdfs:label "Head"@en ;
     hb:directPartOf hb:R_HumanBody .
 
-hb:R_HumanBody a hb:AnatomicalRegion,
-        hb:HumanBody ;
-    rdfs:label "Human body"@en .
-
 hb:R_LeftEarRegion a hb:AnatomicalRegion,
         hb:LeftEarRegion ;
     rdfs:label "Left ear region"@en ;
@@ -19137,6 +19180,10 @@ hb:B154 a hb:AppendicularBone,
         hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:R_HumanBody a hb:AnatomicalRegion,
+        hb:HumanBody ;
+    rdfs:label "Human body"@en .
 
 hb:R_LeftFingers a hb:AnatomicalRegion,
         hb:LeftFingers ;
@@ -20145,6 +20192,9 @@ hb:R_RightOrbitalRegion a hb:AnatomicalRegion,
     rdfs:label "Right orbital region"@en ;
     hb:directPartOf hb:R_FacialRegion .
 
+hb:SkinEnvelope a owl:Class ;
+    rdfs:comment "A schematic outer cover for one configuration of the reference body."@en .
+
 hb:B181 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right patella"@en ;
@@ -20628,9 +20678,6 @@ hb:C_RightElbow a hb:JointComplex ;
         hb:B117,
         hb:B118 .
 
-hb:EvidenceStatus a owl:Class ;
-    rdfs:comment "How a particular claim is supported in this release."@en .
-
 hb:B001 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right parietal bone"@en ;
@@ -20789,6 +20836,9 @@ hb:B225 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_LeftForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:EvidenceStatus a owl:Class ;
+    rdfs:comment "How a particular claim is supported in this release."@en .
 
 hb:R_ThoracicRegion a hb:AnatomicalRegion,
         hb:ThoracicRegion ;
@@ -20977,19 +21027,6 @@ hb:B162 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B184 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right talus"@en ;
-    hb:anatomicalDescription "The right talus sits between the right lower leg and heel bone."@en ;
-    hb:functionalDescription "The right talus transfers weight from the leg to the foot."@en ;
-    hb:hasMesh hb:B184_mesh ;
-    hb:hasPose hb:B184_pose ;
-    hb:latinName "Talus"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightAnkle,
-        hb:R_RightHindfoot ;
-    hb:region "Foot"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B192 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second metatarsal bone"@en ;
@@ -21001,19 +21038,6 @@ hb:B192 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
-
-hb:B215 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left talus"@en ;
-    hb:anatomicalDescription "The left talus sits between the left lower leg and heel bone."@en ;
-    hb:functionalDescription "The left talus transfers weight from the leg to the foot."@en ;
-    hb:hasMesh hb:B215_mesh ;
-    hb:hasPose hb:B215_pose ;
-    hb:latinName "Talus"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftAnkle,
-        hb:R_LeftHindfoot ;
-    hb:region "Foot"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
 
 hb:B223 a hb:AppendicularBone,
         hb:Bone ;
@@ -21051,6 +21075,19 @@ hb:B183 a hb:AppendicularBone,
     hb:region "Leg"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
+hb:B184 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right talus"@en ;
+    hb:anatomicalDescription "The right talus sits between the right lower leg and heel bone."@en ;
+    hb:functionalDescription "The right talus transfers weight from the leg to the foot."@en ;
+    hb:hasMesh hb:B184_mesh ;
+    hb:hasPose hb:B184_pose ;
+    hb:latinName "Talus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightAnkle,
+        hb:R_RightHindfoot ;
+    hb:region "Foot"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
 hb:B214 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left fibula"@en ;
@@ -21063,6 +21100,19 @@ hb:B214 a hb:AppendicularBone,
         hb:R_LeftKnee,
         hb:R_LeftLeg ;
     hb:region "Leg"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
+
+hb:B215 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left talus"@en ;
+    hb:anatomicalDescription "The left talus sits between the left lower leg and heel bone."@en ;
+    hb:functionalDescription "The left talus transfers weight from the leg to the foot."@en ;
+    hb:hasMesh hb:B215_mesh ;
+    hb:hasPose hb:B215_pose ;
+    hb:latinName "Talus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftAnkle,
+        hb:R_LeftHindfoot ;
+    hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:LandmarkTarget a owl:Class ;
@@ -21080,19 +21130,6 @@ hb:B003 a hb:AxialBone,
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
-hb:B119 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right scaphoid"@en ;
-    hb:anatomicalDescription "The right scaphoid lies on the thumb side of the right wrist."@en ;
-    hb:functionalDescription "The right scaphoid helps transfer loads from the hand to the forearm."@en ;
-    hb:hasMesh hb:B119_mesh ;
-    hb:hasPose hb:B119_pose ;
-    hb:latinName "Os scaphoideum"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightHand,
-        hb:R_RightWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B128 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second metacarpal bone"@en ;
@@ -21104,19 +21141,6 @@ hb:B128 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
-
-hb:B151 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left scaphoid"@en ;
-    hb:anatomicalDescription "The left scaphoid lies on the thumb side of the left wrist."@en ;
-    hb:functionalDescription "The left scaphoid helps transfer loads from the hand to the forearm."@en ;
-    hb:hasMesh hb:B151_mesh ;
-    hb:hasPose hb:B151_pose ;
-    hb:latinName "Os scaphoideum"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftHand,
-        hb:R_LeftWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
 
 hb:B160 a hb:AppendicularBone,
         hb:Bone ;
@@ -21142,6 +21166,19 @@ hb:B115 a hb:AppendicularBone,
     hb:region "Shoulder"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
+hb:B119 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right scaphoid"@en ;
+    hb:anatomicalDescription "The right scaphoid lies on the thumb side of the right wrist."@en ;
+    hb:functionalDescription "The right scaphoid helps transfer loads from the hand to the forearm."@en ;
+    hb:hasMesh hb:B119_mesh ;
+    hb:hasPose hb:B119_pose ;
+    hb:latinName "Os scaphoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
 hb:B125 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right capitate"@en ;
@@ -21165,6 +21202,19 @@ hb:B147 a hb:AppendicularBone,
     hb:latinName "Scapula"^^xsd:string ;
     hb:memberOfRegion hb:R_LeftShoulder ;
     hb:region "Shoulder"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
+
+hb:B151 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left scaphoid"@en ;
+    hb:anatomicalDescription "The left scaphoid lies on the thumb side of the left wrist."@en ;
+    hb:functionalDescription "The left scaphoid helps transfer loads from the hand to the forearm."@en ;
+    hb:hasMesh hb:B151_mesh ;
+    hb:hasPose hb:B151_pose ;
+    hb:latinName "Os scaphoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
+    hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B157 a hb:AppendicularBone,
@@ -21365,6 +21415,13 @@ hb:M_Spine a hb:MotionConstraint ;
     hb:motionFamily "Vertebral segment"^^xsd:string ;
     hb:principalMotion "Limited segmental motion"^^xsd:string .
 
+hb:M_Plane a hb:MotionConstraint ;
+    rdfs:label "Plane glide"@en ;
+    rdfs:seeAlso <https://openstax.org/books/anatomy-and-physiology/pages/9-4-synovial-joints> ;
+    hb:motionEvidence hb:Reviewed ;
+    hb:motionFamily "Gliding"^^xsd:string ;
+    hb:principalMotion "Limited glide"^^xsd:string .
+
 hb:B117 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right radius"@en ;
@@ -21392,13 +21449,6 @@ hb:B149 a hb:AppendicularBone,
         hb:R_LeftWrist ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
-
-hb:M_Plane a hb:MotionConstraint ;
-    rdfs:label "Plane glide"@en ;
-    rdfs:seeAlso <https://openstax.org/books/anatomy-and-physiology/pages/9-4-synovial-joints> ;
-    hb:motionEvidence hb:Reviewed ;
-    hb:motionFamily "Gliding"^^xsd:string ;
-    hb:principalMotion "Limited glide"^^xsd:string .
 
 hb:R_Thorax a hb:AnatomicalRegion,
         hb:Thorax ;

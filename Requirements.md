@@ -58,3 +58,7 @@ python -B -m human_body.queries 230
 ```
 
 Open **Joints** in the viewer. Select a numbered contact, expand its point coordinates, then choose **All joints**. The whole skeleton shows 304 placed contacts. The other five remain available through the inspector. No extra server or network request is required for the joint data.
+
+## Derived surface
+
+The cover in source.csv was prepared with NumPy, SciPy and VTK 9.1. The stored envelope and weights are sufficient to rebuild the viewer. The Python package checks the encoding and closed topology without these additional dependencies.

@@ -5,9 +5,10 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "4.0"
+VERSION = "5.0"
 
 CLASSES = {
+    "SkinEnvelope":     "A schematic outer cover for one configuration of the reference body.",
     "MusclePath":       "A muscle or selected head represented along one line of action.",
     "TendonSegment":    "The schematic terminal part of a muscle path, possibly shared anatomically.",
     "TissuePath":       "An ordered, bone-relative representation of one tissue or bundle.",
@@ -55,6 +56,9 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "coversRegion":    ("SkinEnvelope", "AnatomicalRegion"),
+    "skinDriver":      ("SkinEnvelope", "Bone"),
+    "coverEvidence":   ("SkinEnvelope", "EvidenceStatus"),
     "terminalTendon":  ("MusclePath", "TendonSegment"),
     "tendonEndpoint":  ("TendonSegment", "Attachment"),
     "spansGroup":      ("TissuePath", "JointComplex"),
@@ -85,6 +89,9 @@ OBJECTS = {
 }
 
 DATA = {
+    "shellVertices":   ("SkinEnvelope", XSD.positiveInteger),
+    "shellTriangles":  ("SkinEnvelope", XSD.positiveInteger),
+    "shellSource":     ("SkinEnvelope", XSD.string),
     "terminalFraction": ("TendonSegment", XSD.decimal),
     "actionText":      ("TissuePath", XSD.string),
     "displayRadiusMm": ("TissuePath", XSD.double),

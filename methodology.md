@@ -569,3 +569,35 @@ The endpoint tests from v3.0 apply. Radius, routing points and terminal fraction
 ### 7. Individuals
 
 A pair of 23-path sets gives 46 paths and 46 terminal segments. At the left elbow select the short head of biceps brachii. Inspect its scapular and radial endpoints. At the shoulder the same path retains its ID. At the ankle compare gastrocnemius and soleus. Their lines both reach the calcaneus. The drawing omits the detailed architecture of the shared Achilles tendon.
+
+## v5.0 · Phase 4 · A deformable cover
+
+### 1. Scope and questions
+
+CQ237 identifies the surface that covers this reference body. CQ238 asks which bone frames guide it. The model describes an outer boundary, with no claims about skin thickness, histology, friction or material properties.
+
+### 2. Local reuse
+
+Reuse v4.0 bone poses, local geometry, the whole body region and Illustrative status. The surface derives entirely from our existing skeleton and authored cross sections.
+
+### 3. Terms
+
+An envelope is a triangle surface in reference millimetres. A driver is a coordinate frame. A vertex blends up to two transformations. The trunk can stay in the original frame.
+
+### 4. Classes
+
+SkinEnvelope describes a representation with weights. Bone-local Mesh retains its own encoding.
+
+### 5. Properties and construction
+
+The Cover row records shellSource, counts and coversRegion. I lofted elliptical cross sections for the trunk and head, paired arms, legs and feet. I combined the volumes with the bone vertices on a 3 mm grid, dilated by two voxels, closed by three and filled enclosed cavities. A Gaussian filter with sigma 1.6 voxels softened the boundary. I extracted the 0.35 surface with VTK Flying Edges, kept the largest connected region, reduced it to 49,000 faces and applied 18 windowed sinc iterations with pass band 0.12. The stored surface is the reference input for subsequent builds.
+
+The first 6 bytes per vertex store signed little-endian XYZ at 0.05 mm per unit, followed by a separate block of three bytes per vertex for two frame numbers and the first weight in units of 1/255. The second weight is the complement. Frame zero means the unchanged world frame. Other numbers map to B-prefixed bone IDs. The last block holds unsigned little-endian 16-bit triangle indices. Surface position and relative proximity to the limb and trunk profiles guide the blend. The bone drivers act as frame references, without implying direct attachment of skin to bone.
+
+### 6. Facets and checks
+
+The builder checks face indices, edge pairing, used vertices and driver poses. An independent point-in-surface test during preparation classified all 122,962 sampled bone vertices inside the stored rest cover. This test says nothing about containment during movement. Nearby digits can merge, small facial details are absent and extreme poses can cause intersections.
+
+### 7. Individuals
+
+Cover contains 24,502 vertices and uses twelve moving frames. Choose **Skin** in Movement to inspect the whole envelope. Vary opacity to see how the bone surfaces sit within it.

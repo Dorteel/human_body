@@ -472,6 +472,31 @@ QUESTIONS = (
         """,
     ),
 
+    Question(
+        number      = 237,
+        title       = "What covers the reference body?",
+        result_type = "skin envelope",
+        sparql      = """
+            SELECT ?surface ?source ?vertices ?triangles ?evidence WHERE {
+              ?surface hb:coversRegion hb:R_HumanBody ; hb:shellSource ?source ;
+                       hb:shellVertices ?vertices ; hb:shellTriangles ?triangles ;
+                       hb:coverEvidence ?evidence .
+            }
+        """,
+    ),
+
+    Question(
+        number      = 238,
+        title       = "Which bone frames guide the skin?",
+        result_type = "skin frames",
+        sparql      = """
+            SELECT ?bone ?name WHERE {
+              hb:Cover hb:skinDriver ?bone .
+              ?bone rdfs:label ?name .
+            } ORDER BY ?name
+        """,
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]
