@@ -25,7 +25,7 @@ python -B -m human_body.queries 3 B149
 - RDFLib 7.6.0 creates the schema in ontology.py, builds and parses Turtle in populate.py, and runs SPARQL in queries.py. It installs pyparsing for parsing queries.
 - Python-Markdown 3.11.5 converts trusted methodology text into HTML in populate.py.
 - The Python standard library handles CSV, Base64, binary layout, numerical checks, paths, command arguments, regular expressions and JSON. The package uses Python namespace packages, so it needs no initializer. The -B option prevents bytecode files.
-- Keep the existing HTML. Its scripts and styles form the template. The build overwrites the embedded snapshot and the Turtle file. Run it after editing trusted inputs. Queries without arguments runs all 23. Use the displayed number, for example `python -B -m human_body.queries 213`. Questions 3, 4, 5, 8, 219 and 220 accept a bone ID. Questions 212–214 accept a region ID, for example `python -B -m human_body.queries 213 R_RightThumb`. Questions 222–228 accept joint group IDs. CQ228 requires a published benchmark. CQ229 accepts a bone ID. The CLI checks that the identifier has the required type and data.
+- Keep the existing HTML. Its scripts and styles form the template. The build overwrites the embedded snapshot and the Turtle file. Run it after editing trusted inputs. Queries without arguments runs all 39. Use the displayed number, for example `python -B -m human_body.queries 213`. Questions 3, 4, 5, 8, 219 and 220 accept a bone ID. Questions 212–214 accept a region ID, for example `python -B -m human_body.queries 213 R_RightThumb`. Questions 222–228 accept joint group IDs. CQ228 requires a published benchmark. CQ229 accepts a bone ID. CQ231 and CQ234 use joint groups with modelled paths. CQ232 and CQ244 use tissue paths. CQ233 uses a bone frame. CQ235 uses a muscle path, CQ240 a movement guide and CQ245–246 a built-in cycle. The CLI checks that the identifier has the required type and data.
 - Git tracks the document revisions. It is independent of the model build.
 
 ## Source preparation and testing
@@ -62,3 +62,9 @@ Open **Joints** in the viewer. Select a numbered contact, expand its point coord
 ## Derived surface
 
 The cover in source.csv was prepared with NumPy, SciPy and VTK 9.1. The stored envelope and weights are sufficient to rebuild the viewer. The Python package checks the encoding and closed topology without these additional dependencies.
+
+## Movement library verification
+
+Run the builder before querying. CQ243 lists 24 movements. Try `python -B -m human_body.queries 246 Move_LeftElbow_2` and compare the results with the viewer export at sample numbers 0, 25, 50, 75 and 100. Python uses finite differences and rounded coordinates. Expect small numerical differences. The viewer and graph should agree on missing forces. Load estimates depend on the illustrative parameters in source.csv.
+
+The atlas uses WebGL for both 3D views. Browser storage for local files varies. Use JSON-LD export for portable copies. No server, network connection or application install is required to play a movement.

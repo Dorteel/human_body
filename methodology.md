@@ -665,3 +665,35 @@ All mass, area, stiffness, threshold and offset values are made-up inputs to a m
 ### 7. Individuals
 
 D_LeftElbow and D_RightElbow each use a 1.4 kg point mass and a separate 0–5 kg payload. In **Movement**, scrub to an angle, change the payload and compare tension, nominal stress and the remaining torque. A dash in a force field means unavailable. The path length is still displayed when the passive model is outside its range.
+
+## v8.0 · Phase 7 · A movement library with results
+
+### 1. Scope and questions
+
+CQ243 lists the library. CQ244 finds the movements that include a named tissue path. CQ245 retrieves a torque history. CQ246 follows individual tissues through a cycle, including unsupported samples.
+
+### 2. Local reuse
+
+Reuse v7.0 HingeGuide, LoadModel, LoadSample, PathEstimate and TissuePath. Samples keep the guide, load policy and version that give the numbers meaning. We retain our own namespace and identifiers throughout.
+
+### 3. Terms
+
+A cycle stores the angle at its peak, added mass, duration and time law. A sample is one instant in a cycle. A path estimate records the length, signed lever, status and any supported forces for that instant.
+
+### 4. Classes
+
+Movement is a reproducible specification. LoadSample and PathEstimate are dependent results. The same biceps path can participate in different movements without duplicating that anatomical record.
+
+### 5. Properties and playback
+
+Movement followsGuide, includesPath and hasSample link the specification, paths and results. The cosine cycle starts at zero, reaches the peak halfway through and returns to zero. The library stores five instants per reference movement. The turn and both endpoints have angular acceleration. A static hold at the same angle has zero acceleration, so the two experiments can differ.
+
+The browser computes a 61-point chart and exports 101 evenly spaced samples in JSON-LD, using the same vocabulary and the versioned model. The JSON-LD carries results and references back to the local ontology. A gap signals that the chosen model cannot support an estimate. Model IDs, masses, areas and angles have the units documented in the previous iteration.
+
+### 6. Facets and checks
+
+The library includes two loads for every guide. Require exactly one estimate per participating path per stored instant. The Python build uses a central difference of 0.00001 radians on either side of the current angle. The viewer evaluates the derivative directly. Both check the same one-axis illustration. Input ranges are 1° to the guide's excursion, 2–8 s in half-second steps and 0–5 kg in tenths. Changing the side or joint starts a new demonstration.
+
+### 7. Individuals
+
+Move_LeftElbow_0 and Move_LeftElbow_2 differ by 2 kg. Select each in Movement to compare them. The 24 built-in cycles are populated in the graph on every build. Save retains custom settings in this browser when available. Export writes an independent file with sample values. Import checks the model version and local input bounds and recomputes from the settings. It ignores supplied sample values. Imported and saved cycles stay local to the viewer and leave the reference graph unchanged.

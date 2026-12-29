@@ -5,9 +5,10 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "7.0"
+VERSION = "8.0"
 
 CLASSES = {
+    "Movement":         "A replayable single-guide cycle under stated model conditions.",
     "LoadModel":        "Illustrative masses and offsets for one driven chain.",
     "ForcePolicy":      "The scalar assumptions for a hypothetical mechanics demonstration.",
     "LoadSample":       "One computed torque balance under a specified acceleration and load.",
@@ -61,6 +62,9 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "followsGuide":    ("Movement", "HingeGuide"),
+    "hasSample":       ("Movement", "LoadSample"),
+    "includesPath":    ("Movement", "TissuePath"),
     "loadGuide":       ("LoadModel", "HingeGuide"),
     "usesPolicy":      ("LoadModel", "ForcePolicy"),
     "loadEvidence":    ("LoadModel", "EvidenceStatus"),
@@ -104,6 +108,12 @@ OBJECTS = {
 }
 
 DATA = {
+    "modelVersion":   ("Movement", XSD.string),
+    "durationSec":    ("Movement", XSD.double),
+    "addedKg":        ("Movement", XSD.double),
+    "peakDeg":        ("Movement", XSD.double),
+    "timeLaw":        ("Movement", XSD.string),
+    "timeSec":        ("LoadSample", XSD.double),
     **{key: ("ForcePolicy", XSD.double) for key in (
         "gravity", "stiffness", "slackRatio", "strainCutoff", "muscleArea", "ligamentArea",
         "tendonArea", "forceCeiling", "minimumLever",

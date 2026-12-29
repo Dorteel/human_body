@@ -12,7 +12,7 @@ import markdown
 from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import RDF, RDFS
 
-from .ontology import CLASSES, DATA, REGION_PARENTS, H, blueprint
+from .ontology import CLASSES, DATA, REGION_PARENTS, VERSION, H, blueprint
 from .queries import export_catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,7 +119,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "policy", "loadcase", "hinge", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
+        require(row["kind"] in ("bone", "movement", "policy", "loadcase", "hinge", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -437,6 +437,165 @@ def add_load_models(graph, rows):
     require(not guides, "Missing load model")
 
 
+def rotated_offset(vector, axis, radians):
+    """Rotate about the signed reference X axis used by this release's guides."""
+    require(axis in (-1, 1), "Expected a signed X axis")
+    x, y, z = vector
+    sine, cosine = math.sin(axis * radians), math.cos(radians)
+    return x, y * cosine - z * sine, y * sine + z * cosine
+
+
+def path_at_angle(points, axis, radians):
+    positions = [rotated_offset(offset, axis, scale * radians) for offset, scale in points]
+    return sum(math.dist(a, b) for a, b in pairwise(positions))
+
+
+def share_demand(estimates, remaining, policy):
+    """Minimize squared effort with an equal force ceiling and nonnegative tensions."""
+    ceiling = float(policy["forceCeiling"])
+    usable = [e for e in estimates if e["muscle"] and e["leverMm"] * remaining > 0
+              and abs(e["leverMm"]) >= float(policy["minimumLever"])]
+    while usable:
+        factor = 1000 * remaining / sum(e["leverMm"] ** 2 for e in usable)
+        saturated = [e for e in usable if factor * e["leverMm"] > ceiling]
+        if not saturated:
+            for estimate in usable:
+                estimate["tensionN"] = factor * estimate["leverMm"]
+            return 0.0
+        for estimate in saturated:
+            estimate["tensionN"] = ceiling
+            remaining -= ceiling * estimate["leverMm"] / 1000
+            usable.remove(estimate)
+    return remaining
+
+
+def solve_sample(paths, guide, load, policy, payload, angle, alpha):
+    """Independent sample calculation. Use central differences to check the viewer's derivatives."""
+    axis, y_axis, z_axis = numbers(guide["axisXYZ"], 3)
+    require(y_axis == z_axis == 0, "Library supports X-axis guides")
+    inertia = gravity = 0.0
+    for mass, field in ((float(load["massKg"]), "centerOffset"), (payload, "payloadOffset")):
+        _, y, z = rotated_offset(numbers(load[field], 3), axis, angle)
+        inertia += mass * (y*y + z*z) / 1e6
+        gravity += mass * axis * z * float(policy["gravity"]) / 1000
+
+    required = inertia * alpha - gravity
+    remaining = required
+    estimates = []
+    step = 1e-5
+    for key, muscle, points in paths:
+        length = path_at_angle(points, axis, angle)
+        lever = (path_at_angle(points, axis, angle-step) - path_at_angle(points, axis, angle+step)) / (2*step)
+        result = {"key": key, "muscle": muscle, "leverMm": lever, "sampleLengthMm": length,
+                      "estimateStatus": "Illustrative", "tensionN": 0.0}
+        estimates.append(result)
+        if not muscle:
+            slack = path_at_angle(points, axis, 0) * float(policy["slackRatio"])
+            extension = max(0, length-slack)
+            if extension / slack > float(policy["strainCutoff"]):
+                result["estimateStatus"] = "Outside spring range"
+                del result["tensionN"]
+            else:
+                result["tensionN"] = extension * float(policy["stiffness"])
+                remaining -= result["tensionN"] * lever / 1000
+
+    residual = share_demand(estimates, remaining, policy)
+    total = residual
+    for result in estimates:
+        if "tensionN" not in result:
+            continue
+        force = result["tensionN"]
+        total += force * result["leverMm"] / 1000
+        area = policy["muscleArea" if result["muscle"] else "ligamentArea"]
+        result["stressMPa"] = force / float(area)
+        if result["muscle"]:
+            result["effortFraction"] = force / float(policy["forceCeiling"])
+            result["tendonStressMPa"] = force / float(policy["tendonArea"])
+            require(0 <= result["effortFraction"] <= 1, result["key"])
+    require(abs(total-required) < 1e-7, "Unbalanced sample")
+    return required, residual, estimates
+
+
+def library_paths(graph, indexed, guide):
+    """Derive paths from the populated graph so each sample retains its anatomical identities."""
+    pivot = numbers(guide["positionXYZ"], 3)
+    moving = set(guide["movingBones"].split("|"))
+    paths = []
+    for path in sorted(graph.subjects(H.spansGroup, H[guide["complexID"]])):
+        def point_order(point):
+            return int(graph.value(point, H.pathOrder))
+        points = []
+        for point in sorted(graph.objects(path, H.hasPathPoint), key=point_order):
+            bone = str(graph.value(point, H.pathFrame)).split("#")[-1]
+            local = [float(graph.value(point, H[f"pathLocal{axis}Mm"])) for axis in "XYZ"]
+            world = reference_point(indexed[bone], local)
+            offset = tuple(v-p for v, p in zip(world, pivot, strict=True))
+            scale = 1 if bone in moving else 0.5 if bone == guide["follower"] else 0
+            points.append((offset, scale))
+        paths.append((str(path).split("#")[-1], (path, RDF.type, H.MusclePath) in graph, points))
+    return paths
+
+
+def add_movements(graph, rows):
+    indexed = {r["id"]: r for r in rows}
+    policy = indexed["DemoPolicy"]
+    models = {r["motionID"]: r for r in rows if r["kind"] == "loadcase"}
+    conditions = set()
+    for row in rows:
+        if row["kind"] != "movement":
+            continue
+        key = row["id"]
+        movement = H[key]
+        guide = indexed[row["motionID"]]
+        load = models[guide["id"]]
+        require(guide["complexID"] == row["complexID"] and guide["side"] == row["side"], key)
+        require(row["mode"] == "Cosine round trip" and row["review"] == "Illustrative", key)
+        duration = float(row["durationSec"])
+        mass = float(row["addedKg"])
+        peak = float(row["degrees"])
+        require(2 <= duration <= 8 and 0 <= mass <= 5 and 0 < peak <= float(guide["degrees"]), key)
+        conditions.add((guide["id"], mass))
+        graph.add((movement, RDF.type, H.Movement))
+        graph.add((movement, H.followsGuide, H[guide["id"]]))
+        add_literal(graph, movement, "durationSec", duration)
+        add_literal(graph, movement, "addedKg", mass)
+        add_literal(graph, movement, "peakDeg", peak)
+        add_literal(graph, movement, "timeLaw", row["mode"])
+        add_literal(graph, movement, "modelVersion", VERSION)
+        paths = library_paths(graph, indexed, guide)
+        require(paths, key)
+        for path_id, _, _ in paths:
+            graph.add((movement, H.includesPath, H[path_id]))
+
+        for i in range(5):
+            phase = math.cos(2 * math.pi * i / 4)
+            angle = math.radians(peak) * (1 - phase) / 2
+            alpha = math.radians(peak) * (2 * math.pi / duration) ** 2 * phase / 2
+            demand, residual, results = solve_sample(paths, guide, load, policy, mass, angle, alpha)
+            sample = H[f"{key}_S{i}"]
+            graph.add((movement, H.hasSample, sample))
+            graph.add((sample, RDF.type, H.LoadSample))
+            graph.add((sample, H.underModel, H[load["id"]]))
+            values = {"timeSec": i*duration/4, "angleDeg": math.degrees(angle), "externalKg": mass,
+                          "accelerationRadS2": alpha, "requiredNm": demand, "unresolvedNm": residual}
+            for name, value in values.items():
+                require(math.isfinite(value), name)
+                add_literal(graph, sample, name, round(value, 6))
+            for result in results:
+                path_id = result.pop("key")
+                result.pop("muscle")
+                estimate = H[f"{key}_S{i}_{path_id}"]
+                graph.add((sample, H.hasEstimate, estimate))
+                graph.add((estimate, RDF.type, H.PathEstimate))
+                graph.add((estimate, H.forPath, H[path_id]))
+                for name, value in result.items():
+                    if name != "estimateStatus":
+                        require(math.isfinite(value), name)
+                        value = round(value, 6)
+                    add_literal(graph, estimate, name, value)
+    require(conditions == {(guide, kg) for guide in models for kg in (0, 2)}, "Missing comparison")
+
+
 def populate(rows):
     require(len({row["id"] for row in rows}) == len(rows), "Duplicate key")
     graph = blueprint()
@@ -450,6 +609,7 @@ def populate(rows):
     add_load_models(graph, rows)
     add_cover(graph, rows, bones)
     add_tissues(graph, rows, surfaces)
+    add_movements(graph, rows)
 
     require(
         len(bones) == 206 and len(set(graph.subjects(RDF.type, H.AxialBone))) == 80,
@@ -520,6 +680,16 @@ def build():
 
     catalogue = export_catalogue(parsed)
     verify_joint_layer(parsed, catalogue)
+    require(len(set(parsed.subjects(RDF.type, H.Movement))) == 24, "Movement library")
+    require(len(set(parsed.subjects(RDF.type, H.LoadSample))) == 120, "Sample count")
+    for movement in parsed.subjects(RDF.type, H.Movement):
+        paths = set(parsed.objects(movement, H.includesPath))
+        samples = set(parsed.objects(movement, H.hasSample))
+        require(len(samples) == 5, movement)
+        for sample in samples:
+            estimates = set(parsed.objects(sample, H.hasEstimate))
+            require({parsed.value(e, H.forPath) for e in estimates} == paths, sample)
+            require(len(estimates) == len(paths), sample)
     require(len(set(parsed.subjects(RDF.type, H.MusclePath))) == 46, "Muscle inventory")
     for muscle in parsed.subjects(RDF.type, H.MusclePath):
         tendon = parsed.value(muscle, H.terminalTendon, any=False)
@@ -545,6 +715,7 @@ def build():
     files = {name: (ROOT / name).read_text(encoding="utf8") for name in VIEWER_FILES}
 
     data = dict(
+        modelVersion = VERSION,
         files    = files,
         classes  = classes,
         records  = rows,

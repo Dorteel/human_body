@@ -1,12 +1,14 @@
 # Human Body
 
-- `source.csv` holds the reference bones, meshes, poses, joint groups, connections, motion profiles and benchmarks.
+Open [the movement library](visualization.html#movement) locally or start with [the left elbow carrying 2 kg](visualization.html#Move_LeftElbow_2). Select the short head of the biceps and press **Play**. The estimates use illustrative inputs and limited anatomy.
+
+- `source.csv` holds the reference bones, meshes, poses, joint groups, connections, motion profiles benchmarks, tissue paths, the skin envelope, load models and movement recipes.
 - `human_body.ttl` contains the OWL ontology and RDF instances.
 - `human_body/` is the Python package.
     - `ontology.py` defines the vocabulary and its axioms.
     - `populate.py` builds and checks the graph and refreshes the browser snapshot.
     - `queries.py` defines the question templates, parameters, SPARQL and autocomplete catalogue.
-- `visualization.html` displays the data, ontology, spatial graph, joint layer and methodology.
+- `visualization.html` displays the data, ontology, spatial graph, joints, movement experiments and methodology.
 - `methodology.md` records ontology engineering decisions and limitations.
 - `Requirements.md` lists dependencies, their uses and build instructions.
 - `daily report/` contains dated project journal entries.
@@ -22,3 +24,14 @@ Turn on **Skin** for a schematic whole-body envelope. Slide its opacity from tra
 Use **Side** in Movement, then **Play**, **Pause** or the angle slider. **Reset** returns to the supplied reference pose. CQ239–240 describe twelve illustrative single-axis guides. The reported change is the difference from each reference path length.
 
 For a load comparison, scrub the elbow to 60° and vary **Added mass**. Scrubbing holds the pose. Playback includes angular acceleration. Inspect the remaining torque and any excluded terms. CQ241–242 and the methodology record the hypothetical inputs. The forces and stresses are teaching estimates with no clinical interpretation.
+
+## Replay and export
+
+Select **Movement → Movement library → Left elbow flexion with 2 kg added** and press **Play**. Select the biceps path for its cycle graph. Switch to 0 kg and compare. For a custom experiment change the peak angle or duration and adjust the mass.
+
+- **Save** keeps the recipe in this browser if local storage is available.
+- **Export** downloads the entire cycle with 101 samples as JSON-LD. Use the same model version to resolve the referenced anatomy and assumptions.
+- **Import** recomputes a saved recipe from its settings. Keep the downloaded file when moving to another browser or computer.
+- CQ243–246 query the 24 built-in cycles and their five stored instants each. Custom settings do not rewrite the reference graph.
+
+The envelope, hinge guides, force model and limited set of muscle and ligament paths are illustrative. Unmodelled anatomy and unknown parameters remain open work.

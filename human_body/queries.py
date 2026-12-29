@@ -547,6 +547,59 @@ QUESTIONS = (
         """,
     ),
 
+    Question(
+        number      = 243,
+        title       = "Which movements are in the library?",
+        result_type = "movements",
+        sparql      = """
+            SELECT ?movement ?name ?peakDeg ?durationSec ?model WHERE {
+              ?movement a hb:Movement ; rdfs:label ?name ; hb:peakDeg ?peakDeg ;
+                        hb:durationSec ?durationSec ; hb:modelVersion ?model .
+            } ORDER BY ?name
+        """,
+    ),
+
+    Question(
+        number      = 244,
+        title       = "Which movements include the {path}?",
+        result_type = "movement paths",
+        sparql      = """
+            SELECT ?movement ?name WHERE {
+              ?movement hb:includesPath hb:{path} ; rdfs:label ?name .
+            } ORDER BY ?name
+        """,
+        parameter   = Parameter("path", "TissuePath", "U_LeftBiceps"),
+    ),
+
+    Question(
+        number      = 245,
+        title       = "What torque is required during {cycle}?",
+        result_type = "movement samples",
+        sparql      = """
+            SELECT ?seconds ?degrees ?demandNm ?remainingNm WHERE {
+              hb:{cycle} hb:hasSample ?s .
+              ?s hb:timeSec ?seconds ; hb:angleDeg ?degrees ;
+                 hb:requiredNm ?demandNm ; hb:unresolvedNm ?remainingNm .
+            } ORDER BY ?seconds
+        """,
+        parameter   = Parameter("cycle", "Movement", "Move_LeftElbow_2"),
+    ),
+
+    Question(
+        number      = 246,
+        title       = "What happens to the tissues during {cycle}?",
+        result_type = "path samples",
+        sparql      = """
+            SELECT ?seconds ?path ?lengthMm ?tensionN ?stressMPa ?status WHERE {
+              hb:{cycle} hb:hasSample ?sample .
+              ?sample hb:timeSec ?seconds ; hb:hasEstimate ?e .
+              ?e hb:forPath ?path ; hb:sampleLengthMm ?lengthMm ; hb:estimateStatus ?status .
+              OPTIONAL { ?e hb:tensionN ?tensionN ; hb:stressMPa ?stressMPa }
+            } ORDER BY ?seconds ?path
+        """,
+        parameter   = Parameter("cycle", "Movement", "Move_LeftElbow_2"),
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]
@@ -567,7 +620,7 @@ SELECT ?joint ?bone ?name WHERE {
 
 
 def local(term):
-    return str(term).removeprefix(BASE)
+    return "—" if term is None else str(term).removeprefix(BASE)
 
 
 def eligible(graph, param, node):
