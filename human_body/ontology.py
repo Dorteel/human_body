@@ -5,9 +5,14 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "2.0"
+VERSION = "3.0"
 
 CLASSES = {
+    "TissuePath":       "An ordered, bone-relative representation of one tissue or bundle.",
+    "Ligament":         "A ligament or a specified bundle represented by a centreline.",
+    "PathPoint":        "An ordered control point in its host bone's local frame.",
+    "Attachment":       "A proposed surface point for a named attachment area.",
+    "RoutingPoint":     "A free path guide attached to a moving coordinate frame.",
     "Skeleton":         "One reference skeleton.",
     "Bone":             "An individual skeletal element.",
     "AxialBone":        "A bone of the head, neck or trunk in the axial inventory.",
@@ -48,6 +53,10 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "spansGroup":      ("TissuePath", "JointComplex"),
+    "hasPathPoint":    ("TissuePath", "PathPoint"),
+    "pathFrame":       ("PathPoint",  "Bone"),
+    "pathEvidence":    ("TissuePath", "EvidenceStatus"),
     "hasComplex":         ("Skeleton",          "JointComplex"),
     "hasComponent":       ("JointComplex",      "Joint"),
     "participatingBone":  ("JointComplex",      "Bone"),
@@ -72,6 +81,11 @@ OBJECTS = {
 }
 
 DATA = {
+    "actionText":      ("TissuePath", XSD.string),
+    "displayRadiusMm": ("TissuePath", XSD.double),
+    "pathLengthMm":    ("TissuePath", XSD.double),
+    "pathOrder":       ("PathPoint",  XSD.positiveInteger),
+    **{"pathLocal" + axis + "Mm": ("PathPoint", XSD.double) for axis in "XYZ"},
     "motionFamily":    ("MotionConstraint", XSD.string),
     "principalMotion": ("MotionConstraint", XSD.string),
     "movement":        ("MotionBenchmark",  XSD.string),
@@ -127,6 +141,11 @@ def blueprint():
             "landmarkPosition", "motionEvidence",
         )):
             graph.add((H[name], RDF.type, OWL.FunctionalProperty))
+    graph.add((H.Ligament, RDFS.subClassOf, H.TissuePath))
+    graph.add((H.Attachment, RDFS.subClassOf, H.PathPoint))
+    graph.add((H.RoutingPoint, RDFS.subClassOf, H.PathPoint))
+    graph.add((H.Attachment, OWL.disjointWith, H.RoutingPoint))
+    graph.add((H.pathFrame, RDF.type, OWL.FunctionalProperty))
     return graph
 
 

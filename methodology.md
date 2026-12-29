@@ -509,3 +509,33 @@ In **Joints**, choose **Left elbow**. The distal humerus meets the ulna at the t
 The source table cites each general motion profile. Start with [types of movement](https://openstax.org/books/anatomy-and-physiology/pages/9-5-types-of-body-movements) and [selected synovial joints](https://openstax.org/books/anatomy-and-physiology/pages/9-6-anatomy-of-selected-synovial-joints). Membership in a browsing group is a project decision. It does not assert that all group members share one joint capsule.
 
 The build checks 113 groups, 309 components, 304 estimated pairs, five missing placements and the nine example answers. It checks the coordinate transform using a known quarter turn and a translation. The viewer offers **All joints** for whole-body navigation. Use the group list to separate overlapping markers or find unplaced connections.
+
+## v3.0 · Phase 2 · Ligament paths
+
+### 1. Scope and questions
+
+Begin with both shoulders, elbows, wrists, hips, knees and ankles. Which ligaments are modelled at a joint group (CQ231)? Where do they attach (CQ232)? Which paths use a given bone as a frame (CQ233)? This is a bilateral teaching set. Many ligaments and bundles remain unrepresented.
+
+### 2. Local reuse
+
+Reuse v2.0 Bone, JointComplex, EvidenceStatus, frames and poses. Anatomical articles support the descriptions in each source row. No external ontology is imported.
+
+### 3. Terms
+
+An attachment area has a name. We assign a representative point to each end. A routing point can lie away from a surface. A path is the ordered sequence of these points.
+
+### 4. Classes
+
+Ligament specializes TissuePath. Attachment and RoutingPoint are disjoint kinds of PathPoint. Illustrative is an evidence status. Existing joint estimates retain their own identities.
+
+### 5. Properties
+
+Each path spans a joint group and has a role, a display radius and an ordered set of points. Each point has a bone frame and local XYZ millimetres. Rows use boneA and boneB for the endpoints. Optional via entries give a bone ID and local XYZ, separated by vertical bars between entries. Every anatomical reference is attached with rdfs:seeAlso.
+
+### 6. Facets and checks
+
+I chose approximate areas by inspecting reference coordinates and projected candidate endpoints onto sampled vertices of the named bones. I reflected candidate areas for the other side and sampled that side separately. Guides bend the path around a region. They do not solve contact. Check both endpoints against their mesh, enforce side consistency and a continuous point order, then sum the segment lengths in the reference frame. Radius is a display choice. Rest length, mechanical cross section, stiffness and measured attachment coordinates remain unknown.
+
+### 7. Individuals
+
+The 28 paths represent 14 bilateral examples. Select **Movement → Elbow** and compare the two collateral bundles. Toggle translucent bones and inspect each endpoint. The [elbow review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/) and [instability review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5821063/) inform the descriptions. For other regions follow the links in the inspector. At the knee, the fibular collateral path reaches the fibula even though the tibiofemoral component has only two bones.

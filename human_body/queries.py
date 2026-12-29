@@ -392,6 +392,47 @@ QUESTIONS = (
         """,
     ),
 
+    Question(
+        number      = 231,
+        title       = "Which ligaments are modelled at the {complex}?",
+        result_type = "ligaments",
+        sparql      = """
+            SELECT ?path ?name ?role ?evidence WHERE {
+              ?path a hb:Ligament ; hb:spansGroup hb:{complex} ; rdfs:label ?name ;
+                    hb:actionText ?role ; hb:pathEvidence ?evidence .
+            } ORDER BY ?name
+        """,
+        parameter   = Parameter("complex", "JointComplex", "C_LeftElbow", incoming="spansGroup"),
+        focus       = "complex",
+    ),
+
+    Question(
+        number      = 232,
+        title       = "Where does the {path} attach?",
+        result_type = "attachment sites",
+        sparql      = """
+            SELECT ?bone ?landmark ?xMm ?yMm ?zMm WHERE {
+              hb:{path} hb:hasPathPoint ?p .
+              ?p a hb:Attachment ; hb:pathOrder ?i ; hb:pathFrame ?bone ; rdfs:label ?landmark ;
+                 hb:pathLocalXMm ?xMm ; hb:pathLocalYMm ?yMm ; hb:pathLocalZMm ?zMm .
+            } ORDER BY ?i
+        """,
+        parameter   = Parameter("path", "TissuePath", "L_LeftUCL"),
+    ),
+
+    Question(
+        number      = 233,
+        title       = "Which tissue paths use the {bone} as a frame?",
+        result_type = "tissue paths",
+        sparql      = """
+            SELECT DISTINCT ?path ?name ?lengthMm WHERE {
+              ?path hb:hasPathPoint/hb:pathFrame hb:{bone} ; rdfs:label ?name ;
+                    hb:pathLengthMm ?lengthMm .
+            } ORDER BY ?name
+        """,
+        parameter   = Parameter("bone", "Bone", "B148", incoming="pathFrame"),
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]

@@ -5,6 +5,7 @@ import csv
 import json
 import math
 import struct
+from itertools import pairwise
 from pathlib import Path
 
 import markdown
@@ -118,7 +119,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
+        require(row["kind"] in ("bone", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -276,6 +277,59 @@ def add_joint_layer(graph, rows):
         require((H[key], H.hasComponent, None) in graph, "Empty joint group " + key)
 
 
+def add_tissues(graph, rows, surfaces):
+    """The first and last points are on meshes. Routing guides may be off the surface."""
+    indexed = {row["id"]: row for row in rows}
+    graph.add((H.Illustrative, RDF.type, H.EvidenceStatus))
+    graph.add((H.Illustrative, RDFS.comment, Literal(
+        "An author-selected geometric model with no subject-specific measurement.", lang="en"
+    )))
+    tissue_types = {"ligament": H.Ligament}
+    for row in rows:
+        kind = row["kind"]
+        if kind not in tissue_types:
+            continue
+        key = row["id"]
+        tissue = H[key]
+        require(row["review"] == "Illustrative" and row["sourceURL"].startswith("https://"), key)
+        require(row["functionalDescription"] and 0 < float(row["radiusMm"]) < 50, key)
+        graph.add((tissue, RDF.type, H.TissuePath))
+        graph.add((tissue, RDF.type, tissue_types[kind]))
+        graph.add((tissue, H.pathEvidence, H.Illustrative))
+        add_literal(graph, tissue, "actionText", row["functionalDescription"])
+        add_literal(graph, tissue, "displayRadiusMm", row["radiusMm"])
+        for group in row["complexID"].split("|"):
+            require(indexed[group]["kind"] == "complex" and indexed[group]["side"] == row["side"], key)
+            graph.add((tissue, H.spansGroup, H[group]))
+
+        path = [(row["boneA"], row["localA"], row["landmarkA"])]
+        for guide in filter(None, row["via"].split("|")):
+            frame, offset = guide.split(" ", 1)
+            path.append((frame, offset, ""))
+        path.append((row["boneB"], row["localB"], row["landmarkB"]))
+        positions = []
+        for order, (frame, offset, label) in enumerate(path, 1):
+            require(frame in surfaces and indexed[frame]["side"] == row["side"], key)
+            local = numbers(offset, 3)
+            endpoint = order in (1, len(path))
+            if endpoint:
+                vertex = tuple(round(v * UNITS_PER_MM) for v in local)
+                require(label and vertex in surfaces[frame], key)
+                require(local == [v / UNITS_PER_MM for v in vertex], key)
+            point = H[f"{key}_P{order}"]
+            graph.add((tissue, H.hasPathPoint, point))
+            graph.add((point, RDF.type, H.PathPoint))
+            graph.add((point, RDF.type, H.Attachment if endpoint else H.RoutingPoint))
+            graph.add((point, H.pathFrame, H[frame]))
+            graph.add((point, RDFS.label, Literal(label or "Path guide", lang="en")))
+            add_literal(graph, point, "pathOrder", order)
+            add_vector(graph, point, "pathLocalXMm pathLocalYMm pathLocalZMm", local)
+            positions.append(reference_point(indexed[frame], local))
+        lengths = [math.dist(a, b) for a, b in pairwise(positions)]
+        require(min(lengths) > 0 and sum(lengths) < 1000, key)
+        add_literal(graph, tissue, "pathLengthMm", round(sum(lengths), 3))
+
+
 def populate(rows):
     require(len({row["id"] for row in rows}) == len(rows), "Duplicate key")
     graph = blueprint()
@@ -285,6 +339,7 @@ def populate(rows):
     bones, surfaces = add_bones(graph, rows, regions)
     add_joints(graph, rows, bones, surfaces)
     add_joint_layer(graph, rows)
+    add_tissues(graph, rows, surfaces)
 
     require(
         len(bones) == 206 and len(set(graph.subjects(RDF.type, H.AxialBone))) == 80,
@@ -354,6 +409,11 @@ def build():
 
     catalogue = export_catalogue(parsed)
     verify_joint_layer(parsed, catalogue)
+    require(len(set(parsed.subjects(RDF.type, H.Ligament))) == 28, "Ligament inventory")
+    for tissue in parsed.subjects(RDF.type, H.TissuePath):
+        path = set(parsed.objects(tissue, H.hasPathPoint))
+        require(sum((point, RDF.type, H.Attachment) in parsed for point in path) == 2, tissue)
+        require({int(parsed.value(p, H.pathOrder)) for p in path} == set(range(1, len(path)+1)), tissue)
 
     html = ROOT / "visualization.html"
     template = html.read_text(encoding="utf8")

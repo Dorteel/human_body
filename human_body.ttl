@@ -5,13 +5,360 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://github.com/Dorteel/human_body> a owl:Ontology ;
-    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/2.0> ;
-    owl:versionInfo "2.0" .
+    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/3.0> ;
+    owl:versionInfo "3.0" .
+
+hb:L_LeftACL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left anterior cruciate ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Checks anterior translation of the tibia."^^xsd:string ;
+    hb:displayRadiusMm 3e+00 ;
+    hb:hasPathPoint hb:L_LeftACL_P1,
+        hb:L_LeftACL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 3.8903e+01 ;
+    hb:spansGroup hb:C_LeftKnee .
+
+hb:L_LeftATFL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left anterior talofibular ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/ligaments-of-the-lower-limb> ;
+    hb:actionText "Supports the lateral ankle."^^xsd:string ;
+    hb:displayRadiusMm 2.3e+00 ;
+    hb:hasPathPoint hb:L_LeftATFL_P1,
+        hb:L_LeftATFL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 2.8411e+01 ;
+    hb:spansGroup hb:C_LeftAnkle .
+
+hb:L_LeftCFL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left calcaneofibular ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/ligaments-of-the-lower-limb> ;
+    hb:actionText "Supports the ankle and subtalar region."^^xsd:string ;
+    hb:displayRadiusMm 2e+00 ;
+    hb:hasPathPoint hb:L_LeftCFL_P1,
+        hb:L_LeftCFL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 3.1464e+01 ;
+    hb:spansGroup hb:C_LeftAnkle .
+
+hb:L_LeftCHL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left coracohumeral ligament, lateral band"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC9200469/> ;
+    hb:actionText "Supports the superior capsule."^^xsd:string ;
+    hb:displayRadiusMm 3e+00 ;
+    hb:hasPathPoint hb:L_LeftCHL_P1,
+        hb:L_LeftCHL_P2,
+        hb:L_LeftCHL_P3 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 6.8341e+01 ;
+    hb:spansGroup hb:C_LeftShoulder .
+
+hb:L_LeftILF a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left iliofemoral ligament, superior band"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC7727247/> ;
+    hb:actionText "Restrains hip extension."^^xsd:string ;
+    hb:displayRadiusMm 5e+00 ;
+    hb:hasPathPoint hb:L_LeftILF_P1,
+        hb:L_LeftILF_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 5.5421e+01 ;
+    hb:spansGroup hb:C_LeftHip .
+
+hb:L_LeftLCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left fibular collateral ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Resists varus at the knee."^^xsd:string ;
+    hb:displayRadiusMm 2.8e+00 ;
+    hb:hasPathPoint hb:L_LeftLCL_P1,
+        hb:L_LeftLCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 4.8881e+01 ;
+    hb:spansGroup hb:C_LeftKnee .
+
+hb:L_LeftLUCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left lateral ulnar collateral ligament"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/> ;
+    hb:actionText "Helps resist posterolateral rotation."^^xsd:string ;
+    hb:displayRadiusMm 2.2e+00 ;
+    hb:hasPathPoint hb:L_LeftLUCL_P1,
+        hb:L_LeftLUCL_P2,
+        hb:L_LeftLUCL_P3 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 5.8835e+01 ;
+    hb:spansGroup hb:C_LeftElbow .
+
+hb:L_LeftMCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left tibial collateral ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Resists valgus at the knee."^^xsd:string ;
+    hb:displayRadiusMm 3.5e+00 ;
+    hb:hasPathPoint hb:L_LeftMCL_P1,
+        hb:L_LeftMCL_P2,
+        hb:L_LeftMCL_P3 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 8.9636e+01 ;
+    hb:spansGroup hb:C_LeftKnee .
+
+hb:L_LeftPCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left posterior cruciate ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Checks posterior translation of the tibia."^^xsd:string ;
+    hb:displayRadiusMm 3.7e+00 ;
+    hb:hasPathPoint hb:L_LeftPCL_P1,
+        hb:L_LeftPCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 4.0053e+01 ;
+    hb:spansGroup hb:C_LeftKnee .
+
+hb:L_LeftPTFL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left posterior talofibular ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/ligaments-of-the-lower-limb> ;
+    hb:actionText "Stabilizes the posterior lateral ankle."^^xsd:string ;
+    hb:displayRadiusMm 2e+00 ;
+    hb:hasPathPoint hb:L_LeftPTFL_P1,
+        hb:L_LeftPTFL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 2.1685e+01 ;
+    hb:spansGroup hb:C_LeftAnkle .
+
+hb:L_LeftPatellar a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left patellar ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Transmits the quadriceps pull to the tibia."^^xsd:string ;
+    hb:displayRadiusMm 5e+00 ;
+    hb:hasPathPoint hb:L_LeftPatellar_P1,
+        hb:L_LeftPatellar_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 2.9776e+01 ;
+    hb:spansGroup hb:C_LeftKnee .
+
+hb:L_LeftRCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left radial collateral ligament of wrist"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-wrist-joint> ;
+    hb:actionText "Supports the radial side of the wrist."^^xsd:string ;
+    hb:displayRadiusMm 1.7e+00 ;
+    hb:hasPathPoint hb:L_LeftRCL_P1,
+        hb:L_LeftRCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 9.014e+00 ;
+    hb:spansGroup hb:C_LeftWrist .
+
+hb:L_LeftUCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left ulnar collateral ligament, anterior bundle"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC5821063/> ;
+    hb:actionText "Helps resist valgus at the elbow."^^xsd:string ;
+    hb:displayRadiusMm 2.6e+00 ;
+    hb:hasPathPoint hb:L_LeftUCL_P1,
+        hb:L_LeftUCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 3.2039e+01 ;
+    hb:spansGroup hb:C_LeftElbow .
+
+hb:L_LeftUlnarWrist a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Left ulnar collateral ligament of wrist"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-wrist-joint> ;
+    hb:actionText "Supports the ulnar side of the wrist."^^xsd:string ;
+    hb:displayRadiusMm 1.6e+00 ;
+    hb:hasPathPoint hb:L_LeftUlnarWrist_P1,
+        hb:L_LeftUlnarWrist_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 1.5101e+01 ;
+    hb:spansGroup hb:C_LeftWrist .
+
+hb:L_RightACL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right anterior cruciate ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Checks anterior translation of the tibia."^^xsd:string ;
+    hb:displayRadiusMm 3e+00 ;
+    hb:hasPathPoint hb:L_RightACL_P1,
+        hb:L_RightACL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 3.9425e+01 ;
+    hb:spansGroup hb:C_RightKnee .
+
+hb:L_RightATFL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right anterior talofibular ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/ligaments-of-the-lower-limb> ;
+    hb:actionText "Supports the lateral ankle."^^xsd:string ;
+    hb:displayRadiusMm 2.3e+00 ;
+    hb:hasPathPoint hb:L_RightATFL_P1,
+        hb:L_RightATFL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 2.7815e+01 ;
+    hb:spansGroup hb:C_RightAnkle .
+
+hb:L_RightCFL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right calcaneofibular ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/ligaments-of-the-lower-limb> ;
+    hb:actionText "Supports the ankle and subtalar region."^^xsd:string ;
+    hb:displayRadiusMm 2e+00 ;
+    hb:hasPathPoint hb:L_RightCFL_P1,
+        hb:L_RightCFL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 3.2868e+01 ;
+    hb:spansGroup hb:C_RightAnkle .
+
+hb:L_RightCHL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right coracohumeral ligament, lateral band"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC9200469/> ;
+    hb:actionText "Supports the superior capsule."^^xsd:string ;
+    hb:displayRadiusMm 3e+00 ;
+    hb:hasPathPoint hb:L_RightCHL_P1,
+        hb:L_RightCHL_P2,
+        hb:L_RightCHL_P3 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 6.7657e+01 ;
+    hb:spansGroup hb:C_RightShoulder .
+
+hb:L_RightILF a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right iliofemoral ligament, superior band"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC7727247/> ;
+    hb:actionText "Restrains hip extension."^^xsd:string ;
+    hb:displayRadiusMm 5e+00 ;
+    hb:hasPathPoint hb:L_RightILF_P1,
+        hb:L_RightILF_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 5.6311e+01 ;
+    hb:spansGroup hb:C_RightHip .
+
+hb:L_RightLCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right fibular collateral ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Resists varus at the knee."^^xsd:string ;
+    hb:displayRadiusMm 2.8e+00 ;
+    hb:hasPathPoint hb:L_RightLCL_P1,
+        hb:L_RightLCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 4.2087e+01 ;
+    hb:spansGroup hb:C_RightKnee .
+
+hb:L_RightLUCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right lateral ulnar collateral ligament"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/> ;
+    hb:actionText "Helps resist posterolateral rotation."^^xsd:string ;
+    hb:displayRadiusMm 2.2e+00 ;
+    hb:hasPathPoint hb:L_RightLUCL_P1,
+        hb:L_RightLUCL_P2,
+        hb:L_RightLUCL_P3 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 5.8888e+01 ;
+    hb:spansGroup hb:C_RightElbow .
+
+hb:L_RightMCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right tibial collateral ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Resists valgus at the knee."^^xsd:string ;
+    hb:displayRadiusMm 3.5e+00 ;
+    hb:hasPathPoint hb:L_RightMCL_P1,
+        hb:L_RightMCL_P2,
+        hb:L_RightMCL_P3 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 8.6655e+01 ;
+    hb:spansGroup hb:C_RightKnee .
+
+hb:L_RightPCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right posterior cruciate ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Checks posterior translation of the tibia."^^xsd:string ;
+    hb:displayRadiusMm 3.7e+00 ;
+    hb:hasPathPoint hb:L_RightPCL_P1,
+        hb:L_RightPCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 4.1127e+01 ;
+    hb:spansGroup hb:C_RightKnee .
+
+hb:L_RightPTFL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right posterior talofibular ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/ligaments-of-the-lower-limb> ;
+    hb:actionText "Stabilizes the posterior lateral ankle."^^xsd:string ;
+    hb:displayRadiusMm 2e+00 ;
+    hb:hasPathPoint hb:L_RightPTFL_P1,
+        hb:L_RightPTFL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 2.3444e+01 ;
+    hb:spansGroup hb:C_RightAnkle .
+
+hb:L_RightPatellar a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right patellar ligament"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-knee-joint> ;
+    hb:actionText "Transmits the quadriceps pull to the tibia."^^xsd:string ;
+    hb:displayRadiusMm 5e+00 ;
+    hb:hasPathPoint hb:L_RightPatellar_P1,
+        hb:L_RightPatellar_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 3.2302e+01 ;
+    hb:spansGroup hb:C_RightKnee .
+
+hb:L_RightRCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right radial collateral ligament of wrist"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-wrist-joint> ;
+    hb:actionText "Supports the radial side of the wrist."^^xsd:string ;
+    hb:displayRadiusMm 1.7e+00 ;
+    hb:hasPathPoint hb:L_RightRCL_P1,
+        hb:L_RightRCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 9.435e+00 ;
+    hb:spansGroup hb:C_RightWrist .
+
+hb:L_RightUCL a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right ulnar collateral ligament, anterior bundle"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC5821063/> ;
+    hb:actionText "Helps resist valgus at the elbow."^^xsd:string ;
+    hb:displayRadiusMm 2.6e+00 ;
+    hb:hasPathPoint hb:L_RightUCL_P1,
+        hb:L_RightUCL_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 3.1697e+01 ;
+    hb:spansGroup hb:C_RightElbow .
+
+hb:L_RightUlnarWrist a hb:Ligament,
+        hb:TissuePath ;
+    rdfs:label "Right ulnar collateral ligament of wrist"@en ;
+    rdfs:seeAlso <https://www.kenhub.com/en/library/anatomy/the-wrist-joint> ;
+    hb:actionText "Supports the ulnar side of the wrist."^^xsd:string ;
+    hb:displayRadiusMm 1.6e+00 ;
+    hb:hasPathPoint hb:L_RightUlnarWrist_P1,
+        hb:L_RightUlnarWrist_P2 ;
+    hb:pathEvidence hb:Illustrative ;
+    hb:pathLengthMm 1.5581e+01 ;
+    hb:spansGroup hb:C_RightWrist .
 
 hb:R_Abdomen a hb:Abdomen,
         hb:AnatomicalRegion ;
     rdfs:label "Abdomen"@en ;
     hb:directPartOf hb:R_Trunk .
+
+hb:actionText a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:TissuePath ;
+    rdfs:range xsd:string .
 
 hb:anatomicalDescription a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -46,6 +393,11 @@ hb:directPartOf a owl:ObjectProperty ;
     rdfs:domain hb:AnatomicalRegion ;
     rdfs:range hb:AnatomicalRegion .
 
+hb:displayRadiusMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:TissuePath ;
+    rdfs:range xsd:double .
+
 hb:functionalDescription a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Bone ;
@@ -75,6 +427,10 @@ hb:hasMesh a owl:FunctionalProperty,
         owl:ObjectProperty ;
     rdfs:domain hb:Bone ;
     rdfs:range hb:Mesh .
+
+hb:hasPathPoint a owl:ObjectProperty ;
+    rdfs:domain hb:TissuePath ;
+    rdfs:range hb:PathPoint .
 
 hb:hasPoint a owl:ObjectProperty ;
     rdfs:domain hb:Joint ;
@@ -152,6 +508,40 @@ hb:onBone a owl:FunctionalProperty,
 hb:participatingBone a owl:ObjectProperty ;
     rdfs:domain hb:JointComplex ;
     rdfs:range hb:Bone .
+
+hb:pathEvidence a owl:ObjectProperty ;
+    rdfs:domain hb:TissuePath ;
+    rdfs:range hb:EvidenceStatus .
+
+hb:pathFrame a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain hb:PathPoint ;
+    rdfs:range hb:Bone .
+
+hb:pathLengthMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:TissuePath ;
+    rdfs:range xsd:double .
+
+hb:pathLocalXMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathPoint ;
+    rdfs:range xsd:double .
+
+hb:pathLocalYMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathPoint ;
+    rdfs:range xsd:double .
+
+hb:pathLocalZMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathPoint ;
+    rdfs:range xsd:double .
+
+hb:pathOrder a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathPoint ;
+    rdfs:range xsd:positiveInteger .
 
 hb:placementEvidence a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -532,6 +922,10 @@ hb:sourceMesh a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Mesh ;
     rdfs:range xsd:string .
+
+hb:spansGroup a owl:ObjectProperty ;
+    rdfs:domain hb:TissuePath ;
+    rdfs:range hb:JointComplex .
 
 hb:targetBone a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -3380,16 +3774,6 @@ hb:C_AtlantoOccipitalComplex a hb:JointComplex ;
     hb:participatingBone hb:B003,
         hb:B023 .
 
-hb:C_LeftAnkle a hb:JointComplex ;
-    rdfs:label "Left ankle"@en ;
-    hb:hasBenchmark hb:V_AnkleDorsiflexion,
-        hb:V_AnklePlantarFlexion ;
-    hb:hasComponent hb:J213_215_1,
-        hb:J214_215_1 ;
-    hb:participatingBone hb:B213,
-        hb:B214,
-        hb:B215 .
-
 hb:C_LeftBigToeJoints a hb:JointComplex ;
     rdfs:label "Left big toe joints"@en ;
     hb:hasComponent hb:J222_227_1,
@@ -3428,21 +3812,6 @@ hb:C_LeftDistalTibiofibularJoint a hb:JointComplex ;
     hb:participatingBone hb:B213,
         hb:B214 .
 
-hb:C_LeftElbow a hb:JointComplex ;
-    rdfs:label "Left elbow"@en ;
-    rdfs:comment "Flexion and extension need reviewed distal humerus landmarks. Forearm rotation also involves the distal radioulnar joint."@en ;
-    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/> ;
-    hb:hasBenchmark hb:V_ElbowExtension,
-        hb:V_ElbowFlexion,
-        hb:V_ElbowPronation,
-        hb:V_ElbowSupination ;
-    hb:hasComponent hb:J148_149_1,
-        hb:J148_150_1,
-        hb:J149_150_1 ;
-    hb:participatingBone hb:B148,
-        hb:B149,
-        hb:B150 .
-
 hb:C_LeftFourthToeJoints a hb:JointComplex ;
     rdfs:label "Left fourth toe joints"@en ;
     hb:hasComponent hb:J225_230_1,
@@ -3452,14 +3821,6 @@ hb:C_LeftFourthToeJoints a hb:JointComplex ;
         hb:B230,
         hb:B234,
         hb:B239 .
-
-hb:C_LeftHip a hb:JointComplex ;
-    rdfs:label "Left hip"@en ;
-    hb:hasBenchmark hb:V_HipExtension,
-        hb:V_HipFlexion ;
-    hb:hasComponent hb:J179_211_1 ;
-    hb:participatingBone hb:B179,
-        hb:B211 .
 
 hb:C_LeftIndexFingerJoints a hb:JointComplex ;
     rdfs:label "Left index finger joints"@en ;
@@ -3537,16 +3898,6 @@ hb:C_LeftJaw a hb:JointComplex ;
     hb:hasComponent hb:J005_021_1 ;
     hb:participatingBone hb:B005,
         hb:B021 .
-
-hb:C_LeftKnee a hb:JointComplex ;
-    rdfs:label "Left knee"@en ;
-    hb:hasBenchmark hb:V_KneeExtension,
-        hb:V_KneeFlexion ;
-    hb:hasComponent hb:J211_212_1,
-        hb:J211_213_1 ;
-    hb:participatingBone hb:B211,
-        hb:B212,
-        hb:B213 .
 
 hb:C_LeftLittleFingerJoints a hb:JointComplex ;
     rdfs:label "Left little finger joints"@en ;
@@ -3706,12 +4057,6 @@ hb:C_LeftSecondToeJoints a hb:JointComplex ;
         hb:B232,
         hb:B237 .
 
-hb:C_LeftShoulder a hb:JointComplex ;
-    rdfs:label "Left shoulder"@en ;
-    hb:hasComponent hb:J147_148_1 ;
-    hb:participatingBone hb:B147,
-        hb:B148 .
-
 hb:C_LeftShoulderGirdle a hb:JointComplex ;
     rdfs:label "Left shoulder girdle"@en ;
     hb:hasComponent hb:J071_146_1,
@@ -3763,29 +4108,11 @@ hb:C_LeftThumbJoints a hb:JointComplex ;
         hb:B164,
         hb:B173 .
 
-hb:C_LeftWrist a hb:JointComplex ;
-    rdfs:label "Left wrist"@en ;
-    hb:hasComponent hb:J149_151_1,
-        hb:J149_152_1 ;
-    hb:participatingBone hb:B149,
-        hb:B151,
-        hb:B152 .
-
 hb:C_PubicSymphysis a hb:JointComplex ;
     rdfs:label "Pubic symphysis"@en ;
     hb:hasComponent hb:J178_179_1 ;
     hb:participatingBone hb:B178,
         hb:B179 .
-
-hb:C_RightAnkle a hb:JointComplex ;
-    rdfs:label "Right ankle"@en ;
-    hb:hasBenchmark hb:V_AnkleDorsiflexion,
-        hb:V_AnklePlantarFlexion ;
-    hb:hasComponent hb:J182_184_1,
-        hb:J183_184_1 ;
-    hb:participatingBone hb:B182,
-        hb:B183,
-        hb:B184 .
 
 hb:C_RightBigToeJoints a hb:JointComplex ;
     rdfs:label "Right big toe joints"@en ;
@@ -3825,21 +4152,6 @@ hb:C_RightDistalTibiofibularJoint a hb:JointComplex ;
     hb:participatingBone hb:B182,
         hb:B183 .
 
-hb:C_RightElbow a hb:JointComplex ;
-    rdfs:label "Right elbow"@en ;
-    rdfs:comment "Flexion and extension need reviewed distal humerus landmarks. Forearm rotation also involves the distal radioulnar joint."@en ;
-    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/> ;
-    hb:hasBenchmark hb:V_ElbowExtension,
-        hb:V_ElbowFlexion,
-        hb:V_ElbowPronation,
-        hb:V_ElbowSupination ;
-    hb:hasComponent hb:J116_117_1,
-        hb:J116_118_1,
-        hb:J117_118_1 ;
-    hb:participatingBone hb:B116,
-        hb:B117,
-        hb:B118 .
-
 hb:C_RightFourthToeJoints a hb:JointComplex ;
     rdfs:label "Right fourth toe joints"@en ;
     hb:hasComponent hb:J194_199_1,
@@ -3849,14 +4161,6 @@ hb:C_RightFourthToeJoints a hb:JointComplex ;
         hb:B199,
         hb:B203,
         hb:B208 .
-
-hb:C_RightHip a hb:JointComplex ;
-    rdfs:label "Right hip"@en ;
-    hb:hasBenchmark hb:V_HipExtension,
-        hb:V_HipFlexion ;
-    hb:hasComponent hb:J178_180_1 ;
-    hb:participatingBone hb:B178,
-        hb:B180 .
 
 hb:C_RightIndexFingerJoints a hb:JointComplex ;
     rdfs:label "Right index finger joints"@en ;
@@ -3934,16 +4238,6 @@ hb:C_RightJaw a hb:JointComplex ;
     hb:hasComponent hb:J004_021_1 ;
     hb:participatingBone hb:B004,
         hb:B021 .
-
-hb:C_RightKnee a hb:JointComplex ;
-    rdfs:label "Right knee"@en ;
-    hb:hasBenchmark hb:V_KneeExtension,
-        hb:V_KneeFlexion ;
-    hb:hasComponent hb:J180_181_1,
-        hb:J180_182_1 ;
-    hb:participatingBone hb:B180,
-        hb:B181,
-        hb:B182 .
 
 hb:C_RightLittleFingerJoints a hb:JointComplex ;
     rdfs:label "Right little finger joints"@en ;
@@ -4103,12 +4397,6 @@ hb:C_RightSecondToeJoints a hb:JointComplex ;
         hb:B201,
         hb:B206 .
 
-hb:C_RightShoulder a hb:JointComplex ;
-    rdfs:label "Right shoulder"@en ;
-    hb:hasComponent hb:J115_116_1 ;
-    hb:participatingBone hb:B115,
-        hb:B116 .
-
 hb:C_RightShoulderGirdle a hb:JointComplex ;
     rdfs:label "Right shoulder girdle"@en ;
     hb:hasComponent hb:J071_114_1,
@@ -4159,14 +4447,6 @@ hb:C_RightThumbJoints a hb:JointComplex ;
     hb:participatingBone hb:B127,
         hb:B132,
         hb:B141 .
-
-hb:C_RightWrist a hb:JointComplex ;
-    rdfs:label "Right wrist"@en ;
-    hb:hasComponent hb:J117_119_1,
-        hb:J117_120_1 ;
-    hb:participatingBone hb:B117,
-        hb:B119,
-        hb:B120 .
 
 hb:C_SacrococcygealJoint a hb:JointComplex ;
     rdfs:label "Sacrococcygeal joint"@en ;
@@ -14277,6 +14557,564 @@ hb:J247_248_1 a hb:Joint ;
     hb:motionConstraint hb:M_MiddleEar ;
     hb:placementEvidence hb:Unknown .
 
+hb:L_LeftACL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial aspect of lateral condyle"@en ;
+    hb:pathFrame hb:B211 ;
+    hb:pathLocalXMm 9.78e+00 ;
+    hb:pathLocalYMm -2.0046e+02 ;
+    hb:pathLocalZMm -1.844e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftACL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Anterior intercondylar area"@en ;
+    hb:pathFrame hb:B213 ;
+    hb:pathLocalXMm -3.66e+00 ;
+    hb:pathLocalYMm 1.3132e+02 ;
+    hb:pathLocalZMm 1.438e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftATFL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Anterior lateral malleolus"@en ;
+    hb:pathFrame hb:B214 ;
+    hb:pathLocalXMm 3.18e+00 ;
+    hb:pathLocalYMm -1.5468e+02 ;
+    hb:pathLocalZMm 1.424e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftATFL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral talar neck"@en ;
+    hb:pathFrame hb:B215 ;
+    hb:pathLocalXMm 1.184e+01 ;
+    hb:pathLocalYMm 1.846e+01 ;
+    hb:pathLocalZMm 8.18e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftCFL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral malleolar tip"@en ;
+    hb:pathFrame hb:B214 ;
+    hb:pathLocalXMm 5.74e+00 ;
+    hb:pathLocalYMm -1.6602e+02 ;
+    hb:pathLocalZMm 6.38e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftCFL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral calcaneus"@en ;
+    hb:pathFrame hb:B216 ;
+    hb:pathLocalXMm 1.39e+01 ;
+    hb:pathLocalYMm -6.78e+00 ;
+    hb:pathLocalZMm -9.6e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftCHL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Coracoid base"@en ;
+    hb:pathFrame hb:B147 ;
+    hb:pathLocalXMm -4.02e+00 ;
+    hb:pathLocalYMm 4.442e+01 ;
+    hb:pathLocalZMm 2.274e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftCHL_P2 a hb:PathPoint,
+        hb:RoutingPoint ;
+    rdfs:label "Path guide"@en ;
+    hb:pathFrame hb:B147 ;
+    hb:pathLocalXMm 1.652e+01 ;
+    hb:pathLocalYMm 6.816e+01 ;
+    hb:pathLocalZMm 9.27e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftCHL_P3 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Greater tubercle"@en ;
+    hb:pathFrame hb:B148 ;
+    hb:pathLocalXMm 2.082e+01 ;
+    hb:pathLocalYMm 1.3894e+02 ;
+    hb:pathLocalZMm 6.28e+00 ;
+    hb:pathOrder "3"^^xsd:positiveInteger .
+
+hb:L_LeftILF_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Anterior inferior iliac spine"@en ;
+    hb:pathFrame hb:B179 ;
+    hb:pathLocalXMm 3.108e+01 ;
+    hb:pathLocalYMm 8.08e+00 ;
+    hb:pathLocalZMm 4.348e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftILF_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Superior intertrochanteric line"@en ;
+    hb:pathFrame hb:B211 ;
+    hb:pathLocalXMm 9.2e+00 ;
+    hb:pathLocalYMm 1.9268e+02 ;
+    hb:pathLocalZMm 1.298e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftLCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral epicondyle"@en ;
+    hb:pathFrame hb:B211 ;
+    hb:pathLocalXMm 3.788e+01 ;
+    hb:pathLocalYMm -1.8972e+02 ;
+    hb:pathLocalZMm 1.3e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftLCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Fibular head"@en ;
+    hb:pathFrame hb:B214 ;
+    hb:pathLocalXMm 8.96e+00 ;
+    hb:pathLocalYMm 1.7214e+02 ;
+    hb:pathLocalZMm -1.54e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftLUCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral epicondyle"@en ;
+    hb:pathFrame hb:B148 ;
+    hb:pathLocalXMm 2.502e+01 ;
+    hb:pathLocalYMm -1.3912e+02 ;
+    hb:pathLocalZMm 3.42e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftLUCL_P2 a hb:PathPoint,
+        hb:RoutingPoint ;
+    rdfs:label "Path guide"@en ;
+    hb:pathFrame hb:B150 ;
+    hb:pathLocalXMm 2.964e+01 ;
+    hb:pathLocalYMm 7.087e+01 ;
+    hb:pathLocalZMm -6.25e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftLUCL_P3 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Supinator crest"@en ;
+    hb:pathFrame hb:B150 ;
+    hb:pathLocalXMm 9.38e+00 ;
+    hb:pathLocalYMm 4.536e+01 ;
+    hb:pathLocalZMm -2.24e+00 ;
+    hb:pathOrder "3"^^xsd:positiveInteger .
+
+hb:L_LeftMCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial epicondyle"@en ;
+    hb:pathFrame hb:B211 ;
+    hb:pathLocalXMm -4.054e+01 ;
+    hb:pathLocalYMm -1.9546e+02 ;
+    hb:pathLocalZMm -4.24e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftMCL_P2 a hb:PathPoint,
+        hb:RoutingPoint ;
+    rdfs:label "Path guide"@en ;
+    hb:pathFrame hb:B213 ;
+    hb:pathLocalXMm -4.193e+01 ;
+    hb:pathLocalYMm 1.2047e+02 ;
+    hb:pathLocalZMm -3.83e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftMCL_P3 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Proximal medial tibia"@en ;
+    hb:pathFrame hb:B213 ;
+    hb:pathLocalXMm -1.662e+01 ;
+    hb:pathLocalYMm 7.344e+01 ;
+    hb:pathLocalZMm 4.2e-01 ;
+    hb:pathOrder "3"^^xsd:positiveInteger .
+
+hb:L_LeftPCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral aspect of medial condyle"@en ;
+    hb:pathFrame hb:B211 ;
+    hb:pathLocalXMm -2.78e+00 ;
+    hb:pathLocalYMm -1.99e+02 ;
+    hb:pathLocalZMm -2.68e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftPCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Posterior intercondylar area"@en ;
+    hb:pathFrame hb:B213 ;
+    hb:pathLocalXMm -2.04e+00 ;
+    hb:pathLocalYMm 1.176e+02 ;
+    hb:pathLocalZMm -2.52e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftPTFL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Malleolar fossa"@en ;
+    hb:pathFrame hb:B214 ;
+    hb:pathLocalXMm -8.6e-01 ;
+    hb:pathLocalYMm -1.6236e+02 ;
+    hb:pathLocalZMm -5.68e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftPTFL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Posterior talus"@en ;
+    hb:pathFrame hb:B215 ;
+    hb:pathLocalXMm 5.42e+00 ;
+    hb:pathLocalYMm -2.99e+01 ;
+    hb:pathLocalZMm 1.62e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftPatellar_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Patellar apex"@en ;
+    hb:pathFrame hb:B212 ;
+    hb:pathLocalXMm 1.786e+01 ;
+    hb:pathLocalYMm -4.78e+00 ;
+    hb:pathLocalZMm -3.2e-01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftPatellar_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Tibial tuberosity"@en ;
+    hb:pathFrame hb:B213 ;
+    hb:pathLocalXMm 1.18e+00 ;
+    hb:pathLocalYMm 9.91e+01 ;
+    hb:pathLocalZMm 3.168e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftRCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Radial styloid"@en ;
+    hb:pathFrame hb:B149 ;
+    hb:pathLocalXMm 1.284e+01 ;
+    hb:pathLocalYMm -1.154e+02 ;
+    hb:pathLocalZMm 2.64e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftRCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Radial scaphoid"@en ;
+    hb:pathFrame hb:B151 ;
+    hb:pathLocalXMm 2.58e+00 ;
+    hb:pathLocalYMm 9.96e+00 ;
+    hb:pathLocalZMm -2.22e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftUCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial epicondyle"@en ;
+    hb:pathFrame hb:B148 ;
+    hb:pathLocalXMm -3.386e+01 ;
+    hb:pathLocalYMm -1.3182e+02 ;
+    hb:pathLocalZMm 2.86e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftUCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Sublime tubercle"@en ;
+    hb:pathFrame hb:B150 ;
+    hb:pathLocalXMm -8.86e+00 ;
+    hb:pathLocalYMm 7.056e+01 ;
+    hb:pathLocalZMm 1.412e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_LeftUlnarWrist_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Ulnar styloid"@en ;
+    hb:pathFrame hb:B150 ;
+    hb:pathLocalXMm -6.02e+00 ;
+    hb:pathLocalYMm -1.5238e+02 ;
+    hb:pathLocalZMm -2.66e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_LeftUlnarWrist_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial triquetrum"@en ;
+    hb:pathFrame hb:B153 ;
+    hb:pathLocalXMm 2.68e+00 ;
+    hb:pathLocalYMm 4.4e-01 ;
+    hb:pathLocalZMm -2.94e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightACL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial aspect of lateral condyle"@en ;
+    hb:pathFrame hb:B180 ;
+    hb:pathLocalXMm -9.68e+00 ;
+    hb:pathLocalYMm -1.9952e+02 ;
+    hb:pathLocalZMm -1.858e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightACL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Anterior intercondylar area"@en ;
+    hb:pathFrame hb:B182 ;
+    hb:pathLocalXMm 3.3e+00 ;
+    hb:pathLocalYMm 1.2178e+02 ;
+    hb:pathLocalZMm 1.406e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightATFL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Anterior lateral malleolus"@en ;
+    hb:pathFrame hb:B183 ;
+    hb:pathLocalXMm -3.74e+00 ;
+    hb:pathLocalYMm -1.578e+02 ;
+    hb:pathLocalZMm 1.328e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightATFL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral talar neck"@en ;
+    hb:pathFrame hb:B184 ;
+    hb:pathLocalXMm -1.062e+01 ;
+    hb:pathLocalYMm 1.696e+01 ;
+    hb:pathLocalZMm 1.12e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightCFL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral malleolar tip"@en ;
+    hb:pathFrame hb:B183 ;
+    hb:pathLocalXMm -5.44e+00 ;
+    hb:pathLocalYMm -1.6822e+02 ;
+    hb:pathLocalZMm 6.12e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightCFL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral calcaneus"@en ;
+    hb:pathFrame hb:B185 ;
+    hb:pathLocalXMm -1.086e+01 ;
+    hb:pathLocalYMm -1.092e+01 ;
+    hb:pathLocalZMm -1.166e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightCHL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Coracoid base"@en ;
+    hb:pathFrame hb:B115 ;
+    hb:pathLocalXMm 5.36e+00 ;
+    hb:pathLocalYMm 4.348e+01 ;
+    hb:pathLocalZMm 2.132e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightCHL_P2 a hb:PathPoint,
+        hb:RoutingPoint ;
+    rdfs:label "Path guide"@en ;
+    hb:pathFrame hb:B115 ;
+    hb:pathLocalXMm -1.503e+01 ;
+    hb:pathLocalYMm 6.702e+01 ;
+    hb:pathLocalZMm 9.2e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightCHL_P3 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Greater tubercle"@en ;
+    hb:pathFrame hb:B116 ;
+    hb:pathLocalXMm -2.106e+01 ;
+    hb:pathLocalYMm 1.3244e+02 ;
+    hb:pathLocalZMm 6.34e+00 ;
+    hb:pathOrder "3"^^xsd:positiveInteger .
+
+hb:L_RightILF_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Anterior inferior iliac spine"@en ;
+    hb:pathFrame hb:B178 ;
+    hb:pathLocalXMm -3.096e+01 ;
+    hb:pathLocalYMm 1.134e+01 ;
+    hb:pathLocalZMm 4.392e+01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightILF_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Superior intertrochanteric line"@en ;
+    hb:pathFrame hb:B180 ;
+    hb:pathLocalXMm -7.84e+00 ;
+    hb:pathLocalYMm 1.9348e+02 ;
+    hb:pathLocalZMm 1.338e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightLCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral epicondyle"@en ;
+    hb:pathFrame hb:B180 ;
+    hb:pathLocalXMm -3.768e+01 ;
+    hb:pathLocalYMm -1.9362e+02 ;
+    hb:pathLocalZMm -3.7e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightLCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Fibular head"@en ;
+    hb:pathFrame hb:B183 ;
+    hb:pathLocalXMm -8.06e+00 ;
+    hb:pathLocalYMm 1.721e+02 ;
+    hb:pathLocalZMm -2.22e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightLUCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral epicondyle"@en ;
+    hb:pathFrame hb:B116 ;
+    hb:pathLocalXMm -2.518e+01 ;
+    hb:pathLocalYMm -1.4494e+02 ;
+    hb:pathLocalZMm 2.8e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightLUCL_P2 a hb:PathPoint,
+        hb:RoutingPoint ;
+    rdfs:label "Path guide"@en ;
+    hb:pathFrame hb:B118 ;
+    hb:pathLocalXMm -3.002e+01 ;
+    hb:pathLocalYMm 7.446e+01 ;
+    hb:pathLocalZMm -6.3e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightLUCL_P3 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Supinator crest"@en ;
+    hb:pathFrame hb:B118 ;
+    hb:pathLocalXMm -1.104e+01 ;
+    hb:pathLocalYMm 4.782e+01 ;
+    hb:pathLocalZMm -4.5e+00 ;
+    hb:pathOrder "3"^^xsd:positiveInteger .
+
+hb:L_RightMCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial epicondyle"@en ;
+    hb:pathFrame hb:B180 ;
+    hb:pathLocalXMm 4.048e+01 ;
+    hb:pathLocalYMm -1.9538e+02 ;
+    hb:pathLocalZMm -4.16e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightMCL_P2 a hb:PathPoint,
+        hb:RoutingPoint ;
+    rdfs:label "Path guide"@en ;
+    hb:pathFrame hb:B182 ;
+    hb:pathLocalXMm 4.193e+01 ;
+    hb:pathLocalYMm 1.1095e+02 ;
+    hb:pathLocalZMm -4.72e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightMCL_P3 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Proximal medial tibia"@en ;
+    hb:pathFrame hb:B182 ;
+    hb:pathLocalXMm 1.768e+01 ;
+    hb:pathLocalYMm 6.654e+01 ;
+    hb:pathLocalZMm 2.6e-01 ;
+    hb:pathOrder "3"^^xsd:positiveInteger .
+
+hb:L_RightPCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Lateral aspect of medial condyle"@en ;
+    hb:pathFrame hb:B180 ;
+    hb:pathLocalXMm 2.7e+00 ;
+    hb:pathLocalYMm -1.9804e+02 ;
+    hb:pathLocalZMm -3.32e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightPCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Posterior intercondylar area"@en ;
+    hb:pathFrame hb:B182 ;
+    hb:pathLocalXMm 1.06e+00 ;
+    hb:pathLocalYMm 1.0752e+02 ;
+    hb:pathLocalZMm -2.64e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightPTFL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Malleolar fossa"@en ;
+    hb:pathFrame hb:B183 ;
+    hb:pathLocalXMm 1.4e-01 ;
+    hb:pathLocalYMm -1.632e+02 ;
+    hb:pathLocalZMm -4.52e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightPTFL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Posterior talus"@en ;
+    hb:pathFrame hb:B184 ;
+    hb:pathLocalXMm -3.02e+00 ;
+    hb:pathLocalYMm -3.104e+01 ;
+    hb:pathLocalZMm 2.44e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightPatellar_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Patellar apex"@en ;
+    hb:pathFrame hb:B181 ;
+    hb:pathLocalXMm 1.852e+01 ;
+    hb:pathLocalYMm 1.1e+00 ;
+    hb:pathLocalZMm -6.6e-01 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightPatellar_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Tibial tuberosity"@en ;
+    hb:pathFrame hb:B182 ;
+    hb:pathLocalXMm -4.04e+00 ;
+    hb:pathLocalYMm 8.654e+01 ;
+    hb:pathLocalZMm 3.186e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightRCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Radial styloid"@en ;
+    hb:pathFrame hb:B117 ;
+    hb:pathLocalXMm -1.244e+01 ;
+    hb:pathLocalYMm -1.1528e+02 ;
+    hb:pathLocalZMm 3.06e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightRCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Radial scaphoid"@en ;
+    hb:pathFrame hb:B119 ;
+    hb:pathLocalXMm 2.66e+00 ;
+    hb:pathLocalYMm -1.032e+01 ;
+    hb:pathLocalZMm -1.58e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightUCL_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial epicondyle"@en ;
+    hb:pathFrame hb:B116 ;
+    hb:pathLocalXMm 3.328e+01 ;
+    hb:pathLocalYMm -1.3856e+02 ;
+    hb:pathLocalZMm 3.44e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightUCL_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Sublime tubercle"@en ;
+    hb:pathFrame hb:B118 ;
+    hb:pathLocalXMm 8.86e+00 ;
+    hb:pathLocalYMm 7.34e+01 ;
+    hb:pathLocalZMm 1.376e+01 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
+hb:L_RightUlnarWrist_P1 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Ulnar styloid"@en ;
+    hb:pathFrame hb:B118 ;
+    hb:pathLocalXMm 5.68e+00 ;
+    hb:pathLocalYMm -1.4868e+02 ;
+    hb:pathLocalZMm -2.44e+00 ;
+    hb:pathOrder "1"^^xsd:positiveInteger .
+
+hb:L_RightUlnarWrist_P2 a hb:Attachment,
+        hb:PathPoint ;
+    rdfs:label "Medial triquetrum"@en ;
+    hb:pathFrame hb:B121 ;
+    hb:pathLocalXMm -1.6e+00 ;
+    hb:pathLocalYMm -3e-01 ;
+    hb:pathLocalZMm -4.96e+00 ;
+    hb:pathOrder "2"^^xsd:positiveInteger .
+
 hb:LeftAnkle a owl:Class ;
     rdfs:comment "Anatomical grouping for the left ankle."@en ;
     rdfs:subClassOf hb:Ankle .
@@ -14636,6 +15474,34 @@ hb:Ankle a owl:Class ;
 hb:Arm a owl:Class ;
     rdfs:comment "Anatomical grouping for the arm."@en ;
     rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:C_LeftHip a hb:JointComplex ;
+    rdfs:label "Left hip"@en ;
+    hb:hasBenchmark hb:V_HipExtension,
+        hb:V_HipFlexion ;
+    hb:hasComponent hb:J179_211_1 ;
+    hb:participatingBone hb:B179,
+        hb:B211 .
+
+hb:C_LeftShoulder a hb:JointComplex ;
+    rdfs:label "Left shoulder"@en ;
+    hb:hasComponent hb:J147_148_1 ;
+    hb:participatingBone hb:B147,
+        hb:B148 .
+
+hb:C_RightHip a hb:JointComplex ;
+    rdfs:label "Right hip"@en ;
+    hb:hasBenchmark hb:V_HipExtension,
+        hb:V_HipFlexion ;
+    hb:hasComponent hb:J178_180_1 ;
+    hb:participatingBone hb:B178,
+        hb:B180 .
+
+hb:C_RightShoulder a hb:JointComplex ;
+    rdfs:label "Right shoulder"@en ;
+    hb:hasComponent hb:J115_116_1 ;
+    hb:participatingBone hb:B115,
+        hb:B116 .
 
 hb:EarRegion a owl:Class ;
     rdfs:comment "Anatomical grouping for the ear region."@en ;
@@ -15044,6 +15910,52 @@ hb:B248 a hb:AxialBone,
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
+hb:C_LeftElbow a hb:JointComplex ;
+    rdfs:label "Left elbow"@en ;
+    rdfs:comment "Flexion and extension need reviewed distal humerus landmarks. Forearm rotation also involves the distal radioulnar joint."@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/> ;
+    hb:hasBenchmark hb:V_ElbowExtension,
+        hb:V_ElbowFlexion,
+        hb:V_ElbowPronation,
+        hb:V_ElbowSupination ;
+    hb:hasComponent hb:J148_149_1,
+        hb:J148_150_1,
+        hb:J149_150_1 ;
+    hb:participatingBone hb:B148,
+        hb:B149,
+        hb:B150 .
+
+hb:C_LeftWrist a hb:JointComplex ;
+    rdfs:label "Left wrist"@en ;
+    hb:hasComponent hb:J149_151_1,
+        hb:J149_152_1 ;
+    hb:participatingBone hb:B149,
+        hb:B151,
+        hb:B152 .
+
+hb:C_RightElbow a hb:JointComplex ;
+    rdfs:label "Right elbow"@en ;
+    rdfs:comment "Flexion and extension need reviewed distal humerus landmarks. Forearm rotation also involves the distal radioulnar joint."@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/> ;
+    hb:hasBenchmark hb:V_ElbowExtension,
+        hb:V_ElbowFlexion,
+        hb:V_ElbowPronation,
+        hb:V_ElbowSupination ;
+    hb:hasComponent hb:J116_117_1,
+        hb:J116_118_1,
+        hb:J117_118_1 ;
+    hb:participatingBone hb:B116,
+        hb:B117,
+        hb:B118 .
+
+hb:C_RightWrist a hb:JointComplex ;
+    rdfs:label "Right wrist"@en ;
+    hb:hasComponent hb:J117_119_1,
+        hb:J117_120_1 ;
+    hb:participatingBone hb:B117,
+        hb:B119,
+        hb:B120 .
+
 hb:R_Back a hb:AnatomicalRegion,
         hb:Back ;
     rdfs:label "Back"@en ;
@@ -15404,18 +16316,6 @@ hb:B177 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B181 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right patella"@en ;
-    hb:anatomicalDescription "The right patella lies in front of the right knee."@en ;
-    hb:functionalDescription "The right patella increases the leverage of the muscles that straighten the knee."@en ;
-    hb:hasMesh hb:B181_mesh ;
-    hb:hasPose hb:B181_pose ;
-    hb:latinName "Patella"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightKnee ;
-    hb:region "Leg"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B205 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right big toe distal phalanx"@en ;
@@ -15475,18 +16375,6 @@ hb:B209 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
-
-hb:B212 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left patella"@en ;
-    hb:anatomicalDescription "The left patella lies in front of the left knee."@en ;
-    hb:functionalDescription "The left patella increases the leverage of the muscles that straighten the knee."@en ;
-    hb:hasMesh hb:B212_mesh ;
-    hb:hasPose hb:B212_pose ;
-    hb:latinName "Patella"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftKnee ;
-    hb:region "Leg"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
 
 hb:B236 a hb:AppendicularBone,
         hb:Bone ;
@@ -15567,6 +16455,26 @@ hb:B247 a hb:AxialBone,
     hb:memberOfRegion hb:R_LeftEarRegion ;
     hb:region "Middle ear"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:C_LeftAnkle a hb:JointComplex ;
+    rdfs:label "Left ankle"@en ;
+    hb:hasBenchmark hb:V_AnkleDorsiflexion,
+        hb:V_AnklePlantarFlexion ;
+    hb:hasComponent hb:J213_215_1,
+        hb:J214_215_1 ;
+    hb:participatingBone hb:B213,
+        hb:B214,
+        hb:B215 .
+
+hb:C_RightAnkle a hb:JointComplex ;
+    rdfs:label "Right ankle"@en ;
+    hb:hasBenchmark hb:V_AnkleDorsiflexion,
+        hb:V_AnklePlantarFlexion ;
+    hb:hasComponent hb:J182_184_1,
+        hb:J183_184_1 ;
+    hb:participatingBone hb:B182,
+        hb:B183,
+        hb:B184 .
 
 hb:M_Ankle a hb:MotionConstraint ;
     rdfs:label "Hinge · Ankle"@en ;
@@ -15658,6 +16566,30 @@ hb:R_Trunk a hb:AnatomicalRegion,
         hb:Trunk ;
     rdfs:label "Trunk"@en ;
     hb:directPartOf hb:R_HumanBody .
+
+hb:B181 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right patella"@en ;
+    hb:anatomicalDescription "The right patella lies in front of the right knee."@en ;
+    hb:functionalDescription "The right patella increases the leverage of the muscles that straighten the knee."@en ;
+    hb:hasMesh hb:B181_mesh ;
+    hb:hasPose hb:B181_pose ;
+    hb:latinName "Patella"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightKnee ;
+    hb:region "Leg"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B212 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left patella"@en ;
+    hb:anatomicalDescription "The left patella lies in front of the left knee."@en ;
+    hb:functionalDescription "The left patella increases the leverage of the muscles that straighten the knee."@en ;
+    hb:hasMesh hb:B212_mesh ;
+    hb:hasPose hb:B212_pose ;
+    hb:latinName "Patella"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftKnee ;
+    hb:region "Leg"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
 
 hb:R_LeftFingers a hb:AnatomicalRegion,
         hb:LeftFingers ;
@@ -16151,18 +17083,6 @@ hb:B172 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B185 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right calcaneus"@en ;
-    hb:anatomicalDescription "The right calcaneus forms the right heel."@en ;
-    hb:functionalDescription "The right calcaneus supports the heel during standing."@en ;
-    hb:hasMesh hb:B185_mesh ;
-    hb:hasPose hb:B185_pose ;
-    hb:latinName "Calcaneus"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightHindfoot ;
-    hb:region "Foot"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B196 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right big toe proximal phalanx"@en ;
@@ -16271,18 +17191,6 @@ hb:B204 a hb:AppendicularBone,
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
-hb:B216 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left calcaneus"@en ;
-    hb:anatomicalDescription "The left calcaneus forms the left heel."@en ;
-    hb:functionalDescription "The left calcaneus supports the heel during standing."@en ;
-    hb:hasMesh hb:B216_mesh ;
-    hb:hasPose hb:B216_pose ;
-    hb:latinName "Calcaneus"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftHindfoot ;
-    hb:region "Foot"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
-
 hb:B227 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left big toe proximal phalanx"@en ;
@@ -16390,6 +17298,26 @@ hb:B235 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_LeftFifthToe ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:C_LeftKnee a hb:JointComplex ;
+    rdfs:label "Left knee"@en ;
+    hb:hasBenchmark hb:V_KneeExtension,
+        hb:V_KneeFlexion ;
+    hb:hasComponent hb:J211_212_1,
+        hb:J211_213_1 ;
+    hb:participatingBone hb:B211,
+        hb:B212,
+        hb:B213 .
+
+hb:C_RightKnee a hb:JointComplex ;
+    rdfs:label "Right knee"@en ;
+    hb:hasBenchmark hb:V_KneeExtension,
+        hb:V_KneeFlexion ;
+    hb:hasComponent hb:J180_181_1,
+        hb:J180_182_1 ;
+    hb:participatingBone hb:B180,
+        hb:B181,
+        hb:B182 .
 
 hb:M_PalmGlide a hb:MotionConstraint ;
     rdfs:label "Palm glide"@en ;
@@ -16591,18 +17519,6 @@ hb:B071 a hb:AxialBone,
     hb:region "Thorax"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
-hb:B115 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right scapula"@en ;
-    hb:anatomicalDescription "The right scapula lies on the right side of the upper back."@en ;
-    hb:functionalDescription "The right scapula provides a socket for the upper arm bone."@en ;
-    hb:hasMesh hb:B115_mesh ;
-    hb:hasPose hb:B115_pose ;
-    hb:latinName "Scapula"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightShoulder ;
-    hb:region "Shoulder"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B127 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right first metacarpal bone"@en ;
@@ -16614,18 +17530,6 @@ hb:B127 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
-
-hb:B147 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left scapula"@en ;
-    hb:anatomicalDescription "The left scapula lies on the left side of the upper back."@en ;
-    hb:functionalDescription "The left scapula provides a socket for the upper arm bone."@en ;
-    hb:hasMesh hb:B147_mesh ;
-    hb:hasPose hb:B147_pose ;
-    hb:latinName "Scapula"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftShoulder ;
-    hb:region "Shoulder"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
 
 hb:B159 a hb:AppendicularBone,
         hb:Bone ;
@@ -16639,6 +17543,18 @@ hb:B159 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
+hb:B185 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right calcaneus"@en ;
+    hb:anatomicalDescription "The right calcaneus forms the right heel."@en ;
+    hb:functionalDescription "The right calcaneus supports the heel during standing."@en ;
+    hb:hasMesh hb:B185_mesh ;
+    hb:hasPose hb:B185_pose ;
+    hb:latinName "Calcaneus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHindfoot ;
+    hb:region "Foot"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
 hb:B191 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right first metatarsal bone"@en ;
@@ -16650,6 +17566,18 @@ hb:B191 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
+
+hb:B216 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left calcaneus"@en ;
+    hb:anatomicalDescription "The left calcaneus forms the left heel."@en ;
+    hb:functionalDescription "The left calcaneus supports the heel during standing."@en ;
+    hb:hasMesh hb:B216_mesh ;
+    hb:hasPose hb:B216_pose ;
+    hb:latinName "Calcaneus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHindfoot ;
+    hb:region "Foot"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
 
 hb:B222 a hb:AppendicularBone,
         hb:Bone ;
@@ -16678,31 +17606,9 @@ hb:R_RightOrbitalRegion a hb:AnatomicalRegion,
     rdfs:label "Right orbital region"@en ;
     hb:directPartOf hb:R_FacialRegion .
 
-hb:B121 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right triquetral"@en ;
-    hb:anatomicalDescription "The right triquetral lies on the little finger side of the right wrist."@en ;
-    hb:functionalDescription "The right triquetral helps the wrist bend towards the little finger."@en ;
-    hb:hasMesh hb:B121_mesh ;
-    hb:hasPose hb:B121_pose ;
-    hb:latinName "Os triquetrum"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightHand,
-        hb:R_RightWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
-hb:B153 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left triquetral"@en ;
-    hb:anatomicalDescription "The left triquetral lies on the little finger side of the left wrist."@en ;
-    hb:functionalDescription "The left triquetral helps the wrist bend towards the little finger."@en ;
-    hb:hasMesh hb:B153_mesh ;
-    hb:hasPose hb:B153_pose ;
-    hb:latinName "Os triquetrum"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftHand,
-        hb:R_LeftWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
+hb:RoutingPoint a owl:Class ;
+    rdfs:comment "A free path guide attached to a moving coordinate frame."@en ;
+    rdfs:subClassOf hb:PathPoint .
 
 hb:M_PalmBase a hb:MotionConstraint ;
     rdfs:label "Variable by digit · PalmBase"@en ;
@@ -16716,36 +17622,55 @@ hb:R_CranialRegion a hb:AnatomicalRegion,
     rdfs:label "Cranial region"@en ;
     hb:directPartOf hb:R_Head .
 
-hb:B180 a hb:AppendicularBone,
+hb:B115 a hb:AppendicularBone,
         hb:Bone ;
-    rdfs:label "Right femur"@en ;
-    hb:anatomicalDescription "The right femur is a long bone in the right thigh. It extends from the hip to the knee."@en ;
-    hb:functionalDescription "The right femur supports body weight. It transfers force between the hip and the knee."@en ;
-    hb:hasMesh hb:B180_mesh ;
-    hb:hasPose hb:B180_pose ;
-    hb:latinName "Femur"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightHip,
-        hb:R_RightKnee,
-        hb:R_RightThigh ;
-    hb:region "Leg"^^xsd:string ;
+    rdfs:label "Right scapula"@en ;
+    hb:anatomicalDescription "The right scapula lies on the right side of the upper back."@en ;
+    hb:functionalDescription "The right scapula provides a socket for the upper arm bone."@en ;
+    hb:hasMesh hb:B115_mesh ;
+    hb:hasPose hb:B115_pose ;
+    hb:latinName "Scapula"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightShoulder ;
+    hb:region "Shoulder"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
-hb:B211 a hb:AppendicularBone,
+hb:B121 a hb:AppendicularBone,
         hb:Bone ;
-    rdfs:label "Left femur"@en ;
-    hb:anatomicalDescription "The left femur is a long bone in the left thigh. It extends from the hip to the knee."@en ;
-    hb:functionalDescription "The left femur supports body weight. It transfers force between the hip and the knee."@en ;
-    hb:hasMesh hb:B211_mesh ;
-    hb:hasPose hb:B211_pose ;
-    hb:latinName "Femur"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftHip,
-        hb:R_LeftKnee,
-        hb:R_LeftThigh ;
-    hb:region "Leg"^^xsd:string ;
+    rdfs:label "Right triquetral"@en ;
+    hb:anatomicalDescription "The right triquetral lies on the little finger side of the right wrist."@en ;
+    hb:functionalDescription "The right triquetral helps the wrist bend towards the little finger."@en ;
+    hb:hasMesh hb:B121_mesh ;
+    hb:hasPose hb:B121_pose ;
+    hb:latinName "Os triquetrum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B147 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left scapula"@en ;
+    hb:anatomicalDescription "The left scapula lies on the left side of the upper back."@en ;
+    hb:functionalDescription "The left scapula provides a socket for the upper arm bone."@en ;
+    hb:hasMesh hb:B147_mesh ;
+    hb:hasPose hb:B147_pose ;
+    hb:latinName "Scapula"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftShoulder ;
+    hb:region "Shoulder"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:EvidenceStatus a owl:Class ;
-    rdfs:comment "How a particular claim is supported in this release."@en .
+hb:B153 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left triquetral"@en ;
+    hb:anatomicalDescription "The left triquetral lies on the little finger side of the left wrist."@en ;
+    hb:functionalDescription "The left triquetral helps the wrist bend towards the little finger."@en ;
+    hb:hasMesh hb:B153_mesh ;
+    hb:hasPose hb:B153_pose ;
+    hb:latinName "Os triquetrum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
 
 hb:B008 a hb:AxialBone,
         hb:Bone ;
@@ -16869,46 +17794,6 @@ hb:B163 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B178 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right hip bone"@en ;
-    hb:anatomicalDescription "The right hip bone forms the right side of the pelvis."@en ;
-    hb:functionalDescription "The right hip bone transfers weight to the right thigh."@en ;
-    hb:hasMesh hb:B178_mesh ;
-    hb:hasPose hb:B178_pose ;
-    hb:latinName "Os coxae"^^xsd:string ;
-    hb:memberOfRegion hb:R_Pelvis,
-        hb:R_RightHip ;
-    hb:region "Pelvis"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
-hb:B179 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left hip bone"@en ;
-    hb:anatomicalDescription "The left hip bone forms the left side of the pelvis."@en ;
-    hb:functionalDescription "The left hip bone transfers weight to the left thigh."@en ;
-    hb:hasMesh hb:B179_mesh ;
-    hb:hasPose hb:B179_pose ;
-    hb:latinName "Os coxae"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftHip,
-        hb:R_Pelvis ;
-    hb:region "Pelvis"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
-
-hb:B183 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right fibula"@en ;
-    hb:anatomicalDescription "The right fibula lies on the outer side of the right lower leg."@en ;
-    hb:functionalDescription "The right fibula stabilizes the outer side of the ankle."@en ;
-    hb:hasMesh hb:B183_mesh ;
-    hb:hasPose hb:B183_pose ;
-    hb:latinName "Fibula"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightAnkle,
-        hb:R_RightKnee,
-        hb:R_RightLeg ;
-    hb:region "Leg"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B186 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right navicular"@en ;
@@ -16932,20 +17817,6 @@ hb:B195 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
-
-hb:B214 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left fibula"@en ;
-    hb:anatomicalDescription "The left fibula lies on the outer side of the left lower leg."@en ;
-    hb:functionalDescription "The left fibula stabilizes the outer side of the ankle."@en ;
-    hb:hasMesh hb:B214_mesh ;
-    hb:hasPose hb:B214_pose ;
-    hb:latinName "Fibula"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftAnkle,
-        hb:R_LeftKnee,
-        hb:R_LeftLeg ;
-    hb:region "Leg"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
 
 hb:B217 a hb:AppendicularBone,
         hb:Bone ;
@@ -17014,34 +17885,6 @@ hb:R_RightWrist a hb:AnatomicalRegion,
     rdfs:label "Right wrist"@en ;
     hb:directPartOf hb:R_RightUpperLimb .
 
-hb:B116 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right humerus"@en ;
-    hb:anatomicalDescription "The right humerus extends from the right shoulder to the elbow."@en ;
-    hb:functionalDescription "The right humerus acts as a lever for muscles that move the arm."@en ;
-    hb:hasMesh hb:B116_mesh ;
-    hb:hasPose hb:B116_pose ;
-    hb:latinName "Humerus"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightArm,
-        hb:R_RightElbow,
-        hb:R_RightShoulder ;
-    hb:region "Arm & forearm"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
-hb:B118 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right ulna"@en ;
-    hb:anatomicalDescription "The right ulna lies on the little finger side of the right forearm."@en ;
-    hb:functionalDescription "The right ulna forms the main hinge of the elbow."@en ;
-    hb:hasMesh hb:B118_mesh ;
-    hb:hasPose hb:B118_pose ;
-    hb:latinName "Ulna"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightElbow,
-        hb:R_RightForearm,
-        hb:R_RightWrist ;
-    hb:region "Arm & forearm"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B120 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right lunate"@en ;
@@ -17080,34 +17923,6 @@ hb:B126 a hb:AppendicularBone,
         hb:R_RightWrist ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
-
-hb:B148 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left humerus"@en ;
-    hb:anatomicalDescription "The left humerus extends from the left shoulder to the elbow."@en ;
-    hb:functionalDescription "The left humerus acts as a lever for muscles that move the arm."@en ;
-    hb:hasMesh hb:B148_mesh ;
-    hb:hasPose hb:B148_pose ;
-    hb:latinName "Humerus"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftArm,
-        hb:R_LeftElbow,
-        hb:R_LeftShoulder ;
-    hb:region "Arm & forearm"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
-
-hb:B150 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left ulna"@en ;
-    hb:anatomicalDescription "The left ulna lies on the little finger side of the left forearm."@en ;
-    hb:functionalDescription "The left ulna forms the main hinge of the elbow."@en ;
-    hb:hasMesh hb:B150_mesh ;
-    hb:hasPose hb:B150_pose ;
-    hb:latinName "Ulna"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftElbow,
-        hb:R_LeftForearm,
-        hb:R_LeftWrist ;
-    hb:region "Arm & forearm"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
 
 hb:B152 a hb:AppendicularBone,
         hb:Bone ;
@@ -17148,18 +17963,31 @@ hb:B158 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B184 a hb:AppendicularBone,
+hb:B178 a hb:AppendicularBone,
         hb:Bone ;
-    rdfs:label "Right talus"@en ;
-    hb:anatomicalDescription "The right talus sits between the right lower leg and heel bone."@en ;
-    hb:functionalDescription "The right talus transfers weight from the leg to the foot."@en ;
-    hb:hasMesh hb:B184_mesh ;
-    hb:hasPose hb:B184_pose ;
-    hb:latinName "Talus"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightAnkle,
-        hb:R_RightHindfoot ;
-    hb:region "Foot"^^xsd:string ;
+    rdfs:label "Right hip bone"@en ;
+    hb:anatomicalDescription "The right hip bone forms the right side of the pelvis."@en ;
+    hb:functionalDescription "The right hip bone transfers weight to the right thigh."@en ;
+    hb:hasMesh hb:B178_mesh ;
+    hb:hasPose hb:B178_pose ;
+    hb:latinName "Os coxae"^^xsd:string ;
+    hb:memberOfRegion hb:R_Pelvis,
+        hb:R_RightHip ;
+    hb:region "Pelvis"^^xsd:string ;
     hb:side "Right"^^xsd:string .
+
+hb:B179 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left hip bone"@en ;
+    hb:anatomicalDescription "The left hip bone forms the left side of the pelvis."@en ;
+    hb:functionalDescription "The left hip bone transfers weight to the left thigh."@en ;
+    hb:hasMesh hb:B179_mesh ;
+    hb:hasPose hb:B179_pose ;
+    hb:latinName "Os coxae"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHip,
+        hb:R_Pelvis ;
+    hb:region "Pelvis"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
 
 hb:B187 a hb:AppendicularBone,
         hb:Bone ;
@@ -17197,19 +18025,6 @@ hb:B189 a hb:AppendicularBone,
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
-hb:B215 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left talus"@en ;
-    hb:anatomicalDescription "The left talus sits between the left lower leg and heel bone."@en ;
-    hb:functionalDescription "The left talus transfers weight from the leg to the foot."@en ;
-    hb:hasMesh hb:B215_mesh ;
-    hb:hasPose hb:B215_pose ;
-    hb:latinName "Talus"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftAnkle,
-        hb:R_LeftHindfoot ;
-    hb:region "Foot"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
-
 hb:B218 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left cuboid"@en ;
@@ -17245,6 +18060,9 @@ hb:B220 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_LeftMidfoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
+
+hb:EvidenceStatus a owl:Class ;
+    rdfs:comment "How a particular claim is supported in this release."@en .
 
 hb:B001 a hb:AxialBone,
         hb:Bone ;
@@ -17460,44 +18278,17 @@ hb:B041 a hb:AxialBone,
     hb:region "Spine"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
-hb:B119 a hb:AppendicularBone,
+hb:B184 a hb:AppendicularBone,
         hb:Bone ;
-    rdfs:label "Right scaphoid"@en ;
-    hb:anatomicalDescription "The right scaphoid lies on the thumb side of the right wrist."@en ;
-    hb:functionalDescription "The right scaphoid helps transfer loads from the hand to the forearm."@en ;
-    hb:hasMesh hb:B119_mesh ;
-    hb:hasPose hb:B119_pose ;
-    hb:latinName "Os scaphoideum"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightHand,
-        hb:R_RightWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
-hb:B151 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left scaphoid"@en ;
-    hb:anatomicalDescription "The left scaphoid lies on the thumb side of the left wrist."@en ;
-    hb:functionalDescription "The left scaphoid helps transfer loads from the hand to the forearm."@en ;
-    hb:hasMesh hb:B151_mesh ;
-    hb:hasPose hb:B151_pose ;
-    hb:latinName "Os scaphoideum"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftHand,
-        hb:R_LeftWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
-
-hb:B182 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right tibia"@en ;
-    hb:anatomicalDescription "The right tibia is the larger bone of the right lower leg."@en ;
-    hb:functionalDescription "The right tibia transfers body weight from the knee to the ankle."@en ;
-    hb:hasMesh hb:B182_mesh ;
-    hb:hasPose hb:B182_pose ;
-    hb:latinName "Tibia"^^xsd:string ;
+    rdfs:label "Right talus"@en ;
+    hb:anatomicalDescription "The right talus sits between the right lower leg and heel bone."@en ;
+    hb:functionalDescription "The right talus transfers weight from the leg to the foot."@en ;
+    hb:hasMesh hb:B184_mesh ;
+    hb:hasPose hb:B184_pose ;
+    hb:latinName "Talus"^^xsd:string ;
     hb:memberOfRegion hb:R_RightAnkle,
-        hb:R_RightKnee,
-        hb:R_RightLeg ;
-    hb:region "Leg"^^xsd:string ;
+        hb:R_RightHindfoot ;
+    hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
 hb:B190 a hb:AppendicularBone,
@@ -17512,18 +18303,17 @@ hb:B190 a hb:AppendicularBone,
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
-hb:B213 a hb:AppendicularBone,
+hb:B215 a hb:AppendicularBone,
         hb:Bone ;
-    rdfs:label "Left tibia"@en ;
-    hb:anatomicalDescription "The left tibia is the larger bone of the left lower leg."@en ;
-    hb:functionalDescription "The left tibia transfers body weight from the knee to the ankle."@en ;
-    hb:hasMesh hb:B213_mesh ;
-    hb:hasPose hb:B213_pose ;
-    hb:latinName "Tibia"^^xsd:string ;
+    rdfs:label "Left talus"@en ;
+    hb:anatomicalDescription "The left talus sits between the left lower leg and heel bone."@en ;
+    hb:functionalDescription "The left talus transfers weight from the leg to the foot."@en ;
+    hb:hasMesh hb:B215_mesh ;
+    hb:hasPose hb:B215_pose ;
+    hb:latinName "Talus"^^xsd:string ;
     hb:memberOfRegion hb:R_LeftAnkle,
-        hb:R_LeftKnee,
-        hb:R_LeftLeg ;
-    hb:region "Leg"^^xsd:string ;
+        hb:R_LeftHindfoot ;
+    hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B221 a hb:AppendicularBone,
@@ -17578,6 +18368,33 @@ hb:B020 a hb:AxialBone,
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
+hb:B116 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right humerus"@en ;
+    hb:anatomicalDescription "The right humerus extends from the right shoulder to the elbow."@en ;
+    hb:functionalDescription "The right humerus acts as a lever for muscles that move the arm."@en ;
+    hb:hasMesh hb:B116_mesh ;
+    hb:hasPose hb:B116_pose ;
+    hb:latinName "Humerus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightArm,
+        hb:R_RightElbow,
+        hb:R_RightShoulder ;
+    hb:region "Arm & forearm"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B119 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right scaphoid"@en ;
+    hb:anatomicalDescription "The right scaphoid lies on the thumb side of the right wrist."@en ;
+    hb:functionalDescription "The right scaphoid helps transfer loads from the hand to the forearm."@en ;
+    hb:hasMesh hb:B119_mesh ;
+    hb:hasPose hb:B119_pose ;
+    hb:latinName "Os scaphoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
 hb:B128 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second metacarpal bone"@en ;
@@ -17601,6 +18418,33 @@ hb:B130 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightPalm ;
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
+
+hb:B148 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left humerus"@en ;
+    hb:anatomicalDescription "The left humerus extends from the left shoulder to the elbow."@en ;
+    hb:functionalDescription "The left humerus acts as a lever for muscles that move the arm."@en ;
+    hb:hasMesh hb:B148_mesh ;
+    hb:hasPose hb:B148_pose ;
+    hb:latinName "Humerus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftArm,
+        hb:R_LeftElbow,
+        hb:R_LeftShoulder ;
+    hb:region "Arm & forearm"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
+
+hb:B151 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left scaphoid"@en ;
+    hb:anatomicalDescription "The left scaphoid lies on the thumb side of the left wrist."@en ;
+    hb:functionalDescription "The left scaphoid helps transfer loads from the hand to the forearm."@en ;
+    hb:hasMesh hb:B151_mesh ;
+    hb:hasPose hb:B151_pose ;
+    hb:latinName "Os scaphoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
 
 hb:B160 a hb:AppendicularBone,
         hb:Bone ;
@@ -17626,6 +18470,34 @@ hb:B162 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
+hb:B180 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right femur"@en ;
+    hb:anatomicalDescription "The right femur is a long bone in the right thigh. It extends from the hip to the knee."@en ;
+    hb:functionalDescription "The right femur supports body weight. It transfers force between the hip and the knee."@en ;
+    hb:hasMesh hb:B180_mesh ;
+    hb:hasPose hb:B180_pose ;
+    hb:latinName "Femur"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHip,
+        hb:R_RightKnee,
+        hb:R_RightThigh ;
+    hb:region "Leg"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B183 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right fibula"@en ;
+    hb:anatomicalDescription "The right fibula lies on the outer side of the right lower leg."@en ;
+    hb:functionalDescription "The right fibula stabilizes the outer side of the ankle."@en ;
+    hb:hasMesh hb:B183_mesh ;
+    hb:hasPose hb:B183_pose ;
+    hb:latinName "Fibula"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightAnkle,
+        hb:R_RightKnee,
+        hb:R_RightLeg ;
+    hb:region "Leg"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
 hb:B192 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right second metatarsal bone"@en ;
@@ -17637,6 +18509,34 @@ hb:B192 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_RightForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Right"^^xsd:string .
+
+hb:B211 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left femur"@en ;
+    hb:anatomicalDescription "The left femur is a long bone in the left thigh. It extends from the hip to the knee."@en ;
+    hb:functionalDescription "The left femur supports body weight. It transfers force between the hip and the knee."@en ;
+    hb:hasMesh hb:B211_mesh ;
+    hb:hasPose hb:B211_pose ;
+    hb:latinName "Femur"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHip,
+        hb:R_LeftKnee,
+        hb:R_LeftThigh ;
+    hb:region "Leg"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
+
+hb:B214 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left fibula"@en ;
+    hb:anatomicalDescription "The left fibula lies on the outer side of the left lower leg."@en ;
+    hb:functionalDescription "The left fibula stabilizes the outer side of the ankle."@en ;
+    hb:hasMesh hb:B214_mesh ;
+    hb:hasPose hb:B214_pose ;
+    hb:latinName "Fibula"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftAnkle,
+        hb:R_LeftKnee,
+        hb:R_LeftLeg ;
+    hb:region "Leg"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
 
 hb:B223 a hb:AppendicularBone,
         hb:Bone ;
@@ -17659,6 +18559,34 @@ hb:M_FootBase a hb:MotionConstraint ;
 
 hb:MotionBenchmark a owl:Class ;
     rdfs:comment "A population statistic in degrees, independent of subject limits."@en .
+
+hb:B118 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right ulna"@en ;
+    hb:anatomicalDescription "The right ulna lies on the little finger side of the right forearm."@en ;
+    hb:functionalDescription "The right ulna forms the main hinge of the elbow."@en ;
+    hb:hasMesh hb:B118_mesh ;
+    hb:hasPose hb:B118_pose ;
+    hb:latinName "Ulna"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightElbow,
+        hb:R_RightForearm,
+        hb:R_RightWrist ;
+    hb:region "Arm & forearm"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B150 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left ulna"@en ;
+    hb:anatomicalDescription "The left ulna lies on the little finger side of the left forearm."@en ;
+    hb:functionalDescription "The left ulna forms the main hinge of the elbow."@en ;
+    hb:hasMesh hb:B150_mesh ;
+    hb:hasPose hb:B150_pose ;
+    hb:latinName "Ulna"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftElbow,
+        hb:R_LeftForearm,
+        hb:R_LeftWrist ;
+    hb:region "Arm & forearm"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
 
 hb:LandmarkTarget a owl:Class ;
     rdfs:comment "A named surface to identify on a bone. Its coordinates may be unknown."@en .
@@ -17689,6 +18617,19 @@ hb:B117 a hb:AppendicularBone,
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
+hb:B125 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right capitate"@en ;
+    hb:anatomicalDescription "The right capitate lies in the centre of the right wrist."@en ;
+    hb:functionalDescription "The right capitate transfers force through the wrist."@en ;
+    hb:hasMesh hb:B125_mesh ;
+    hb:hasPose hb:B125_pose ;
+    hb:latinName "Os capitatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
 hb:B149 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left radius"@en ;
@@ -17703,19 +18644,6 @@ hb:B149 a hb:AppendicularBone,
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B125 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right capitate"@en ;
-    hb:anatomicalDescription "The right capitate lies in the centre of the right wrist."@en ;
-    hb:functionalDescription "The right capitate transfers force through the wrist."@en ;
-    hb:hasMesh hb:B125_mesh ;
-    hb:hasPose hb:B125_pose ;
-    hb:latinName "Os capitatum"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightHand,
-        hb:R_RightWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B157 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left capitate"@en ;
@@ -17727,6 +18655,34 @@ hb:B157 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_LeftHand,
         hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
+
+hb:B182 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right tibia"@en ;
+    hb:anatomicalDescription "The right tibia is the larger bone of the right lower leg."@en ;
+    hb:functionalDescription "The right tibia transfers body weight from the knee to the ankle."@en ;
+    hb:hasMesh hb:B182_mesh ;
+    hb:hasPose hb:B182_pose ;
+    hb:latinName "Tibia"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightAnkle,
+        hb:R_RightKnee,
+        hb:R_RightLeg ;
+    hb:region "Leg"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B213 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left tibia"@en ;
+    hb:anatomicalDescription "The left tibia is the larger bone of the left lower leg."@en ;
+    hb:functionalDescription "The left tibia transfers body weight from the knee to the ankle."@en ;
+    hb:hasMesh hb:B213_mesh ;
+    hb:hasPose hb:B213_pose ;
+    hb:latinName "Tibia"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftAnkle,
+        hb:R_LeftKnee,
+        hb:R_LeftLeg ;
+    hb:region "Leg"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
 hb:B030 a hb:AxialBone,
@@ -17915,6 +18871,13 @@ hb:B007 a hb:AxialBone,
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
+hb:Illustrative a hb:EvidenceStatus ;
+    rdfs:comment "An author-selected geometric model with no subject-specific measurement."@en .
+
+hb:Ligament a owl:Class ;
+    rdfs:comment "A ligament or a specified bundle represented by a centreline."@en ;
+    rdfs:subClassOf hb:TissuePath .
+
 hb:M_Unresolved a hb:MotionConstraint ;
     rdfs:label "Unclassified · Unresolved"@en ;
     hb:motionEvidence hb:Unknown ;
@@ -17925,6 +18888,9 @@ hb:MotionConstraint a owl:Class ;
 
 hb:Reviewed a hb:EvidenceStatus ;
     rdfs:comment "Checked against a cited general anatomical source."@en .
+
+hb:TissuePath a owl:Class ;
+    rdfs:comment "An ordered, bone-relative representation of one tissue or bundle."@en .
 
 hb:M_Flexion a hb:MotionConstraint ;
     rdfs:label "Hinge · Flexion"@en ;
@@ -17941,12 +18907,20 @@ hb:M_Rib a hb:MotionConstraint ;
     hb:motionFamily "Coupled rib movement"^^xsd:string ;
     hb:principalMotion "Respiratory excursion"^^xsd:string .
 
+hb:Attachment a owl:Class ;
+    rdfs:comment "A proposed surface point for a named attachment area."@en ;
+    rdfs:subClassOf hb:PathPoint ;
+    owl:disjointWith hb:RoutingPoint .
+
 hb:M_Suture a hb:MotionConstraint ;
     rdfs:label "Fixed in the adult model · Suture"@en ;
     rdfs:seeAlso <https://openstax.org/books/anatomy-and-physiology/pages/9-2-fibrous-joints> ;
     hb:motionEvidence hb:Reviewed ;
     hb:motionFamily "Fixed in the adult model"^^xsd:string ;
     hb:principalMotion "No gross motion"^^xsd:string .
+
+hb:PathPoint a owl:Class ;
+    rdfs:comment "An ordered control point in its host bone's local frame."@en .
 
 hb:AxialBone a owl:Class ;
     rdfs:comment "A bone of the head, neck or trunk in the axial inventory."@en ;

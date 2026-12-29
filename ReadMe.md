@@ -10,3 +10,7 @@
 - `methodology.md` records ontology engineering decisions and limitations.
 - `Requirements.md` lists dependencies, their uses and build instructions.
 - `daily report/` contains dated project journal entries.
+
+## Movement
+
+Open **Movement** for a separate 3D view. Select a side, joint and tissue. Turn the model by dragging, zoom with the wheel and choose **Fit** after isolating a structure. CQ231–233 expose ligaments, attachment sites and paths. These are illustrative estimates for selected regions.
