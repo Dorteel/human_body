@@ -14,3 +14,5 @@
 ## Movement
 
 Open **Movement** for a separate 3D view. Select a side, joint and tissue. Turn the model by dragging, zoom with the wheel and choose **Fit** after isolating a structure. CQ231–233 expose ligaments, attachment sites and paths. These are illustrative estimates for selected regions.
+
+The muscle layer adds selected bilateral heads and illustrative terminal tendons. In **Movement**, select a path to see its action and attachments. Use **Only selected path** to disentangle overlapping structures. CQ234–236 cover paths and terminal segments.

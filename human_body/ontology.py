@@ -5,9 +5,11 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "3.0"
+VERSION = "4.0"
 
 CLASSES = {
+    "MusclePath":       "A muscle or selected head represented along one line of action.",
+    "TendonSegment":    "The schematic terminal part of a muscle path, possibly shared anatomically.",
     "TissuePath":       "An ordered, bone-relative representation of one tissue or bundle.",
     "Ligament":         "A ligament or a specified bundle represented by a centreline.",
     "PathPoint":        "An ordered control point in its host bone's local frame.",
@@ -53,6 +55,8 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "terminalTendon":  ("MusclePath", "TendonSegment"),
+    "tendonEndpoint":  ("TendonSegment", "Attachment"),
     "spansGroup":      ("TissuePath", "JointComplex"),
     "hasPathPoint":    ("TissuePath", "PathPoint"),
     "pathFrame":       ("PathPoint",  "Bone"),
@@ -81,6 +85,7 @@ OBJECTS = {
 }
 
 DATA = {
+    "terminalFraction": ("TendonSegment", XSD.decimal),
     "actionText":      ("TissuePath", XSD.string),
     "displayRadiusMm": ("TissuePath", XSD.double),
     "pathLengthMm":    ("TissuePath", XSD.double),
@@ -146,6 +151,10 @@ def blueprint():
     graph.add((H.RoutingPoint, RDFS.subClassOf, H.PathPoint))
     graph.add((H.Attachment, OWL.disjointWith, H.RoutingPoint))
     graph.add((H.pathFrame, RDF.type, OWL.FunctionalProperty))
+    graph.add((H.MusclePath, RDFS.subClassOf, H.TissuePath))
+    graph.add((H.MusclePath, OWL.disjointWith, H.Ligament))
+    graph.add((H.terminalTendon, RDF.type, OWL.FunctionalProperty))
+    graph.add((H.tendonEndpoint, RDF.type, OWL.FunctionalProperty))
     return graph
 
 

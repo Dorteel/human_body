@@ -119,7 +119,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
+        require(row["kind"] in ("bone", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -284,7 +284,7 @@ def add_tissues(graph, rows, surfaces):
     graph.add((H.Illustrative, RDFS.comment, Literal(
         "An author-selected geometric model with no subject-specific measurement.", lang="en"
     )))
-    tissue_types = {"ligament": H.Ligament}
+    tissue_types = {"ligament": H.Ligament, "muscle": H.MusclePath}
     for row in rows:
         kind = row["kind"]
         if kind not in tissue_types:
@@ -325,6 +325,14 @@ def add_tissues(graph, rows, surfaces):
             add_literal(graph, point, "pathOrder", order)
             add_vector(graph, point, "pathLocalXMm pathLocalYMm pathLocalZMm", local)
             positions.append(reference_point(indexed[frame], local))
+        if kind == "muscle":
+            fraction = row["tendonFraction"]
+            require(0 < float(fraction) < 1, key)
+            tendon = H[key + "_terminal"]
+            graph.add((tissue, H.terminalTendon, tendon))
+            graph.add((tendon, RDF.type, H.TendonSegment))
+            graph.add((tendon, H.tendonEndpoint, H[f"{key}_P{len(path)}"]))
+            add_literal(graph, tendon, "terminalFraction", fraction)
         lengths = [math.dist(a, b) for a, b in pairwise(positions)]
         require(min(lengths) > 0 and sum(lengths) < 1000, key)
         add_literal(graph, tissue, "pathLengthMm", round(sum(lengths), 3))
@@ -409,6 +417,12 @@ def build():
 
     catalogue = export_catalogue(parsed)
     verify_joint_layer(parsed, catalogue)
+    require(len(set(parsed.subjects(RDF.type, H.MusclePath))) == 46, "Muscle inventory")
+    for muscle in parsed.subjects(RDF.type, H.MusclePath):
+        tendon = parsed.value(muscle, H.terminalTendon, any=False)
+        endpoint = parsed.value(tendon, H.tendonEndpoint, any=False)
+        require((muscle, H.hasPathPoint, endpoint) in parsed, muscle)
+        require((endpoint, RDF.type, H.Attachment) in parsed, muscle)
     require(len(set(parsed.subjects(RDF.type, H.Ligament))) == 28, "Ligament inventory")
     for tissue in parsed.subjects(RDF.type, H.TissuePath):
         path = set(parsed.objects(tissue, H.hasPathPoint))

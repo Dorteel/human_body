@@ -433,6 +433,45 @@ QUESTIONS = (
         parameter   = Parameter("bone", "Bone", "B148", incoming="pathFrame"),
     ),
 
+    Question(
+        number      = 234,
+        title       = "Which muscle paths cross the {complex}?",
+        result_type = "muscles",
+        sparql      = """
+            SELECT ?path ?name ?action WHERE {
+              ?path a hb:MusclePath ; hb:spansGroup hb:{complex} ;
+                    rdfs:label ?name ; hb:actionText ?action .
+            } ORDER BY ?name
+        """,
+        parameter   = Parameter("complex", "JointComplex", "C_LeftElbow", incoming="spansGroup"),
+        focus       = "complex",
+    ),
+
+    Question(
+        number      = 235,
+        title       = "Where does the modelled tendon of the {muscle} end?",
+        result_type = "tendon",
+        sparql      = """
+            SELECT ?tendon ?bone ?site ?fraction WHERE {
+              hb:{muscle} hb:terminalTendon ?tendon .
+              ?tendon hb:tendonEndpoint ?p ; hb:terminalFraction ?fraction .
+              ?p hb:pathFrame ?bone ; rdfs:label ?site .
+            }
+        """,
+        parameter   = Parameter("muscle", "MusclePath", "U_LeftBiceps"),
+    ),
+
+    Question(
+        number      = 236,
+        title       = "Which modelled muscles cross more than one joint group?",
+        result_type = "multi-joint paths",
+        sparql      = """
+            SELECT ?path ?name (COUNT(?group) AS ?groups) WHERE {
+              ?path a hb:MusclePath ; hb:spansGroup ?group ; rdfs:label ?name .
+            } GROUP BY ?path ?name HAVING (COUNT(?group) > 1) ORDER BY ?name
+        """,
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]

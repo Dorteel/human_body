@@ -539,3 +539,33 @@ I chose approximate areas by inspecting reference coordinates and projected cand
 ### 7. Individuals
 
 The 28 paths represent 14 bilateral examples. Select **Movement → Elbow** and compare the two collateral bundles. Toggle translucent bones and inspect each endpoint. The [elbow review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8258984/) and [instability review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5821063/) inform the descriptions. For other regions follow the links in the inspector. At the knee, the fibular collateral path reaches the fibula even though the tibiofemoral component has only two bones.
+
+## v4.0 · Phase 3 · Muscles and tendons
+
+### 1. Scope and questions
+
+CQ234 asks which muscle paths span a joint group. CQ235 traces a terminal tendon to its destination. CQ236 finds paths that cross several groups. Start with major limb examples, including individual heads. Axial muscles, most intrinsic hand and foot muscles, fascia and detailed wrapping surfaces remain outside this set.
+
+### 2. Local reuse
+
+Reuse v3.0 tissue paths, attachment points, bone frames, joint groups and evidence. The [arm](https://www.kenhub.com/en/library/anatomy/arm-muscles), [hip and thigh](https://www.kenhub.com/en/library/anatomy/hip-and-thigh-muscles) and [leg](https://www.kenhub.com/en/library/anatomy/leg-muscles) references describe anatomy. Their terminology systems are not imported.
+
+### 3. Terms
+
+The first anchor represents an origin area. The last represents the insertion of the modelled path. The path between the two may cross several joints. A muscle belly tapers into a terminal tendon segment.
+
+### 4. Classes
+
+MusclePath specializes TissuePath. TendonSegment describes part of that representation. Two paths may share a tendon in the body. The separate terminal segments in the model do not establish distinct anatomical tendons.
+
+### 5. Properties
+
+Each path has one or more spansGroup links and a functional description. The terminalTendon points to its terminalFraction and tendonEndpoint. For the quadriceps paths the endpoint is on the patella. The patellar ligament continues separately to the tibia.
+
+### 6. Facets and checks
+
+The endpoint tests from v3.0 apply. Radius, routing points and terminal fraction are illustrative design values. Every terminal fraction lies strictly between zero and one. The mesh sweeps circular rings along the path and tapers them by distance. Volume, force capacity, fibre direction and activation cannot be inferred from this shape.
+
+### 7. Individuals
+
+A pair of 23-path sets gives 46 paths and 46 terminal segments. At the left elbow select the short head of biceps brachii. Inspect its scapular and radial endpoints. At the shoulder the same path retains its ID. At the ankle compare gastrocnemius and soleus. Their lines both reach the calcaneus. The drawing omits the detailed architecture of the shared Achilles tendon.
