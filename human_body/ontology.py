@@ -5,9 +5,10 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "8.0"
+VERSION = "8.1"
 
 CLASSES = {
+    "SkinPatch":        "A connected part of the skin below a reference cut.",
     "Movement":         "A replayable single-guide cycle under stated model conditions.",
     "LoadModel":        "Illustrative masses and offsets for one driven chain.",
     "ForcePolicy":      "The scalar assumptions for a hypothetical mechanics demonstration.",
@@ -62,6 +63,8 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "hasSkinPatch":    ("SkinEnvelope", "SkinPatch"),
+    "patchDriver":     ("SkinPatch", "Bone"),
     "followsGuide":    ("Movement", "HingeGuide"),
     "hasSample":       ("Movement", "LoadSample"),
     "includesPath":    ("Movement", "TissuePath"),
@@ -108,6 +111,8 @@ OBJECTS = {
 }
 
 DATA = {
+    "patchVertices":   ("SkinPatch", XSD.positiveInteger),
+    "cutHeightMm":     ("SkinPatch", XSD.double),
     "modelVersion":   ("Movement", XSD.string),
     "durationSec":    ("Movement", XSD.double),
     "addedKg":        ("Movement", XSD.double),

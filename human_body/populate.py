@@ -338,6 +338,59 @@ def add_tissues(graph, rows, surfaces):
         add_literal(graph, tissue, "pathLengthMm", round(sum(lengths), 3))
 
 
+def skin_patches(payload, count):
+    """Segment this reference surface by connectivity, independently of its frame assignments."""
+    positions = list(struct.iter_unpack("<hhh", payload[:6 * count]))
+    below = {i for i, (_, y, _) in enumerate(positions) if y < 220 * 20}
+    neighbours = {i: set() for i in below}
+    for face in struct.iter_unpack("<HHH", payload[9 * count:]):
+        members = below.intersection(face)
+        for i in members:
+            neighbours[i].update(members)
+    patches = {}
+    while below:
+        pending = [below.pop()]
+        patch = set(pending)
+        while pending:
+            found = neighbours[pending.pop()] & below
+            below.difference_update(found)
+            patch.update(found)
+            pending.extend(found)
+        xs = [positions[i][0] for i in patch]
+        name = "LeftArm" if min(xs) > 0 else "RightArm" if max(xs) < 0 else "Central"
+        require(name not in patches, "Unexpected skin island")
+        patches[name] = patch
+    require(set(patches) == {"LeftArm", "RightArm", "Central"}, "Reference cut needs review")
+    return patches
+
+
+def verify_skin_patches(graph, node, payload, count):
+    """Check all guides, including half-angle followers, against the independently cut patches."""
+    bindings = list(struct.iter_unpack("BBB", payload[6 * count:9 * count]))
+    for name, vertices in skin_patches(payload, count).items():
+        patch = H["Patch_" + name]
+        frames = {H[f"B{key:03}"] for i in vertices for key in bindings[i][:2] if key}
+        if name != "Central":
+            require(all(bindings[i][0] and bindings[i][1] or
+                        (bindings[i][2] == 0 and bindings[i][1]) for i in vertices),
+                    "Stationary binding on " + name)
+            shoulder = H["H_" + name.removesuffix("Arm") + "Shoulder"]
+            require(frames <= set(graph.objects(shoulder, H.drivesBone)), name)
+        for side in ("Left", "Right"):
+            for group in ("Shoulder", "Elbow", "Wrist", "Hip", "Knee", "Ankle"):
+                guide = H["H_" + side + group]
+                moving = set(graph.objects(guide, H.drivesBone)) | set(graph.objects(guide, H.halfAngleBone))
+                require(moving, guide)
+                expected = side + "Arm" if group in ("Shoulder", "Elbow", "Wrist") else "Central"
+                require(bool(moving & frames) == (expected == name), f"{guide} affects wrong patch {name}")
+        graph.add((node, H.hasSkinPatch, patch))
+        graph.add((patch, RDF.type, H.SkinPatch))
+        add_literal(graph, patch, "cutHeightMm", 220)
+        add_literal(graph, patch, "patchVertices", len(vertices))
+        for frame in sorted(frames):
+            graph.add((patch, H.patchDriver, frame))
+
+
 def add_cover(graph, rows, bones):
     """Validate a closed triangulation and the two frame weights per vertex."""
     cover, = (r for r in rows if r["kind"] == "skin")
@@ -370,6 +423,7 @@ def add_cover(graph, rows, bones):
             require(edge not in edges, "Duplicate directed edge")
             edges.add(edge)
     require(len(used) == count and all((b, a) in edges for a, b in edges), "Open cover")
+    verify_skin_patches(graph, node, payload, count)
 
 
 def add_hinges(graph, rows):
@@ -690,7 +744,7 @@ def build():
             estimates = set(parsed.objects(sample, H.hasEstimate))
             require({parsed.value(e, H.forPath) for e in estimates} == paths, sample)
             require(len(estimates) == len(paths), sample)
-    require(len(set(parsed.subjects(RDF.type, H.MusclePath))) == 46, "Muscle inventory")
+    require(len(set(parsed.subjects(RDF.type, H.MusclePath))) == 46, "Reference muscle path set")
     for muscle in parsed.subjects(RDF.type, H.MusclePath):
         tendon = parsed.value(muscle, H.terminalTendon, any=False)
         endpoint = parsed.value(tendon, H.tendonEndpoint, any=False)

@@ -697,3 +697,35 @@ The library includes two loads for every guide. Require exactly one estimate per
 ### 7. Individuals
 
 Move_LeftElbow_0 and Move_LeftElbow_2 differ by 2 kg. Select each in Movement to compare them. The 24 built-in cycles are populated in the graph on every build. Save retains custom settings in this browser when available. Export writes an independent file with sample values. Import checks the model version and local input bounds and recomputes from the settings. It ignores supplied sample values. Imported and saved cycles stay local to the viewer and leave the reference graph unchanged.
+
+## v8.1 · Review after the first playback
+
+### 1. Scope and competency questions
+
+Mark observed that moving an arm pulled the thigh and that many muscles were absent. This cycle asks which bone frames can move each of three separate skin patches below a cut through the reference model (CQ247), and how many muscle paths are recorded at each joint group, including groups with none (CQ248). The scope is a binding repair and coverage audit. The muscle inventory is incomplete.
+
+### 2. Local reuse
+
+Reuse v8.0 SkinEnvelope, Bone, HingeGuide, JointComplex and MusclePath. Keep the geometry, reference frame, movements and load assumptions unchanged. Use only the existing local graph and source mesh.
+
+### 3. Terms
+
+A patch is a connected portion of the skin mesh below a specified reference height. A driver is a bone frame with nonzero weight on at least one vertex. An unweighted world frame remains stationary. A path count describes this dataset. A count of zero leaves the anatomy open.
+
+### 4. Classes
+
+SkinPatch identifies a portion of the existing SkinEnvelope. Its boundary depends on this mesh and cut. It carries no claim about anatomical region boundaries. MusclePath continues to describe one modelled route, which can represent a head or part of a muscle.
+
+### 5. Properties
+
+The envelope hasSkinPatch links lead to the patches. Each records its cut height in millimetres, vertex count and patchDriver links. Each MusclePath may span several groups. Start the coverage query at every group and count distinct paths so the result includes empty groups.
+
+### 6. Facets and checks
+
+Keep vertices strictly below Y = 220 mm and the mesh edges joining them. At this height the left and right distal arms are separate from the central surface. Determine component membership from connectivity and reference positions before inspecting the weights. Require two lateral patches, one central patch and no extra islands. Check the lateral drivers against the corresponding shoulder chain and exclude both arm chains from the central patch. Reject any lower-limb guide that can influence either arm patch. Also test playback away from zero, where a return-to-rest check would miss the error.
+
+### 7. Individuals and acceptance
+
+The three reference patches contain 2,514 left arm vertices, 2,473 right arm vertices and 11,937 central vertices. The old width threshold captured 210 thigh vertices and missed 273 arm vertices. Assign the former to their own femur. Restore the forearm and elbow blend on the latter. This check is specific to the separated patches below the cut. For a different surface, review the cut and expected components again.
+
+The existing 46 pathways cover selected examples in 12 of 113 browsing groups. Neither that count nor a successful query establishes complete anatomical coverage. The next muscle iteration needs a separately justified inventory, stable identities for muscles and their parts, and an explicit account of omissions and unresolved placements.

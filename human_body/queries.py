@@ -600,6 +600,31 @@ QUESTIONS = (
         parameter   = Parameter("cycle", "Movement", "Move_LeftElbow_2"),
     ),
 
+    Question(
+        number      = 247,
+        title       = "Which bone frames move each skin patch below the reference cut?",
+        result_type = "skin patches",
+        sparql      = """
+            SELECT ?patch ?cutMm ?vertices ?bone ?name WHERE {
+              hb:Cover hb:hasSkinPatch ?patch .
+              ?patch hb:cutHeightMm ?cutMm ; hb:patchVertices ?vertices ; hb:patchDriver ?bone .
+              ?bone rdfs:label ?name .
+            } ORDER BY ?patch ?bone
+        """,
+    ),
+
+    Question(
+        number      = 248,
+        title       = "How many muscle paths are recorded at each joint group, including zero?",
+        result_type = "path coverage",
+        sparql      = """
+            SELECT ?group ?name (COUNT(DISTINCT ?path) AS ?paths) WHERE {
+              ?group a hb:JointComplex ; rdfs:label ?name .
+              OPTIONAL { ?path a hb:MusclePath ; hb:spansGroup ?group }
+            } GROUP BY ?group ?name ORDER BY ?name
+        """,
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]

@@ -5,13 +5,16 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://github.com/Dorteel/human_body> a owl:Ontology ;
-    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/8.0> ;
-    owl:versionInfo "8.0" .
+    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/8.1> ;
+    owl:versionInfo "8.1" .
 
 hb:Cover a hb:SkinEnvelope ;
     rdfs:label "Reference skin envelope"@en ;
     hb:coverEvidence hb:Illustrative ;
     hb:coversRegion hb:R_HumanBody ;
+    hb:hasSkinPatch hb:Patch_Central,
+        hb:Patch_LeftArm,
+        hb:Patch_RightArm ;
     hb:shellSource "Local reference loft, 3 mm grid"^^xsd:string ;
     hb:shellTriangles "49000"^^xsd:positiveInteger ;
     hb:shellVertices "24502"^^xsd:positiveInteger ;
@@ -44,7 +47,7 @@ hb:Move_LeftAnkle_0 a hb:Movement ;
         hb:U_LeftGastrocnemius,
         hb:U_LeftSoleus,
         hb:U_LeftTibialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -64,7 +67,7 @@ hb:Move_LeftAnkle_2 a hb:Movement ;
         hb:U_LeftGastrocnemius,
         hb:U_LeftSoleus,
         hb:U_LeftTibialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -88,7 +91,7 @@ hb:Move_LeftElbow_0 a hb:Movement ;
         hb:U_LeftFCU,
         hb:U_LeftTriceps,
         hb:U_LeftTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1e+02 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -112,7 +115,7 @@ hb:Move_LeftElbow_2 a hb:Movement ;
         hb:U_LeftFCU,
         hb:U_LeftTriceps,
         hb:U_LeftTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1e+02 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -133,7 +136,7 @@ hb:Move_LeftHip_0 a hb:Movement ;
         hb:U_LeftRectus,
         hb:U_LeftSartorius,
         hb:U_LeftSemitendinosus ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 6.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -154,7 +157,7 @@ hb:Move_LeftHip_2 a hb:Movement ;
         hb:U_LeftRectus,
         hb:U_LeftSartorius,
         hb:U_LeftSemitendinosus ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 6.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -180,7 +183,7 @@ hb:Move_LeftKnee_0 a hb:Movement ;
         hb:U_LeftSemitendinosus,
         hb:U_LeftVastusLateralis,
         hb:U_LeftVastusMedialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 8e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -206,7 +209,7 @@ hb:Move_LeftKnee_2 a hb:Movement ;
         hb:U_LeftSemitendinosus,
         hb:U_LeftVastusLateralis,
         hb:U_LeftVastusMedialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 8e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -227,7 +230,7 @@ hb:Move_LeftShoulder_0 a hb:Movement ;
         hb:U_LeftInfraspinatus,
         hb:U_LeftSupraspinatus,
         hb:U_LeftTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 7e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -248,7 +251,7 @@ hb:Move_LeftShoulder_2 a hb:Movement ;
         hb:U_LeftInfraspinatus,
         hb:U_LeftSupraspinatus,
         hb:U_LeftTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 7e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -267,7 +270,7 @@ hb:Move_LeftWrist_0 a hb:Movement ;
         hb:U_LeftECRL,
         hb:U_LeftFCR,
         hb:U_LeftFCU ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 4e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -286,7 +289,7 @@ hb:Move_LeftWrist_2 a hb:Movement ;
         hb:U_LeftECRL,
         hb:U_LeftFCR,
         hb:U_LeftFCU ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 4e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -306,7 +309,7 @@ hb:Move_RightAnkle_0 a hb:Movement ;
         hb:U_RightGastrocnemius,
         hb:U_RightSoleus,
         hb:U_RightTibialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -326,7 +329,7 @@ hb:Move_RightAnkle_2 a hb:Movement ;
         hb:U_RightGastrocnemius,
         hb:U_RightSoleus,
         hb:U_RightTibialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -350,7 +353,7 @@ hb:Move_RightElbow_0 a hb:Movement ;
         hb:U_RightFCU,
         hb:U_RightTriceps,
         hb:U_RightTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1e+02 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -374,7 +377,7 @@ hb:Move_RightElbow_2 a hb:Movement ;
         hb:U_RightFCU,
         hb:U_RightTriceps,
         hb:U_RightTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 1e+02 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -395,7 +398,7 @@ hb:Move_RightHip_0 a hb:Movement ;
         hb:U_RightRectus,
         hb:U_RightSartorius,
         hb:U_RightSemitendinosus ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 6.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -416,7 +419,7 @@ hb:Move_RightHip_2 a hb:Movement ;
         hb:U_RightRectus,
         hb:U_RightSartorius,
         hb:U_RightSemitendinosus ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 6.5e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -442,7 +445,7 @@ hb:Move_RightKnee_0 a hb:Movement ;
         hb:U_RightSemitendinosus,
         hb:U_RightVastusLateralis,
         hb:U_RightVastusMedialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 8e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -468,7 +471,7 @@ hb:Move_RightKnee_2 a hb:Movement ;
         hb:U_RightSemitendinosus,
         hb:U_RightVastusLateralis,
         hb:U_RightVastusMedialis ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 8e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -489,7 +492,7 @@ hb:Move_RightShoulder_0 a hb:Movement ;
         hb:U_RightInfraspinatus,
         hb:U_RightSupraspinatus,
         hb:U_RightTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 7e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -510,7 +513,7 @@ hb:Move_RightShoulder_2 a hb:Movement ;
         hb:U_RightInfraspinatus,
         hb:U_RightSupraspinatus,
         hb:U_RightTricepsLong ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 7e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -529,7 +532,7 @@ hb:Move_RightWrist_0 a hb:Movement ;
         hb:U_RightECRL,
         hb:U_RightFCR,
         hb:U_RightFCU ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 4e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -548,7 +551,7 @@ hb:Move_RightWrist_2 a hb:Movement ;
         hb:U_RightECRL,
         hb:U_RightFCR,
         hb:U_RightFCU ;
-    hb:modelVersion "8.0"^^xsd:string ;
+    hb:modelVersion "8.1"^^xsd:string ;
     hb:peakDeg 4e+01 ;
     hb:timeLaw "Cosine round trip"^^xsd:string .
 
@@ -643,6 +646,11 @@ hb:csvKey a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Mesh ;
     rdfs:range xsd:string .
+
+hb:cutHeightMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:SkinPatch ;
+    rdfs:range xsd:double .
 
 hb:demoMotion a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -768,6 +776,10 @@ hb:hasSample a owl:ObjectProperty ;
     rdfs:domain hb:Movement ;
     rdfs:range hb:LoadSample .
 
+hb:hasSkinPatch a owl:ObjectProperty ;
+    rdfs:domain hb:SkinEnvelope ;
+    rdfs:range hb:SkinPatch .
+
 hb:includesPath a owl:ObjectProperty ;
     rdfs:domain hb:Movement ;
     rdfs:range hb:TissuePath .
@@ -877,6 +889,15 @@ hb:onBone a owl:FunctionalProperty,
 hb:participatingBone a owl:ObjectProperty ;
     rdfs:domain hb:JointComplex ;
     rdfs:range hb:Bone .
+
+hb:patchDriver a owl:ObjectProperty ;
+    rdfs:domain hb:SkinPatch ;
+    rdfs:range hb:Bone .
+
+hb:patchVertices a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:SkinPatch ;
+    rdfs:range xsd:positiveInteger .
 
 hb:pathEvidence a owl:ObjectProperty ;
     rdfs:domain hb:TissuePath ;
@@ -26603,6 +26624,30 @@ hb:OralRegion a owl:Class ;
     rdfs:comment "Anatomical grouping for the oral region."@en ;
     rdfs:subClassOf hb:AnatomicalRegion .
 
+hb:Patch_Central a hb:SkinPatch ;
+    hb:cutHeightMm 2.2e+02 ;
+    hb:patchDriver hb:B180,
+        hb:B182,
+        hb:B184,
+        hb:B211,
+        hb:B213,
+        hb:B215 ;
+    hb:patchVertices "11937"^^xsd:positiveInteger .
+
+hb:Patch_LeftArm a hb:SkinPatch ;
+    hb:cutHeightMm 2.2e+02 ;
+    hb:patchDriver hb:B148,
+        hb:B149,
+        hb:B151 ;
+    hb:patchVertices "2514"^^xsd:positiveInteger .
+
+hb:Patch_RightArm a hb:SkinPatch ;
+    hb:cutHeightMm 2.2e+02 ;
+    hb:patchDriver hb:B116,
+        hb:B117,
+        hb:B119 ;
+    hb:patchVertices "2473"^^xsd:positiveInteger .
+
 hb:Pelvis a owl:Class ;
     rdfs:comment "Anatomical grouping for the pelvis."@en ;
     rdfs:subClassOf hb:AnatomicalRegion .
@@ -30700,8 +30745,8 @@ hb:R_RightOrbitalRegion a hb:AnatomicalRegion,
     rdfs:label "Right orbital region"@en ;
     hb:directPartOf hb:R_FacialRegion .
 
-hb:SkinEnvelope a owl:Class ;
-    rdfs:comment "A schematic outer cover for one configuration of the reference body."@en .
+hb:SkinPatch a owl:Class ;
+    rdfs:comment "A connected part of the skin below a reference cut."@en .
 
 hb:B122 a hb:AppendicularBone,
         hb:Bone ;
@@ -30760,6 +30805,9 @@ hb:R_CranialRegion a hb:AnatomicalRegion,
         hb:CranialRegion ;
     rdfs:label "Cranial region"@en ;
     hb:directPartOf hb:R_Head .
+
+hb:SkinEnvelope a owl:Class ;
+    rdfs:comment "A schematic outer cover for one configuration of the reference body."@en .
 
 hb:B132 a hb:AppendicularBone,
         hb:Bone ;
@@ -33065,32 +33113,6 @@ hb:B223 a hb:AppendicularBone,
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B184 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right talus"@en ;
-    hb:anatomicalDescription "The right talus sits between the right lower leg and heel bone."@en ;
-    hb:functionalDescription "The right talus transfers weight from the leg to the foot."@en ;
-    hb:hasMesh hb:B184_mesh ;
-    hb:hasPose hb:B184_pose ;
-    hb:latinName "Talus"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightAnkle,
-        hb:R_RightHindfoot ;
-    hb:region "Foot"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
-hb:B215 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left talus"@en ;
-    hb:anatomicalDescription "The left talus sits between the left lower leg and heel bone."@en ;
-    hb:functionalDescription "The left talus transfers weight from the leg to the foot."@en ;
-    hb:hasMesh hb:B215_mesh ;
-    hb:hasPose hb:B215_pose ;
-    hb:latinName "Talus"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftAnkle,
-        hb:R_LeftHindfoot ;
-    hb:region "Foot"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
-
 hb:B030 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Vertebra T1"@en ;
@@ -33237,6 +33259,32 @@ hb:B179 a hb:AppendicularBone,
     hb:region "Pelvis"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
+hb:B184 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right talus"@en ;
+    hb:anatomicalDescription "The right talus sits between the right lower leg and heel bone."@en ;
+    hb:functionalDescription "The right talus transfers weight from the leg to the foot."@en ;
+    hb:hasMesh hb:B184_mesh ;
+    hb:hasPose hb:B184_pose ;
+    hb:latinName "Talus"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightAnkle,
+        hb:R_RightHindfoot ;
+    hb:region "Foot"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B215 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left talus"@en ;
+    hb:anatomicalDescription "The left talus sits between the left lower leg and heel bone."@en ;
+    hb:functionalDescription "The left talus transfers weight from the leg to the foot."@en ;
+    hb:hasMesh hb:B215_mesh ;
+    hb:hasPose hb:B215_pose ;
+    hb:latinName "Talus"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftAnkle,
+        hb:R_LeftHindfoot ;
+    hb:region "Foot"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
+
 hb:B011 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right maxilla"@en ;
@@ -33265,19 +33313,6 @@ hb:B017 a hb:AxialBone,
     hb:region "Skull"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:B119 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Right scaphoid"@en ;
-    hb:anatomicalDescription "The right scaphoid lies on the thumb side of the right wrist."@en ;
-    hb:functionalDescription "The right scaphoid helps transfer loads from the hand to the forearm."@en ;
-    hb:hasMesh hb:B119_mesh ;
-    hb:hasPose hb:B119_pose ;
-    hb:latinName "Os scaphoideum"^^xsd:string ;
-    hb:memberOfRegion hb:R_RightHand,
-        hb:R_RightWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Right"^^xsd:string .
-
 hb:B125 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right capitate"@en ;
@@ -33291,19 +33326,6 @@ hb:B125 a hb:AppendicularBone,
     hb:region "Hand"^^xsd:string ;
     hb:side "Right"^^xsd:string .
 
-hb:B151 a hb:AppendicularBone,
-        hb:Bone ;
-    rdfs:label "Left scaphoid"@en ;
-    hb:anatomicalDescription "The left scaphoid lies on the thumb side of the left wrist."@en ;
-    hb:functionalDescription "The left scaphoid helps transfer loads from the hand to the forearm."@en ;
-    hb:hasMesh hb:B151_mesh ;
-    hb:hasPose hb:B151_pose ;
-    hb:latinName "Os scaphoideum"^^xsd:string ;
-    hb:memberOfRegion hb:R_LeftHand,
-        hb:R_LeftWrist ;
-    hb:region "Hand"^^xsd:string ;
-    hb:side "Left"^^xsd:string .
-
 hb:B157 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Left capitate"@en ;
@@ -33312,6 +33334,32 @@ hb:B157 a hb:AppendicularBone,
     hb:hasMesh hb:B157_mesh ;
     hb:hasPose hb:B157_pose ;
     hb:latinName "Os capitatum"^^xsd:string ;
+    hb:memberOfRegion hb:R_LeftHand,
+        hb:R_LeftWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Left"^^xsd:string .
+
+hb:B119 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Right scaphoid"@en ;
+    hb:anatomicalDescription "The right scaphoid lies on the thumb side of the right wrist."@en ;
+    hb:functionalDescription "The right scaphoid helps transfer loads from the hand to the forearm."@en ;
+    hb:hasMesh hb:B119_mesh ;
+    hb:hasPose hb:B119_pose ;
+    hb:latinName "Os scaphoideum"^^xsd:string ;
+    hb:memberOfRegion hb:R_RightHand,
+        hb:R_RightWrist ;
+    hb:region "Hand"^^xsd:string ;
+    hb:side "Right"^^xsd:string .
+
+hb:B151 a hb:AppendicularBone,
+        hb:Bone ;
+    rdfs:label "Left scaphoid"@en ;
+    hb:anatomicalDescription "The left scaphoid lies on the thumb side of the left wrist."@en ;
+    hb:functionalDescription "The left scaphoid helps transfer loads from the hand to the forearm."@en ;
+    hb:hasMesh hb:B151_mesh ;
+    hb:hasPose hb:B151_pose ;
+    hb:latinName "Os scaphoideum"^^xsd:string ;
     hb:memberOfRegion hb:R_LeftHand,
         hb:R_LeftWrist ;
     hb:region "Hand"^^xsd:string ;
@@ -33728,6 +33776,21 @@ hb:B006 a hb:AxialBone,
     hb:region "Skull"^^xsd:string ;
     hb:side "Midline"^^xsd:string .
 
+hb:B007 a hb:AxialBone,
+        hb:Bone ;
+    rdfs:label "Ethmoid bone"@en ;
+    hb:anatomicalDescription "The ethmoid bone lies between the eye sockets."@en ;
+    hb:functionalDescription "The ethmoid bone separates the nasal cavity from the cranial cavity."@en ;
+    hb:hasMesh hb:B007_mesh ;
+    hb:hasPose hb:B007_pose ;
+    hb:latinName "Os ethmoidale"^^xsd:string ;
+    hb:memberOfRegion hb:R_CranialRegion,
+        hb:R_LeftOrbitalRegion,
+        hb:R_NasalRegion,
+        hb:R_RightOrbitalRegion ;
+    hb:region "Skull"^^xsd:string ;
+    hb:side "Midline"^^xsd:string .
+
 hb:B117 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right radius"@en ;
@@ -33755,21 +33818,6 @@ hb:B149 a hb:AppendicularBone,
         hb:R_LeftWrist ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
-
-hb:B007 a hb:AxialBone,
-        hb:Bone ;
-    rdfs:label "Ethmoid bone"@en ;
-    hb:anatomicalDescription "The ethmoid bone lies between the eye sockets."@en ;
-    hb:functionalDescription "The ethmoid bone separates the nasal cavity from the cranial cavity."@en ;
-    hb:hasMesh hb:B007_mesh ;
-    hb:hasPose hb:B007_pose ;
-    hb:latinName "Os ethmoidale"^^xsd:string ;
-    hb:memberOfRegion hb:R_CranialRegion,
-        hb:R_LeftOrbitalRegion,
-        hb:R_NasalRegion,
-        hb:R_RightOrbitalRegion ;
-    hb:region "Skull"^^xsd:string ;
-    hb:side "Midline"^^xsd:string .
 
 hb:Ligament a owl:Class ;
     rdfs:comment "A ligament or a specified bundle represented by a centreline."@en ;
@@ -33814,6 +33862,9 @@ hb:B213 a hb:AppendicularBone,
 hb:MotionConstraint a owl:Class ;
     rdfs:comment "A qualitative motion profile. Unlisted movements remain unspecified."@en .
 
+hb:Reviewed a hb:EvidenceStatus ;
+    rdfs:comment "Checked against a cited general anatomical source."@en .
+
 hb:B180 a hb:AppendicularBone,
         hb:Bone ;
     rdfs:label "Right femur"@en ;
@@ -33842,9 +33893,6 @@ hb:B211 a hb:AppendicularBone,
     hb:region "Leg"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
-hb:Reviewed a hb:EvidenceStatus ;
-    rdfs:comment "Checked against a cited general anatomical source."@en .
-
 hb:M_Flexion a hb:MotionConstraint ;
     rdfs:label "Hinge · Flexion"@en ;
     rdfs:seeAlso <https://openstax.org/books/anatomy-and-physiology/pages/9-5-types-of-body-movements> ;
@@ -33852,6 +33900,13 @@ hb:M_Flexion a hb:MotionConstraint ;
     hb:motionFamily "Hinge"^^xsd:string ;
     hb:principalMotion "Extension"^^xsd:string,
         "Flexion"^^xsd:string .
+
+hb:M_Rib a hb:MotionConstraint ;
+    rdfs:label "Coupled rib movement · Rib"@en ;
+    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC5154401/> ;
+    hb:motionEvidence hb:Reviewed ;
+    hb:motionFamily "Coupled rib movement"^^xsd:string ;
+    hb:principalMotion "Respiratory excursion"^^xsd:string .
 
 hb:B116 a hb:AppendicularBone,
         hb:Bone ;
@@ -33880,13 +33935,6 @@ hb:B148 a hb:AppendicularBone,
         hb:R_LeftShoulder ;
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
-
-hb:M_Rib a hb:MotionConstraint ;
-    rdfs:label "Coupled rib movement · Rib"@en ;
-    rdfs:seeAlso <https://pmc.ncbi.nlm.nih.gov/articles/PMC5154401/> ;
-    hb:motionEvidence hb:Reviewed ;
-    hb:motionFamily "Coupled rib movement"^^xsd:string ;
-    hb:principalMotion "Respiratory excursion"^^xsd:string .
 
 hb:MusclePath a owl:Class ;
     rdfs:comment "A muscle or selected head represented along one line of action."@en ;
