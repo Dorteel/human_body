@@ -119,7 +119,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
+        require(row["kind"] in ("bone", "hinge", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -372,6 +372,39 @@ def add_cover(graph, rows, bones):
     require(len(used) == count and all((b, a) in edges for a, b in edges), "Open cover")
 
 
+def add_hinges(graph, rows):
+    """Keep simulation assumptions separate from the unknown joint axes of the subject."""
+    indexed = {row["id"]: row for row in rows}
+    groups = set()
+    for row in rows:
+        if row["kind"] != "hinge":
+            continue
+        key = row["id"]
+        guide = H[key]
+        group = row["complexID"]
+        require(group not in groups and group == "C_" + key[2:], key)
+        groups.add(group)
+        require(indexed[group]["kind"] == "complex" and indexed[group]["side"] == row["side"], key)
+        require(row["review"] == "Illustrative" and 0 < float(row["degrees"]) < 180, key)
+        pivot = numbers(row["positionXYZ"], 3)
+        axis = numbers(row["axisXYZ"], 3)
+        require(abs(math.hypot(*axis) - 1) < 1e-8, key)
+        graph.add((guide, RDF.type, H.HingeGuide))
+        graph.add((guide, H.guidesGroup, H[group]))
+        graph.add((guide, H.guideEvidence, H.Illustrative))
+        add_vector(graph, guide, "pivotXMm pivotYMm pivotZMm", pivot)
+        add_vector(graph, guide, "axisX axisY axisZ", axis)
+        add_literal(graph, guide, "demoMotion", row["motion"])
+        add_literal(graph, guide, "excursionDeg", row["degrees"])
+        moving = row["movingBones"].split("|")
+        require(len(moving) == len(set(moving)) and row["follower"] not in moving, key)
+        for bone in moving + list(filter(None, [row["follower"]])):
+            require(indexed[bone]["side"] == row["side"] and (H[bone], H.hasPose, None) in graph, key)
+            predicate = H.halfAngleBone if bone == row["follower"] else H.drivesBone
+            graph.add((guide, predicate, H[bone]))
+    require(groups == {r["complexID"] for r in rows if r["kind"] == "ligament"}, "Guide coverage")
+
+
 def populate(rows):
     require(len({row["id"] for row in rows}) == len(rows), "Duplicate key")
     graph = blueprint()
@@ -381,6 +414,7 @@ def populate(rows):
     bones, surfaces = add_bones(graph, rows, regions)
     add_joints(graph, rows, bones, surfaces)
     add_joint_layer(graph, rows)
+    add_hinges(graph, rows)
     add_cover(graph, rows, bones)
     add_tissues(graph, rows, surfaces)
 

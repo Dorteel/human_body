@@ -497,6 +497,32 @@ QUESTIONS = (
         """,
     ),
 
+    Question(
+        number      = 239,
+        title       = "Which movement guides can I play?",
+        result_type = "demonstrations",
+        sparql      = """
+            SELECT ?guide ?name ?group ?degrees ?evidence WHERE {
+              ?guide hb:guidesGroup ?group ; rdfs:label ?name ; hb:excursionDeg ?degrees ;
+                     hb:guideEvidence ?evidence .
+            } ORDER BY ?name
+        """,
+    ),
+
+    Question(
+        number      = 240,
+        title       = "Which bones move with the {guide}?",
+        result_type = "moving chain",
+        sparql      = """
+            SELECT ?bone ?name ?rule WHERE {
+              VALUES ?rule { hb:drivesBone hb:halfAngleBone }
+              hb:{guide} ?rule ?bone .
+              ?bone rdfs:label ?name .
+            } ORDER BY ?bone
+        """,
+        parameter   = Parameter("guide", "HingeGuide", "H_LeftElbow"),
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]

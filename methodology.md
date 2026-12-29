@@ -601,3 +601,33 @@ The builder checks face indices, edge pairing, used vertices and driver poses. A
 ### 7. Individuals
 
 Cover contains 24,502 vertices and uses twelve moving frames. Choose **Skin** in Movement to inspect the whole envelope. Vary opacity to see how the bone surfaces sit within it.
+
+## v6.0 · Phase 5 · Moving one chain at a time
+
+### 1. Scope and questions
+
+CQ239 lists the available demonstrations. CQ240 asks which bones move with each guide. What happens to the path through the left biceps as the forearm rises?
+
+### 2. Local reuse
+
+Reuse v5.0, its reference pose, groups, paths and skin bindings. All guide parameters are local design assumptions. The joint layer continues to report unknown measured axes and limits.
+
+### 3. Terms
+
+A guide gives a pivot in reference millimetres, a unit axis, a direction, an excursion in degrees and the set of bones carried along. Zero means the supplied reference pose. A pose sample is a transient result at a specified angle.
+
+### 4. Classes
+
+HingeGuide represents an authored movement rule. This leaves the original Joint, Pose and MotionConstraint identities intact. A multi-axis joint can have a single illustrative guide here.
+
+### 5. Properties and playback
+
+Apply a right-handed rotation about the reference axis to each moving bone’s offset from the pivot, add the pivot back, and premultiply its starting quaternion by the same rotation. The knee carries the patella through half the angle as a visual approximation. Recompute attachment and guide positions from their own frames. Total path length is the sum of the segment lengths. Skin vertices blend the current frame transforms relative to rest.
+
+### 6. Facets and checks
+
+We check the axis norm, positive excursion, laterality, unique moving IDs, existing poses and group coverage. Playback always starts from the reference transforms so repeated cycles cannot accumulate rotation. Each gesture uses one axis, no joint contact solver, no ground constraints and no collision correction. The shoulder girdle stays fixed. Path guides can intersect bones. The selected excursions are animation settings.
+
+### 7. Individuals
+
+Twelve guides cover the same six groups on each side. H_LeftElbow carries the radius, ulna and hand together. Select **Side**, start the demonstration, pause it and scrub the angle. Watch the change in each modelled length relative to rest. Switch back to the atlas to compare the original estimates.

@@ -5,9 +5,10 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "5.0"
+VERSION = "6.0"
 
 CLASSES = {
+    "HingeGuide":       "A one-axis demonstration in the reference frame with a chosen angular excursion.",
     "SkinEnvelope":     "A schematic outer cover for one configuration of the reference body.",
     "MusclePath":       "A muscle or selected head represented along one line of action.",
     "TendonSegment":    "The schematic terminal part of a muscle path, possibly shared anatomically.",
@@ -56,6 +57,10 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "guidesGroup":     ("HingeGuide", "JointComplex"),
+    "drivesBone":      ("HingeGuide", "Bone"),
+    "halfAngleBone":   ("HingeGuide", "Bone"),
+    "guideEvidence":   ("HingeGuide", "EvidenceStatus"),
     "coversRegion":    ("SkinEnvelope", "AnatomicalRegion"),
     "skinDriver":      ("SkinEnvelope", "Bone"),
     "coverEvidence":   ("SkinEnvelope", "EvidenceStatus"),
@@ -89,6 +94,10 @@ OBJECTS = {
 }
 
 DATA = {
+    "demoMotion":      ("HingeGuide", XSD.string),
+    "excursionDeg":    ("HingeGuide", XSD.decimal),
+    **{"pivot" + axis + "Mm": ("HingeGuide", XSD.double) for axis in "XYZ"},
+    **{"axis" + axis: ("HingeGuide", XSD.double) for axis in "XYZ"},
     "shellVertices":   ("SkinEnvelope", XSD.positiveInteger),
     "shellTriangles":  ("SkinEnvelope", XSD.positiveInteger),
     "shellSource":     ("SkinEnvelope", XSD.string),

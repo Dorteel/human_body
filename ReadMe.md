@@ -18,3 +18,5 @@ Open **Movement** for a separate 3D view. Select a side, joint and tissue. Turn 
 The muscle layer adds selected bilateral heads and illustrative terminal tendons. In **Movement**, select a path to see its action and attachments. Use **Only selected path** to disentangle overlapping structures. CQ234–236 cover paths and terminal segments.
 
 Turn on **Skin** for a schematic whole-body envelope. Slide its opacity from transparent to opaque. CQ237–238 describe the mesh and its frame bindings.
+
+Use **Side** in Movement, then **Play**, **Pause** or the angle slider. **Reset** returns to the supplied reference pose. CQ239–240 describe twelve illustrative single-axis guides. The reported change is the difference from each reference path length.
