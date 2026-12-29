@@ -523,6 +523,30 @@ QUESTIONS = (
         parameter   = Parameter("guide", "HingeGuide", "H_LeftElbow"),
     ),
 
+    Question(
+        number      = 241,
+        title       = "What load assumptions are used for each movement guide?",
+        result_type = "load context",
+        sparql      = """
+            SELECT ?guide ?massKg ?yMm ?zMm ?evidence WHERE {
+              ?model hb:loadGuide ?guide ; hb:massKg ?massKg ; hb:payloadYMm ?yMm ;
+                     hb:payloadZMm ?zMm ; hb:loadEvidence ?evidence .
+            } ORDER BY ?guide
+        """,
+    ),
+
+    Question(
+        number      = 242,
+        title       = "Which illustrative areas and force ceiling determine stress estimates?",
+        result_type = "illustrative areas",
+        sparql      = """
+            SELECT ?muscleMm2 ?ligamentMm2 ?tendonMm2 ?ceilingN WHERE {
+              hb:DemoPolicy hb:muscleArea ?muscleMm2 ; hb:ligamentArea ?ligamentMm2 ;
+                hb:tendonArea ?tendonMm2 ; hb:forceCeiling ?ceilingN .
+            }
+        """,
+    ),
+
 )
 
 NUMBERS = [q.number for q in QUESTIONS]

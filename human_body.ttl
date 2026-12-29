@@ -5,8 +5,8 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://github.com/Dorteel/human_body> a owl:Ontology ;
-    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/6.0> ;
-    owl:versionInfo "6.0" .
+    owl:versionIRI <https://github.com/Dorteel/human_body/ontology/7.0> ;
+    owl:versionInfo "7.0" .
 
 hb:Cover a hb:SkinEnvelope ;
     rdfs:label "Reference skin envelope"@en ;
@@ -28,503 +28,161 @@ hb:Cover a hb:SkinEnvelope ;
         hb:B213,
         hb:B215 .
 
-hb:H_LeftAnkle a hb:HingeGuide ;
-    rdfs:label "Left ankle dorsiflexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "dorsiflexion"^^xsd:string ;
-    hb:drivesBone hb:B215,
-        hb:B216,
-        hb:B217,
-        hb:B218,
-        hb:B219,
-        hb:B220,
-        hb:B221,
-        hb:B222,
-        hb:B223,
-        hb:B224,
-        hb:B225,
-        hb:B226,
-        hb:B227,
-        hb:B228,
-        hb:B229,
-        hb:B230,
-        hb:B231,
-        hb:B232,
-        hb:B233,
-        hb:B234,
-        hb:B235,
-        hb:B236,
-        hb:B237,
-        hb:B238,
-        hb:B239,
-        hb:B240 ;
-    hb:excursionDeg 15.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_LeftAnkle ;
-    hb:pivotXMm 7.9e+01 ;
-    hb:pivotYMm -7.61e+02 ;
-    hb:pivotZMm -5e+01 .
+hb:D_LeftAnkle a hb:LoadModel ;
+    rdfs:label "Left ankle dorsiflexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -3.6e+01 ;
+    hb:centerZMm 3.8e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_LeftAnkle ;
+    hb:massKg 1e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -4.2e+01 ;
+    hb:payloadZMm 1.06e+02 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_LeftElbow a hb:HingeGuide ;
-    rdfs:label "Left elbow flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B149,
-        hb:B150,
-        hb:B151,
-        hb:B152,
-        hb:B153,
-        hb:B154,
-        hb:B155,
-        hb:B156,
-        hb:B157,
-        hb:B158,
-        hb:B159,
-        hb:B160,
-        hb:B161,
-        hb:B162,
-        hb:B163,
-        hb:B164,
-        hb:B165,
-        hb:B166,
-        hb:B167,
-        hb:B168,
-        hb:B169,
-        hb:B170,
-        hb:B171,
-        hb:B172,
-        hb:B173,
-        hb:B174,
-        hb:B175,
-        hb:B176,
-        hb:B177 ;
-    hb:excursionDeg 100.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_LeftElbow ;
-    hb:pivotXMm 2.1e+02 ;
-    hb:pivotYMm 2.36e+02 ;
-    hb:pivotZMm -4.2e+01 .
+hb:D_LeftElbow a hb:LoadModel ;
+    rdfs:label "Left elbow flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -1.4e+02 ;
+    hb:centerZMm 2.7e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_LeftElbow ;
+    hb:massKg 1.4e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -2.84e+02 ;
+    hb:payloadZMm 6.2e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_LeftHip a hb:HingeGuide ;
-    rdfs:label "Left hip flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B211,
-        hb:B212,
-        hb:B213,
-        hb:B214,
-        hb:B215,
-        hb:B216,
-        hb:B217,
-        hb:B218,
-        hb:B219,
-        hb:B220,
-        hb:B221,
-        hb:B222,
-        hb:B223,
-        hb:B224,
-        hb:B225,
-        hb:B226,
-        hb:B227,
-        hb:B228,
-        hb:B229,
-        hb:B230,
-        hb:B231,
-        hb:B232,
-        hb:B233,
-        hb:B234,
-        hb:B235,
-        hb:B236,
-        hb:B237,
-        hb:B238,
-        hb:B239,
-        hb:B240 ;
-    hb:excursionDeg 65.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_LeftHip ;
-    hb:pivotXMm 8e+01 ;
-    hb:pivotYMm 3e+00 ;
-    hb:pivotZMm -1.8e+01 .
+hb:D_LeftHip a hb:LoadModel ;
+    rdfs:label "Left hip flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -3.31e+02 ;
+    hb:centerZMm -1.9e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_LeftHip ;
+    hb:massKg 1e+01 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -7.6e+02 ;
+    hb:payloadZMm -3.1e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_LeftKnee a hb:HingeGuide ;
-    rdfs:label "Left knee flexion guide"@en ;
-    hb:axisX 1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B213,
-        hb:B214,
-        hb:B215,
-        hb:B216,
-        hb:B217,
-        hb:B218,
-        hb:B219,
-        hb:B220,
-        hb:B221,
-        hb:B222,
-        hb:B223,
-        hb:B224,
-        hb:B225,
-        hb:B226,
-        hb:B227,
-        hb:B228,
-        hb:B229,
-        hb:B230,
-        hb:B231,
-        hb:B232,
-        hb:B233,
-        hb:B234,
-        hb:B235,
-        hb:B236,
-        hb:B237,
-        hb:B238,
-        hb:B239,
-        hb:B240 ;
-    hb:excursionDeg 80.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_LeftKnee ;
-    hb:halfAngleBone hb:B212 ;
-    hb:pivotXMm 7.5e+01 ;
-    hb:pivotYMm -3.96e+02 ;
-    hb:pivotZMm -4.4e+01 .
+hb:D_LeftKnee a hb:LoadModel ;
+    rdfs:label "Left knee flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -1.67e+02 ;
+    hb:centerZMm -6e+00 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_LeftKnee ;
+    hb:massKg 4.3e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -3.67e+02 ;
+    hb:payloadZMm 0e+00 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_LeftShoulder a hb:HingeGuide ;
-    rdfs:label "Left shoulder flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B148,
-        hb:B149,
-        hb:B150,
-        hb:B151,
-        hb:B152,
-        hb:B153,
-        hb:B154,
-        hb:B155,
-        hb:B156,
-        hb:B157,
-        hb:B158,
-        hb:B159,
-        hb:B160,
-        hb:B161,
-        hb:B162,
-        hb:B163,
-        hb:B164,
-        hb:B165,
-        hb:B166,
-        hb:B167,
-        hb:B168,
-        hb:B169,
-        hb:B170,
-        hb:B171,
-        hb:B172,
-        hb:B173,
-        hb:B174,
-        hb:B175,
-        hb:B176,
-        hb:B177 ;
-    hb:excursionDeg 70.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_LeftShoulder ;
-    hb:pivotXMm 1.62e+02 ;
-    hb:pivotYMm 5.07e+02 ;
-    hb:pivotZMm -3.6e+01 .
+hb:D_LeftShoulder a hb:LoadModel ;
+    rdfs:label "Left shoulder flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -2.95e+02 ;
+    hb:centerZMm 2e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_LeftShoulder ;
+    hb:massKg 3.1e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -5.65e+02 ;
+    hb:payloadZMm 6.5e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_LeftWrist a hb:HingeGuide ;
-    rdfs:label "Left wrist flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B151,
-        hb:B152,
-        hb:B153,
-        hb:B154,
-        hb:B155,
-        hb:B156,
-        hb:B157,
-        hb:B158,
-        hb:B159,
-        hb:B160,
-        hb:B161,
-        hb:B162,
-        hb:B163,
-        hb:B164,
-        hb:B165,
-        hb:B166,
-        hb:B167,
-        hb:B168,
-        hb:B169,
-        hb:B170,
-        hb:B171,
-        hb:B172,
-        hb:B173,
-        hb:B174,
-        hb:B175,
-        hb:B176,
-        hb:B177 ;
-    hb:excursionDeg 40.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_LeftWrist ;
-    hb:pivotXMm 2.52e+02 ;
-    hb:pivotYMm 1e+00 ;
-    hb:pivotZMm 6e+00 .
+hb:D_LeftWrist a hb:LoadModel ;
+    rdfs:label "Left wrist flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -6.5e+01 ;
+    hb:centerZMm 1.9e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_LeftWrist ;
+    hb:massKg 3.8e-01 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -1.01e+02 ;
+    hb:payloadZMm 3.1e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_RightAnkle a hb:HingeGuide ;
-    rdfs:label "Right ankle dorsiflexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "dorsiflexion"^^xsd:string ;
-    hb:drivesBone hb:B184,
-        hb:B185,
-        hb:B186,
-        hb:B187,
-        hb:B188,
-        hb:B189,
-        hb:B190,
-        hb:B191,
-        hb:B192,
-        hb:B193,
-        hb:B194,
-        hb:B195,
-        hb:B196,
-        hb:B197,
-        hb:B198,
-        hb:B199,
-        hb:B200,
-        hb:B201,
-        hb:B202,
-        hb:B203,
-        hb:B204,
-        hb:B205,
-        hb:B206,
-        hb:B207,
-        hb:B208,
-        hb:B209 ;
-    hb:excursionDeg 15.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_RightAnkle ;
-    hb:pivotXMm -7.9e+01 ;
-    hb:pivotYMm -7.61e+02 ;
-    hb:pivotZMm -5e+01 .
+hb:D_RightAnkle a hb:LoadModel ;
+    rdfs:label "Right ankle dorsiflexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -3.6e+01 ;
+    hb:centerZMm 3.8e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_RightAnkle ;
+    hb:massKg 1e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -4.2e+01 ;
+    hb:payloadZMm 1.06e+02 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_RightElbow a hb:HingeGuide ;
-    rdfs:label "Right elbow flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B117,
-        hb:B118,
-        hb:B119,
-        hb:B120,
-        hb:B121,
-        hb:B122,
-        hb:B123,
-        hb:B124,
-        hb:B125,
-        hb:B126,
-        hb:B127,
-        hb:B128,
-        hb:B129,
-        hb:B130,
-        hb:B131,
-        hb:B132,
-        hb:B133,
-        hb:B134,
-        hb:B135,
-        hb:B136,
-        hb:B137,
-        hb:B138,
-        hb:B139,
-        hb:B140,
-        hb:B141,
-        hb:B142,
-        hb:B143,
-        hb:B144,
-        hb:B145 ;
-    hb:excursionDeg 100.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_RightElbow ;
-    hb:pivotXMm -2.1e+02 ;
-    hb:pivotYMm 2.36e+02 ;
-    hb:pivotZMm -4.2e+01 .
+hb:D_RightElbow a hb:LoadModel ;
+    rdfs:label "Right elbow flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -1.4e+02 ;
+    hb:centerZMm 2.7e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_RightElbow ;
+    hb:massKg 1.4e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -2.84e+02 ;
+    hb:payloadZMm 6.2e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_RightHip a hb:HingeGuide ;
-    rdfs:label "Right hip flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B180,
-        hb:B181,
-        hb:B182,
-        hb:B183,
-        hb:B184,
-        hb:B185,
-        hb:B186,
-        hb:B187,
-        hb:B188,
-        hb:B189,
-        hb:B190,
-        hb:B191,
-        hb:B192,
-        hb:B193,
-        hb:B194,
-        hb:B195,
-        hb:B196,
-        hb:B197,
-        hb:B198,
-        hb:B199,
-        hb:B200,
-        hb:B201,
-        hb:B202,
-        hb:B203,
-        hb:B204,
-        hb:B205,
-        hb:B206,
-        hb:B207,
-        hb:B208,
-        hb:B209 ;
-    hb:excursionDeg 65.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_RightHip ;
-    hb:pivotXMm -8e+01 ;
-    hb:pivotYMm 3e+00 ;
-    hb:pivotZMm -1.8e+01 .
+hb:D_RightHip a hb:LoadModel ;
+    rdfs:label "Right hip flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -3.31e+02 ;
+    hb:centerZMm -1.9e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_RightHip ;
+    hb:massKg 1e+01 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -7.6e+02 ;
+    hb:payloadZMm -3.1e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_RightKnee a hb:HingeGuide ;
-    rdfs:label "Right knee flexion guide"@en ;
-    hb:axisX 1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B182,
-        hb:B183,
-        hb:B184,
-        hb:B185,
-        hb:B186,
-        hb:B187,
-        hb:B188,
-        hb:B189,
-        hb:B190,
-        hb:B191,
-        hb:B192,
-        hb:B193,
-        hb:B194,
-        hb:B195,
-        hb:B196,
-        hb:B197,
-        hb:B198,
-        hb:B199,
-        hb:B200,
-        hb:B201,
-        hb:B202,
-        hb:B203,
-        hb:B204,
-        hb:B205,
-        hb:B206,
-        hb:B207,
-        hb:B208,
-        hb:B209 ;
-    hb:excursionDeg 80.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_RightKnee ;
-    hb:halfAngleBone hb:B181 ;
-    hb:pivotXMm -7.5e+01 ;
-    hb:pivotYMm -3.96e+02 ;
-    hb:pivotZMm -4.4e+01 .
+hb:D_RightKnee a hb:LoadModel ;
+    rdfs:label "Right knee flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -1.67e+02 ;
+    hb:centerZMm -6e+00 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_RightKnee ;
+    hb:massKg 4.3e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -3.67e+02 ;
+    hb:payloadZMm 0e+00 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_RightShoulder a hb:HingeGuide ;
-    rdfs:label "Right shoulder flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B116,
-        hb:B117,
-        hb:B118,
-        hb:B119,
-        hb:B120,
-        hb:B121,
-        hb:B122,
-        hb:B123,
-        hb:B124,
-        hb:B125,
-        hb:B126,
-        hb:B127,
-        hb:B128,
-        hb:B129,
-        hb:B130,
-        hb:B131,
-        hb:B132,
-        hb:B133,
-        hb:B134,
-        hb:B135,
-        hb:B136,
-        hb:B137,
-        hb:B138,
-        hb:B139,
-        hb:B140,
-        hb:B141,
-        hb:B142,
-        hb:B143,
-        hb:B144,
-        hb:B145 ;
-    hb:excursionDeg 70.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_RightShoulder ;
-    hb:pivotXMm -1.62e+02 ;
-    hb:pivotYMm 5.07e+02 ;
-    hb:pivotZMm -3.6e+01 .
+hb:D_RightShoulder a hb:LoadModel ;
+    rdfs:label "Right shoulder flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -2.95e+02 ;
+    hb:centerZMm 2e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_RightShoulder ;
+    hb:massKg 3.1e+00 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -5.65e+02 ;
+    hb:payloadZMm 6.5e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
-hb:H_RightWrist a hb:HingeGuide ;
-    rdfs:label "Right wrist flexion guide"@en ;
-    hb:axisX -1e+00 ;
-    hb:axisY 0e+00 ;
-    hb:axisZ 0e+00 ;
-    hb:demoMotion "flexion"^^xsd:string ;
-    hb:drivesBone hb:B119,
-        hb:B120,
-        hb:B121,
-        hb:B122,
-        hb:B123,
-        hb:B124,
-        hb:B125,
-        hb:B126,
-        hb:B127,
-        hb:B128,
-        hb:B129,
-        hb:B130,
-        hb:B131,
-        hb:B132,
-        hb:B133,
-        hb:B134,
-        hb:B135,
-        hb:B136,
-        hb:B137,
-        hb:B138,
-        hb:B139,
-        hb:B140,
-        hb:B141,
-        hb:B142,
-        hb:B143,
-        hb:B144,
-        hb:B145 ;
-    hb:excursionDeg 40.0 ;
-    hb:guideEvidence hb:Illustrative ;
-    hb:guidesGroup hb:C_RightWrist ;
-    hb:pivotXMm -2.52e+02 ;
-    hb:pivotYMm 1e+00 ;
-    hb:pivotZMm 6e+00 .
+hb:D_RightWrist a hb:LoadModel ;
+    rdfs:label "Right wrist flexion load model"@en ;
+    hb:centerXMm 0e+00 ;
+    hb:centerYMm -6.5e+01 ;
+    hb:centerZMm 1.9e+01 ;
+    hb:loadEvidence hb:Illustrative ;
+    hb:loadGuide hb:H_RightWrist ;
+    hb:massKg 3.8e-01 ;
+    hb:payloadXMm 0e+00 ;
+    hb:payloadYMm -1.01e+02 ;
+    hb:payloadZMm 3.1e+01 ;
+    hb:usesPolicy hb:DemoPolicy .
 
 hb:L_LeftACL a hb:Ligament,
         hb:TissuePath ;
@@ -1593,6 +1251,11 @@ hb:U_RightVastusMedialis a hb:MusclePath,
     hb:spansGroup hb:C_RightKnee ;
     hb:terminalTendon hb:U_RightVastusMedialis_terminal .
 
+hb:accelerationRadS2 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadSample ;
+    rdfs:range xsd:double .
+
 hb:actionText a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:TissuePath ;
@@ -1602,6 +1265,11 @@ hb:anatomicalDescription a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Bone ;
     rdfs:range rdf:langString .
+
+hb:angleDeg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadSample ;
+    rdfs:range xsd:double .
 
 hb:axisEvidence a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -1621,6 +1289,21 @@ hb:axisY a owl:DatatypeProperty,
 hb:axisZ a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:HingeGuide ;
+    rdfs:range xsd:double .
+
+hb:centerXMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range xsd:double .
+
+hb:centerYMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range xsd:double .
+
+hb:centerZMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadModel ;
     rdfs:range xsd:double .
 
 hb:cohort a owl:DatatypeProperty,
@@ -1668,15 +1351,44 @@ hb:drivesBone a owl:ObjectProperty ;
     rdfs:domain hb:HingeGuide ;
     rdfs:range hb:Bone .
 
+hb:effortFraction a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range xsd:double .
+
+hb:estimateStatus a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range xsd:string .
+
 hb:excursionDeg a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:HingeGuide ;
     rdfs:range xsd:decimal .
 
+hb:externalKg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadSample ;
+    rdfs:range xsd:double .
+
+hb:forPath a owl:ObjectProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range hb:TissuePath .
+
+hb:forceCeiling a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
+
 hb:functionalDescription a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Bone ;
     rdfs:range rdf:langString .
+
+hb:gravity a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
 
 hb:guideEvidence a owl:ObjectProperty ;
     rdfs:domain hb:HingeGuide ;
@@ -1705,6 +1417,10 @@ hb:hasComplex a owl:ObjectProperty ;
 hb:hasComponent a owl:ObjectProperty ;
     rdfs:domain hb:JointComplex ;
     rdfs:range hb:Joint .
+
+hb:hasEstimate a owl:ObjectProperty ;
+    rdfs:domain hb:LoadSample ;
+    rdfs:range hb:PathEstimate .
 
 hb:hasLandmarkTarget a owl:ObjectProperty ;
     rdfs:domain hb:Joint ;
@@ -1738,10 +1454,28 @@ hb:latinName a owl:DatatypeProperty,
     rdfs:domain hb:Bone ;
     rdfs:range xsd:string .
 
+hb:leverMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range xsd:double .
+
+hb:ligamentArea a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
+
 hb:limitEvidence a owl:FunctionalProperty,
         owl:ObjectProperty ;
     rdfs:domain hb:Joint ;
     rdfs:range hb:EvidenceStatus .
+
+hb:loadEvidence a owl:ObjectProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range hb:EvidenceStatus .
+
+hb:loadGuide a owl:ObjectProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range hb:HingeGuide .
 
 hb:localXMm a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -1758,6 +1492,11 @@ hb:localZMm a owl:DatatypeProperty,
     rdfs:domain hb:ConnectionPoint ;
     rdfs:range xsd:double .
 
+hb:massKg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range xsd:double .
+
 hb:meanDegrees a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:MotionBenchmark ;
@@ -1766,6 +1505,11 @@ hb:meanDegrees a owl:DatatypeProperty,
 hb:memberOfRegion a owl:ObjectProperty ;
     rdfs:domain hb:Bone ;
     rdfs:range hb:AnatomicalRegion .
+
+hb:minimumLever a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
 
 hb:motionConstraint a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -1786,6 +1530,11 @@ hb:movement a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:MotionBenchmark ;
     rdfs:range xsd:string .
+
+hb:muscleArea a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
 
 hb:onBone a owl:FunctionalProperty,
         owl:ObjectProperty ;
@@ -1829,6 +1578,21 @@ hb:pathOrder a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:PathPoint ;
     rdfs:range xsd:positiveInteger .
+
+hb:payloadXMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range xsd:double .
+
+hb:payloadYMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range xsd:double .
+
+hb:payloadZMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range xsd:double .
 
 hb:pivotXMm a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -2215,6 +1979,16 @@ hb:region a owl:DatatypeProperty,
     rdfs:domain hb:Bone ;
     rdfs:range xsd:string .
 
+hb:requiredNm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadSample ;
+    rdfs:range xsd:double .
+
+hb:sampleLengthMm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range xsd:double .
+
 hb:shellSource a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:SkinEnvelope ;
@@ -2239,6 +2013,11 @@ hb:skinDriver a owl:ObjectProperty ;
     rdfs:domain hb:SkinEnvelope ;
     rdfs:range hb:Bone .
 
+hb:slackRatio a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
+
 hb:sourceMesh a owl:DatatypeProperty,
         owl:FunctionalProperty ;
     rdfs:domain hb:Mesh ;
@@ -2248,15 +2027,45 @@ hb:spansGroup a owl:ObjectProperty ;
     rdfs:domain hb:TissuePath ;
     rdfs:range hb:JointComplex .
 
+hb:stiffness a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
+
+hb:strainCutoff a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
+
+hb:stressMPa a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range xsd:double .
+
 hb:targetBone a owl:FunctionalProperty,
         owl:ObjectProperty ;
     rdfs:domain hb:LandmarkTarget ;
     rdfs:range hb:Bone .
 
+hb:tendonArea a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:ForcePolicy ;
+    rdfs:range xsd:double .
+
 hb:tendonEndpoint a owl:FunctionalProperty,
         owl:ObjectProperty ;
     rdfs:domain hb:TendonSegment ;
     rdfs:range hb:Attachment .
+
+hb:tendonStressMPa a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range xsd:double .
+
+hb:tensionN a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:PathEstimate ;
+    rdfs:range xsd:double .
 
 hb:terminalFraction a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -2267,6 +2076,19 @@ hb:terminalTendon a owl:FunctionalProperty,
         owl:ObjectProperty ;
     rdfs:domain hb:MusclePath ;
     rdfs:range hb:TendonSegment .
+
+hb:underModel a owl:ObjectProperty ;
+    rdfs:domain hb:LoadSample ;
+    rdfs:range hb:LoadModel .
+
+hb:unresolvedNm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain hb:LoadSample ;
+    rdfs:range xsd:double .
+
+hb:usesPolicy a owl:ObjectProperty ;
+    rdfs:domain hb:LoadModel ;
+    rdfs:range hb:ForcePolicy .
 
 hb:vertexCount a owl:DatatypeProperty,
         owl:FunctionalProperty ;
@@ -6028,6 +5850,504 @@ hb:CranialRegion a owl:Class ;
 hb:FacialRegion a owl:Class ;
     rdfs:comment "Anatomical grouping for the facial region."@en ;
     rdfs:subClassOf hb:AnatomicalRegion .
+
+hb:H_LeftAnkle a hb:HingeGuide ;
+    rdfs:label "Left ankle dorsiflexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "dorsiflexion"^^xsd:string ;
+    hb:drivesBone hb:B215,
+        hb:B216,
+        hb:B217,
+        hb:B218,
+        hb:B219,
+        hb:B220,
+        hb:B221,
+        hb:B222,
+        hb:B223,
+        hb:B224,
+        hb:B225,
+        hb:B226,
+        hb:B227,
+        hb:B228,
+        hb:B229,
+        hb:B230,
+        hb:B231,
+        hb:B232,
+        hb:B233,
+        hb:B234,
+        hb:B235,
+        hb:B236,
+        hb:B237,
+        hb:B238,
+        hb:B239,
+        hb:B240 ;
+    hb:excursionDeg 15.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_LeftAnkle ;
+    hb:pivotXMm 7.9e+01 ;
+    hb:pivotYMm -7.61e+02 ;
+    hb:pivotZMm -5e+01 .
+
+hb:H_LeftElbow a hb:HingeGuide ;
+    rdfs:label "Left elbow flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B149,
+        hb:B150,
+        hb:B151,
+        hb:B152,
+        hb:B153,
+        hb:B154,
+        hb:B155,
+        hb:B156,
+        hb:B157,
+        hb:B158,
+        hb:B159,
+        hb:B160,
+        hb:B161,
+        hb:B162,
+        hb:B163,
+        hb:B164,
+        hb:B165,
+        hb:B166,
+        hb:B167,
+        hb:B168,
+        hb:B169,
+        hb:B170,
+        hb:B171,
+        hb:B172,
+        hb:B173,
+        hb:B174,
+        hb:B175,
+        hb:B176,
+        hb:B177 ;
+    hb:excursionDeg 100.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_LeftElbow ;
+    hb:pivotXMm 2.1e+02 ;
+    hb:pivotYMm 2.36e+02 ;
+    hb:pivotZMm -4.2e+01 .
+
+hb:H_LeftHip a hb:HingeGuide ;
+    rdfs:label "Left hip flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B211,
+        hb:B212,
+        hb:B213,
+        hb:B214,
+        hb:B215,
+        hb:B216,
+        hb:B217,
+        hb:B218,
+        hb:B219,
+        hb:B220,
+        hb:B221,
+        hb:B222,
+        hb:B223,
+        hb:B224,
+        hb:B225,
+        hb:B226,
+        hb:B227,
+        hb:B228,
+        hb:B229,
+        hb:B230,
+        hb:B231,
+        hb:B232,
+        hb:B233,
+        hb:B234,
+        hb:B235,
+        hb:B236,
+        hb:B237,
+        hb:B238,
+        hb:B239,
+        hb:B240 ;
+    hb:excursionDeg 65.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_LeftHip ;
+    hb:pivotXMm 8e+01 ;
+    hb:pivotYMm 3e+00 ;
+    hb:pivotZMm -1.8e+01 .
+
+hb:H_LeftKnee a hb:HingeGuide ;
+    rdfs:label "Left knee flexion guide"@en ;
+    hb:axisX 1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B213,
+        hb:B214,
+        hb:B215,
+        hb:B216,
+        hb:B217,
+        hb:B218,
+        hb:B219,
+        hb:B220,
+        hb:B221,
+        hb:B222,
+        hb:B223,
+        hb:B224,
+        hb:B225,
+        hb:B226,
+        hb:B227,
+        hb:B228,
+        hb:B229,
+        hb:B230,
+        hb:B231,
+        hb:B232,
+        hb:B233,
+        hb:B234,
+        hb:B235,
+        hb:B236,
+        hb:B237,
+        hb:B238,
+        hb:B239,
+        hb:B240 ;
+    hb:excursionDeg 80.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_LeftKnee ;
+    hb:halfAngleBone hb:B212 ;
+    hb:pivotXMm 7.5e+01 ;
+    hb:pivotYMm -3.96e+02 ;
+    hb:pivotZMm -4.4e+01 .
+
+hb:H_LeftShoulder a hb:HingeGuide ;
+    rdfs:label "Left shoulder flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B148,
+        hb:B149,
+        hb:B150,
+        hb:B151,
+        hb:B152,
+        hb:B153,
+        hb:B154,
+        hb:B155,
+        hb:B156,
+        hb:B157,
+        hb:B158,
+        hb:B159,
+        hb:B160,
+        hb:B161,
+        hb:B162,
+        hb:B163,
+        hb:B164,
+        hb:B165,
+        hb:B166,
+        hb:B167,
+        hb:B168,
+        hb:B169,
+        hb:B170,
+        hb:B171,
+        hb:B172,
+        hb:B173,
+        hb:B174,
+        hb:B175,
+        hb:B176,
+        hb:B177 ;
+    hb:excursionDeg 70.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_LeftShoulder ;
+    hb:pivotXMm 1.62e+02 ;
+    hb:pivotYMm 5.07e+02 ;
+    hb:pivotZMm -3.6e+01 .
+
+hb:H_LeftWrist a hb:HingeGuide ;
+    rdfs:label "Left wrist flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B151,
+        hb:B152,
+        hb:B153,
+        hb:B154,
+        hb:B155,
+        hb:B156,
+        hb:B157,
+        hb:B158,
+        hb:B159,
+        hb:B160,
+        hb:B161,
+        hb:B162,
+        hb:B163,
+        hb:B164,
+        hb:B165,
+        hb:B166,
+        hb:B167,
+        hb:B168,
+        hb:B169,
+        hb:B170,
+        hb:B171,
+        hb:B172,
+        hb:B173,
+        hb:B174,
+        hb:B175,
+        hb:B176,
+        hb:B177 ;
+    hb:excursionDeg 40.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_LeftWrist ;
+    hb:pivotXMm 2.52e+02 ;
+    hb:pivotYMm 1e+00 ;
+    hb:pivotZMm 6e+00 .
+
+hb:H_RightAnkle a hb:HingeGuide ;
+    rdfs:label "Right ankle dorsiflexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "dorsiflexion"^^xsd:string ;
+    hb:drivesBone hb:B184,
+        hb:B185,
+        hb:B186,
+        hb:B187,
+        hb:B188,
+        hb:B189,
+        hb:B190,
+        hb:B191,
+        hb:B192,
+        hb:B193,
+        hb:B194,
+        hb:B195,
+        hb:B196,
+        hb:B197,
+        hb:B198,
+        hb:B199,
+        hb:B200,
+        hb:B201,
+        hb:B202,
+        hb:B203,
+        hb:B204,
+        hb:B205,
+        hb:B206,
+        hb:B207,
+        hb:B208,
+        hb:B209 ;
+    hb:excursionDeg 15.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_RightAnkle ;
+    hb:pivotXMm -7.9e+01 ;
+    hb:pivotYMm -7.61e+02 ;
+    hb:pivotZMm -5e+01 .
+
+hb:H_RightElbow a hb:HingeGuide ;
+    rdfs:label "Right elbow flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B117,
+        hb:B118,
+        hb:B119,
+        hb:B120,
+        hb:B121,
+        hb:B122,
+        hb:B123,
+        hb:B124,
+        hb:B125,
+        hb:B126,
+        hb:B127,
+        hb:B128,
+        hb:B129,
+        hb:B130,
+        hb:B131,
+        hb:B132,
+        hb:B133,
+        hb:B134,
+        hb:B135,
+        hb:B136,
+        hb:B137,
+        hb:B138,
+        hb:B139,
+        hb:B140,
+        hb:B141,
+        hb:B142,
+        hb:B143,
+        hb:B144,
+        hb:B145 ;
+    hb:excursionDeg 100.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_RightElbow ;
+    hb:pivotXMm -2.1e+02 ;
+    hb:pivotYMm 2.36e+02 ;
+    hb:pivotZMm -4.2e+01 .
+
+hb:H_RightHip a hb:HingeGuide ;
+    rdfs:label "Right hip flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B180,
+        hb:B181,
+        hb:B182,
+        hb:B183,
+        hb:B184,
+        hb:B185,
+        hb:B186,
+        hb:B187,
+        hb:B188,
+        hb:B189,
+        hb:B190,
+        hb:B191,
+        hb:B192,
+        hb:B193,
+        hb:B194,
+        hb:B195,
+        hb:B196,
+        hb:B197,
+        hb:B198,
+        hb:B199,
+        hb:B200,
+        hb:B201,
+        hb:B202,
+        hb:B203,
+        hb:B204,
+        hb:B205,
+        hb:B206,
+        hb:B207,
+        hb:B208,
+        hb:B209 ;
+    hb:excursionDeg 65.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_RightHip ;
+    hb:pivotXMm -8e+01 ;
+    hb:pivotYMm 3e+00 ;
+    hb:pivotZMm -1.8e+01 .
+
+hb:H_RightKnee a hb:HingeGuide ;
+    rdfs:label "Right knee flexion guide"@en ;
+    hb:axisX 1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B182,
+        hb:B183,
+        hb:B184,
+        hb:B185,
+        hb:B186,
+        hb:B187,
+        hb:B188,
+        hb:B189,
+        hb:B190,
+        hb:B191,
+        hb:B192,
+        hb:B193,
+        hb:B194,
+        hb:B195,
+        hb:B196,
+        hb:B197,
+        hb:B198,
+        hb:B199,
+        hb:B200,
+        hb:B201,
+        hb:B202,
+        hb:B203,
+        hb:B204,
+        hb:B205,
+        hb:B206,
+        hb:B207,
+        hb:B208,
+        hb:B209 ;
+    hb:excursionDeg 80.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_RightKnee ;
+    hb:halfAngleBone hb:B181 ;
+    hb:pivotXMm -7.5e+01 ;
+    hb:pivotYMm -3.96e+02 ;
+    hb:pivotZMm -4.4e+01 .
+
+hb:H_RightShoulder a hb:HingeGuide ;
+    rdfs:label "Right shoulder flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B116,
+        hb:B117,
+        hb:B118,
+        hb:B119,
+        hb:B120,
+        hb:B121,
+        hb:B122,
+        hb:B123,
+        hb:B124,
+        hb:B125,
+        hb:B126,
+        hb:B127,
+        hb:B128,
+        hb:B129,
+        hb:B130,
+        hb:B131,
+        hb:B132,
+        hb:B133,
+        hb:B134,
+        hb:B135,
+        hb:B136,
+        hb:B137,
+        hb:B138,
+        hb:B139,
+        hb:B140,
+        hb:B141,
+        hb:B142,
+        hb:B143,
+        hb:B144,
+        hb:B145 ;
+    hb:excursionDeg 70.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_RightShoulder ;
+    hb:pivotXMm -1.62e+02 ;
+    hb:pivotYMm 5.07e+02 ;
+    hb:pivotZMm -3.6e+01 .
+
+hb:H_RightWrist a hb:HingeGuide ;
+    rdfs:label "Right wrist flexion guide"@en ;
+    hb:axisX -1e+00 ;
+    hb:axisY 0e+00 ;
+    hb:axisZ 0e+00 ;
+    hb:demoMotion "flexion"^^xsd:string ;
+    hb:drivesBone hb:B119,
+        hb:B120,
+        hb:B121,
+        hb:B122,
+        hb:B123,
+        hb:B124,
+        hb:B125,
+        hb:B126,
+        hb:B127,
+        hb:B128,
+        hb:B129,
+        hb:B130,
+        hb:B131,
+        hb:B132,
+        hb:B133,
+        hb:B134,
+        hb:B135,
+        hb:B136,
+        hb:B137,
+        hb:B138,
+        hb:B139,
+        hb:B140,
+        hb:B141,
+        hb:B142,
+        hb:B143,
+        hb:B144,
+        hb:B145 ;
+    hb:excursionDeg 40.0 ;
+    hb:guideEvidence hb:Illustrative ;
+    hb:guidesGroup hb:C_RightWrist ;
+    hb:pivotXMm -2.52e+02 ;
+    hb:pivotYMm 1e+00 ;
+    hb:pivotZMm 6e+00 .
 
 hb:Head a owl:Class ;
     rdfs:comment "Anatomical grouping for the head."@en ;
@@ -20205,6 +20525,9 @@ hb:C_RightWrist a hb:JointComplex ;
         hb:B119,
         hb:B120 .
 
+hb:LoadSample a owl:Class ;
+    rdfs:comment "One computed torque balance under a specified acceleration and load."@en .
+
 hb:R_LeftOrbitalRegion a hb:AnatomicalRegion,
         hb:LeftOrbitalRegion ;
     rdfs:label "Left orbital region"@en ;
@@ -20741,6 +21064,9 @@ hb:C_RightShoulder a hb:JointComplex ;
     hb:participatingBone hb:B115,
         hb:B116 .
 
+hb:PathEstimate a owl:Class ;
+    rdfs:comment "A path length and any supported force and stress estimates for one sample."@en .
+
 hb:B008 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right nasal bone"@en ;
@@ -20954,6 +21280,9 @@ hb:R_RightWrist a hb:AnatomicalRegion,
     rdfs:label "Right wrist"@en ;
     hb:directPartOf hb:R_RightUpperLimb .
 
+hb:ForcePolicy a owl:Class ;
+    rdfs:comment "The scalar assumptions for a hypothetical mechanics demonstration."@en .
+
 hb:B001 a hb:AxialBone,
         hb:Bone ;
     rdfs:label "Right parietal bone"@en ;
@@ -21070,6 +21399,18 @@ hb:C_RightElbow a hb:JointComplex ;
     hb:participatingBone hb:B116,
         hb:B117,
         hb:B118 .
+
+hb:DemoPolicy a hb:ForcePolicy ;
+    rdfs:label "Single-axis point mass demonstration"@en ;
+    hb:forceCeiling 4.5e+02 ;
+    hb:gravity 9.81e+00 ;
+    hb:ligamentArea 3.5e+01 ;
+    hb:minimumLever 2e+00 ;
+    hb:muscleArea 6e+02 ;
+    hb:slackRatio 1.02e+00 ;
+    hb:stiffness 8e+00 ;
+    hb:strainCutoff 1e-01 ;
+    hb:tendonArea 4.5e+01 .
 
 hb:R_ThoracicRegion a hb:AnatomicalRegion,
         hb:ThoracicRegion ;
@@ -21221,9 +21562,6 @@ hb:B226 a hb:AppendicularBone,
     hb:memberOfRegion hb:R_LeftForefoot ;
     hb:region "Foot"^^xsd:string ;
     hb:side "Left"^^xsd:string .
-
-hb:EvidenceStatus a owl:Class ;
-    rdfs:comment "How a particular claim is supported in this release."@en .
 
 hb:B012 a hb:AxialBone,
         hb:Bone ;
@@ -21410,6 +21748,9 @@ hb:C_RightKnee a hb:JointComplex ;
     hb:participatingBone hb:B180,
         hb:B181,
         hb:B182 .
+
+hb:EvidenceStatus a owl:Class ;
+    rdfs:comment "How a particular claim is supported in this release."@en .
 
 hb:M_FootBase a hb:MotionConstraint ;
     rdfs:label "Plane · FootBase"@en ;
@@ -21962,6 +22303,9 @@ hb:B150 a hb:AppendicularBone,
     hb:region "Arm & forearm"^^xsd:string ;
     hb:side "Left"^^xsd:string .
 
+hb:LoadModel a owl:Class ;
+    rdfs:comment "Illustrative masses and offsets for one driven chain."@en .
+
 hb:M_Spine a hb:MotionConstraint ;
     rdfs:label "Vertebral segment · Spine"@en ;
     rdfs:seeAlso <https://openstax.org/books/anatomy-and-physiology/pages/7-3-the-vertebral-column> ;
@@ -21969,15 +22313,15 @@ hb:M_Spine a hb:MotionConstraint ;
     hb:motionFamily "Vertebral segment"^^xsd:string ;
     hb:principalMotion "Limited segmental motion"^^xsd:string .
 
-hb:HingeGuide a owl:Class ;
-    rdfs:comment "A one-axis demonstration in the reference frame with a chosen angular excursion."@en .
-
 hb:M_Plane a hb:MotionConstraint ;
     rdfs:label "Plane glide"@en ;
     rdfs:seeAlso <https://openstax.org/books/anatomy-and-physiology/pages/9-4-synovial-joints> ;
     hb:motionEvidence hb:Reviewed ;
     hb:motionFamily "Gliding"^^xsd:string ;
     hb:principalMotion "Limited glide"^^xsd:string .
+
+hb:HingeGuide a owl:Class ;
+    rdfs:comment "A one-axis demonstration in the reference frame with a chosen angular excursion."@en .
 
 hb:R_Thorax a hb:AnatomicalRegion,
         hb:Thorax ;

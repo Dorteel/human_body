@@ -631,3 +631,37 @@ We check the axis norm, positive excursion, laterality, unique moving IDs, exist
 ### 7. Individuals
 
 Twelve guides cover the same six groups on each side. H_LeftElbow carries the radius, ulna and hand together. Select **Side**, start the demonstration, pause it and scrub the angle. Watch the change in each modelled length relative to rest. Switch back to the atlas to compare the original estimates.
+
+## v7.0 · Phase 6 · A load experiment
+
+### 1. Scope and questions
+
+CQ241 asks for the mass and load offsets of the moving chain. CQ242 asks which assumed areas and force ceiling convert tension to nominal stress. Hold the elbow at 60° and change the added mass. Can the available paths explain the demand? The purpose is to explore a model, with no clinical, injury, training or subject-specific interpretation.
+
+### 2. Local reuse
+
+Reuse v6.0 guides, bone poses and tissue paths. The [moment arm paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC4404026/) discusses virtual work, the [OpenSim introduction](https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53089624/) discusses distributing loads and the [ligament review](https://pmc.ncbi.nlm.nih.gov/articles/PMC2695438/) discusses nonlinear behaviour. These are conceptual references. This implementation uses only the local ontology and its own deliberately simple equations.
+
+### 3. Terms
+
+The chain mass acts at one model point. An optional extra mass acts at a distal point. Both offsets are from the pivot, in reference XYZ millimetres. Positive torque acts in the chosen guide direction. The residual is the demand left after the included paths contribute.
+
+### 4. Classes
+
+LoadModel connects a HingeGuide to an illustrative ForcePolicy. A LoadSample records conditions and torque. Each PathEstimate belongs to one sample and refers to a tissue path. Zero effort means that the solver assigned no active force. It conveys no measurement of muscle activation.
+
+### 5. Properties and calculation
+
+Each moving point contributes mass times squared perpendicular distance to the axis to the inertia, in kg m². Multiply inertia by angular acceleration in rad/s² and subtract the component of the gravitational torque along the unit axis. Gravity acts along negative Y. During the cosine cycle of duration T and peak angle A radians, acceleration is A × (2π/T)² × cos(2πt/T) / 2. Manually setting the angle switches to a static hold with zero acceleration. Pausing freezes a sampled instant.
+
+The signed lever is the negative derivative of total path length with respect to angle in radians. Each segment contributes its unit direction dotted with the difference of the endpoint derivatives. A rotating endpoint has derivative axis cross pivot offset, scaled by the driven fraction. A stationary point contributes zero.
+
+Subtract the torques of included passive ligaments. Share the remaining demand among pulling muscles with compatible signed levers of at least 2 mm. Minimize the sum of squared forces by allocating in proportion to moment arm. Cap saturated paths and redistribute. Report the signed unresolved torque, even if no actuator can contribute. A terminal tendon carries the assigned muscle tension. Divide by the assumed area in mm² to give nominal MPa.
+
+### 6. Facets and limits
+
+All mass, area, stiffness, threshold and offset values are made-up inputs to a mechanical experiment. No calibration to the reference person is implied. Each muscle has the same 450 N ceiling and 600 mm² effective area. The terminal area is 45 mm². The ligament model uses 35 mm² and a one-sided spring of 8 N/mm after a slack length of 102% of reference length. Above 10% extension relative to that slack length the estimate is withheld and that term is excluded from the balance. This cutoff is a numerical guard, with no biological meaning. Effort is the assigned fraction of the arbitrary ceiling. The solver omits co-contraction, fibre mechanics, contact, ground support, joint reaction forces and coupling between guides. A residual of zero only indicates balance in this simplified model.
+
+### 7. Individuals
+
+D_LeftElbow and D_RightElbow each use a 1.4 kg point mass and a separate 0–5 kg payload. In **Movement**, scrub to an angle, change the payload and compare tension, nominal stress and the remaining torque. A dash in a force field means unavailable. The path length is still displayed when the passive model is outside its range.

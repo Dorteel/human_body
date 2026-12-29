@@ -20,3 +20,5 @@ The muscle layer adds selected bilateral heads and illustrative terminal tendons
 Turn on **Skin** for a schematic whole-body envelope. Slide its opacity from transparent to opaque. CQ237–238 describe the mesh and its frame bindings.
 
 Use **Side** in Movement, then **Play**, **Pause** or the angle slider. **Reset** returns to the supplied reference pose. CQ239–240 describe twelve illustrative single-axis guides. The reported change is the difference from each reference path length.
+
+For a load comparison, scrub the elbow to 60° and vary **Added mass**. Scrubbing holds the pose. Playback includes angular acceleration. Inspect the remaining torque and any excluded terms. CQ241–242 and the methodology record the hypothetical inputs. The forces and stresses are teaching estimates with no clinical interpretation.

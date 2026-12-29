@@ -119,7 +119,7 @@ def add_bones(graph, rows, regions):
     surfaces = {}
     for row in rows:
         key = row["id"]
-        require(row["kind"] in ("bone", "hinge", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
+        require(row["kind"] in ("bone", "policy", "loadcase", "hinge", "skin", "muscle", "ligament", "joint", "region", "complex", "profile", "benchmark") and row["name"], key)
         graph.add((H[key], RDFS.label, Literal(row["name"], lang="en")))
         if row["kind"] != "bone":
             continue
@@ -405,6 +405,38 @@ def add_hinges(graph, rows):
     require(groups == {r["complexID"] for r in rows if r["kind"] == "ligament"}, "Guide coverage")
 
 
+def add_load_models(graph, rows):
+    """These values are simulation inputs chosen for the demonstration."""
+    policy, = (r for r in rows if r["kind"] == "policy")
+    require(policy["id"] == "DemoPolicy" and policy["review"] == "Illustrative", "Force policy")
+    graph.add((H.DemoPolicy, RDF.type, H.ForcePolicy))
+    for name in ("gravity", "stiffness", "slackRatio", "strainCutoff", "muscleArea",
+                 "ligamentArea", "tendonArea", "forceCeiling", "minimumLever"):
+        value = float(policy[name])
+        require(math.isfinite(value) and value > 0, name)
+        add_literal(graph, H.DemoPolicy, name, value)
+    require(float(policy["slackRatio"]) >= 1, "Negative slack allowance")
+    guides = set(graph.subjects(RDF.type, H.HingeGuide))
+    for row in rows:
+        if row["kind"] != "loadcase":
+            continue
+        model, guide = H[row["id"]], H[row["motionID"]]
+        require(guide in guides and row["review"] == "Illustrative", model)
+        guides.remove(guide)
+        graph.add((model, RDF.type, H.LoadModel))
+        graph.add((model, H.usesPolicy, H.DemoPolicy))
+        graph.add((model, H.loadGuide, guide))
+        graph.add((model, H.loadEvidence, H.Illustrative))
+        require(0 < float(row["massKg"]) < 100, model)
+        add_literal(graph, model, "massKg", row["massKg"])
+        for kind in ("center", "payload"):
+            vector = numbers(row[kind + "Offset"], 3)
+            require(0 < math.hypot(*vector) < 1500, model)
+            keys = " ".join(kind + axis + "Mm" for axis in "XYZ")
+            add_vector(graph, model, keys, vector)
+    require(not guides, "Missing load model")
+
+
 def populate(rows):
     require(len({row["id"] for row in rows}) == len(rows), "Duplicate key")
     graph = blueprint()
@@ -415,6 +447,7 @@ def populate(rows):
     add_joints(graph, rows, bones, surfaces)
     add_joint_layer(graph, rows)
     add_hinges(graph, rows)
+    add_load_models(graph, rows)
     add_cover(graph, rows, bones)
     add_tissues(graph, rows, surfaces)
 

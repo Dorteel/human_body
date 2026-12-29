@@ -5,9 +5,13 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 BASE    = "https://github.com/Dorteel/human_body#"
 H       = Namespace(BASE)
-VERSION = "6.0"
+VERSION = "7.0"
 
 CLASSES = {
+    "LoadModel":        "Illustrative masses and offsets for one driven chain.",
+    "ForcePolicy":      "The scalar assumptions for a hypothetical mechanics demonstration.",
+    "LoadSample":       "One computed torque balance under a specified acceleration and load.",
+    "PathEstimate":     "A path length and any supported force and stress estimates for one sample.",
     "HingeGuide":       "A one-axis demonstration in the reference frame with a chosen angular excursion.",
     "SkinEnvelope":     "A schematic outer cover for one configuration of the reference body.",
     "MusclePath":       "A muscle or selected head represented along one line of action.",
@@ -57,6 +61,12 @@ for name in REGION_PARENTS:
     CLASSES[name] = f"Anatomical grouping for the {label}."
 
 OBJECTS = {
+    "loadGuide":       ("LoadModel", "HingeGuide"),
+    "usesPolicy":      ("LoadModel", "ForcePolicy"),
+    "loadEvidence":    ("LoadModel", "EvidenceStatus"),
+    "underModel":      ("LoadSample", "LoadModel"),
+    "hasEstimate":     ("LoadSample", "PathEstimate"),
+    "forPath":         ("PathEstimate", "TissuePath"),
     "guidesGroup":     ("HingeGuide", "JointComplex"),
     "drivesBone":      ("HingeGuide", "Bone"),
     "halfAngleBone":   ("HingeGuide", "Bone"),
@@ -94,6 +104,20 @@ OBJECTS = {
 }
 
 DATA = {
+    **{key: ("ForcePolicy", XSD.double) for key in (
+        "gravity", "stiffness", "slackRatio", "strainCutoff", "muscleArea", "ligamentArea",
+        "tendonArea", "forceCeiling", "minimumLever",
+    )},
+    "massKg":          ("LoadModel", XSD.double),
+    **{kind + axis + "Mm": ("LoadModel", XSD.double)
+       for kind in ("center", "payload") for axis in "XYZ"},
+    **{key: ("LoadSample", XSD.double) for key in (
+        "angleDeg", "accelerationRadS2", "externalKg", "requiredNm", "unresolvedNm",
+    )},
+    **{key: ("PathEstimate", XSD.double) for key in (
+        "sampleLengthMm", "leverMm", "tensionN", "stressMPa", "tendonStressMPa", "effortFraction",
+    )},
+    "estimateStatus": ("PathEstimate", XSD.string),
     "demoMotion":      ("HingeGuide", XSD.string),
     "excursionDeg":    ("HingeGuide", XSD.decimal),
     **{"pivot" + axis + "Mm": ("HingeGuide", XSD.double) for axis in "XYZ"},
